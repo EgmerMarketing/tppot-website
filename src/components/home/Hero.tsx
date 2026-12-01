@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BookOpen, Users } from "lucide-react";
 import HeroHeadline from "@/components/home/HeroHeadline";
 import { BlurFade } from "@/components/ui/blur-fade";
 import EpisodePlayer from "@/components/site/EpisodePlayer";
@@ -8,7 +7,6 @@ import { type Episode, formatEpisodeDate } from "@/lib/podcast";
 export default function Hero({ latest }: { latest: Episode | null }) {
   return (
     <section aria-labelledby="hero-title" className="relative isolate">
-      <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
       <div className="mx-auto grid max-w-[84rem] gap-16 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pb-32 lg:pt-[72px]">
         <div className="lg:col-span-7">
           <HeroHeadline />
@@ -72,26 +70,22 @@ function HeroPanel({ latest }: { latest: Episode | null }) {
         </article>
 
         <div className="grid gap-2.5 sm:grid-cols-[1.15fr_1fr]">
-          <Link
-            href="#community"
-            className="rounded-frame-sm border border-line bg-surface p-6 transition-[transform,border-color] duration-[400ms] ease-(--ease-out-soft) hover:-translate-y-[3px] hover:border-echo"
-          >
-            <span className="grid size-11 place-items-center rounded-frame bg-chip text-icon-chip">
-              <Users aria-hidden="true" strokeWidth={1.5} className="size-6" />
-            </span>
-            <p className="mt-4 font-sans text-[1rem] font-bold text-heading">Community, coming soon</p>
-            <p className="mt-1 text-[0.95rem] leading-snug text-muted">Weekly live sessions on Wednesdays.</p>
-          </Link>
-          <Link
-            href="#resources"
-            className="rounded-frame-sm bg-teal p-6 text-on-teal transition-transform duration-[400ms] ease-(--ease-out-soft) hover:-translate-y-[3px]"
-          >
-            <span className="grid size-11 place-items-center rounded-frame bg-[rgb(6_23_38/0.1)]">
-              <BookOpen aria-hidden="true" strokeWidth={1.5} className="size-6" />
-            </span>
-            <p className="mt-4 font-sans text-[1rem] font-bold">Free resources</p>
-            <p className="mt-1 text-[0.95rem] leading-snug">Handouts on wake windows, split nights and more.</p>
-          </Link>
+          <div className="echo rounded-frame-sm">
+            <Link href="#community" className="group flex h-full flex-col rounded-frame-sm border border-line bg-surface p-6">
+              <p className="font-sans text-[1rem] font-bold text-heading underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
+                Community, coming soon
+              </p>
+              <p className="mt-auto pt-6 font-serif text-[1.0625rem] leading-snug text-muted">Weekly live sessions on Wednesdays.</p>
+            </Link>
+          </div>
+          <div className="echo rounded-frame-sm">
+            <Link href="#resources" className="group flex h-full flex-col rounded-frame-sm bg-teal p-6 text-on-teal">
+              <p className="font-sans text-[1rem] font-bold underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
+                Free resources
+              </p>
+              <p className="mt-auto pt-6 font-serif text-[1.0625rem] leading-snug">Handouts on wake windows, split nights and more.</p>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

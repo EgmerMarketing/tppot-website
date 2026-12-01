@@ -65,7 +65,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <div className="grain" aria-hidden="true" />
         <a
           href="#main"
           className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]"

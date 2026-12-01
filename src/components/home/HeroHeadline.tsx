@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 /*
-  Word-by-word blur reveal for the H1. Spaces stay real text nodes between
+  Word-by-word reveal for the H1. Spaces stay real text nodes between
   words: no stray indent when a line wraps, and screen readers hear normal
   spacing. Lines 1 and 3 are Lato Bold; the audience line is Lora Italic.
 */
@@ -26,8 +26,8 @@ export default function HeroHeadline() {
               <span key={`${li}-${wi}`}>
                 <motion.span
                   className="inline-block"
-                  initial={reduce ? false : { opacity: 0, y: 12, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {word}

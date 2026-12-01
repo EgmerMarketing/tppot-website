@@ -63,7 +63,6 @@
   --on-teal: #061726;
   --error: #b42318;
   --ring-gap: var(--bg);
-  --hero-glow: radial-gradient(46rem 32rem at 80% 28%, rgb(70 150 149 / 0.16), transparent 65%);
 
   --seam: 96px;
   --band-pad-y: 112px;
@@ -91,8 +90,6 @@
   --band-footer: #030d17;
   --on-navy: #f2f7f8;
   --error: #fda29b;
-  --hero-glow: radial-gradient(46rem 32rem at 80% 28%, rgb(70 150 149 / 0.14), transparent 65%),
-    radial-gradient(40rem 30rem at 10% 0%, rgb(10 54 96 / 0.55), transparent 70%);
   color-scheme: dark;
 }
 
@@ -441,11 +438,6 @@
   }
 }
 
-/* Hero glow, scoped to the hero */
-.hero-glow {
-  background: var(--hero-glow);
-}
-
 /* Hero frame line: the logo frame drawn large, tracing itself in. */
 @property --sweep {
   syntax: "<angle>";
@@ -479,6 +471,53 @@
   }
 }
 
+/* Echo: the logo frame's offset second line, used in place of hover lifts
+   and drop shadows. Sits on a wrapper (isolated) so the line can slide out
+   from behind the card without crossing its content. */
+.echo {
+  position: relative;
+  isolation: isolate;
+}
+.echo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid var(--echo-color, var(--echo));
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 420ms var(--ease-out-soft),
+    opacity 240ms ease-out;
+}
+@media (hover: hover) {
+  .echo:hover::before {
+    opacity: 1;
+    transform: translate(8px, 8px);
+  }
+}
+.echo:has(:focus-visible)::before {
+  opacity: 1;
+  transform: translate(8px, 8px);
+}
+.echo-static::before {
+  opacity: 1;
+  transform: translate(14px, 14px);
+}
+@media (hover: hover) {
+  .echo-static:hover::before {
+    transform: translate(14px, 14px);
+  }
+}
+
+/* The bracket P mark, drawn in the current text color. */
+.brand-mark {
+  background: currentColor;
+  -webkit-mask: url(/brand/mark-bracket-p-black.png) center / contain no-repeat;
+  mask: url(/brand/mark-bracket-p-black.png) center / contain no-repeat;
+}
+
 /* Bracket P seal in the community band */
 .seal {
   position: absolute;
@@ -498,19 +537,6 @@
     right: -40px;
     bottom: -24px;
   }
-}
-
-/* Fine paper grain, fixed so it costs nothing on scroll. */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-[data-theme="dark"] .grain {
-  opacity: 0.05;
 }
 
 /* Header: solid by default; settles into a soft blur after 8px of scroll

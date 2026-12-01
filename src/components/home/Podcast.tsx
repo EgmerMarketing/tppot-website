@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BlurFade } from "@/components/ui/blur-fade";
 import EpisodePlayer from "@/components/site/EpisodePlayer";
 import { type Episode, formatEpisodeDate } from "@/lib/podcast";
 import { PODCAST } from "@/lib/schema";
@@ -11,7 +10,7 @@ export default function Podcast({ episodes, total }: { episodes: Episode[]; tota
   return (
     <section id="podcast" aria-labelledby="podcast-title" className="band band-navy band-upper">
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-10">
-        <BlurFade inView direction="up" offset={12} duration={0.6}>
+        <div>
           <h2 id="podcast-title" className="t-h2 max-w-[22ch]">
             Listen to the Functional Fourth Trimester postpartum podcast
           </h2>
@@ -26,7 +25,7 @@ export default function Podcast({ episodes, total }: { episodes: Episode[]; tota
               Spotify
             </a>
           </div>
-        </BlurFade>
+        </div>
 
         {episodes.length > 0 ? (
           <ol className="mt-12 border-t border-white/14">

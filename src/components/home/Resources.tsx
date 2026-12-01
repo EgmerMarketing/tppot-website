@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BlurFade } from "@/components/ui/blur-fade";
 import { cn } from "@/lib/utils";
 
 /* Handout titles come from Melissa's existing family handouts (copy doc,
@@ -22,26 +21,26 @@ export default function Resources() {
   return (
     <section id="resources" aria-labelledby="resources-title" className="pb-20 pt-20 lg:pb-28 lg:pt-28">
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-10">
-        <BlurFade inView direction="up" offset={12} duration={0.6}>
+        <div>
           <h2 id="resources-title" className="t-h2 max-w-[20ch]">
             Free postpartum resources for new parents
           </h2>
           <p className="t-lead mt-5 max-w-[54ch] text-muted">
             Simple, practical handouts from Melissa. Print them, save them to your phone, or pass them to whoever is helping you this week.
           </p>
-        </BlurFade>
+        </div>
       </div>
 
-      <BlurFade inView direction="up" offset={16} delay={0.1} duration={0.7}>
+      <div>
         <ul aria-label="Free handouts" tabIndex={0} className="rail mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 pt-2 sm:px-6">
           {handouts.map((handout, i) => {
             const tone = tones[i % tones.length];
             return (
-              <li key={handout.title} className="shrink-0 snap-start">
+              <li key={handout.title} className="echo shrink-0 snap-start rounded-frame-card">
                 <Link
                   href="/resources"
                   className={cn(
-                    "relative flex aspect-[3/4] w-[15.5rem] flex-col rounded-frame-card p-6 transition-transform duration-[400ms] ease-(--ease-out-soft) hover:-translate-y-1.5 sm:w-[17rem]",
+                    "relative flex aspect-[3/4] w-[15.5rem] flex-col rounded-frame-card p-6 sm:w-[17rem]",
                     tone === "navy" && "bg-navy text-on-navy dark:border dark:border-white/8",
                     tone === "teal" && "bg-teal text-on-teal",
                     tone === "surface" && "border border-line bg-surface text-heading",
@@ -73,7 +72,7 @@ export default function Resources() {
             );
           })}
         </ul>
-      </BlurFade>
+      </div>
 
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-10">
         <Link href="/resources" className="tlink arrow-link mt-6 inline-flex min-h-11 items-center gap-2 text-heading">

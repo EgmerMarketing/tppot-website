@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BlurFade } from "@/components/ui/blur-fade";
 
 /* Answer-first capsules, 40 to 60 words, real HTML text under question H3s.
    Facts come from the Ability Village Postpartum Resource Guides via the copy
@@ -33,7 +32,7 @@ export default function Questions() {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <BlurFade inView direction="up" offset={12} duration={0.6}>
+            <div>
               <h2 id="questions-title" className="t-h2">
                 Postpartum questions new parents ask
               </h2>
@@ -43,15 +42,15 @@ export default function Questions() {
               <Link href="/faq" className="tlink mt-6 inline-flex min-h-11 items-center text-heading">
                 More questions and answers
               </Link>
-            </BlurFade>
+            </div>
           </div>
         </div>
 
-        <div className="grid gap-4 lg:col-span-7 lg:col-start-6">
+        <div className="border-b border-line lg:col-span-7 lg:col-start-6">
           {homeQuestions.map((item) => (
-            <article key={item.q} className="rounded-frame-card border border-line bg-surface p-7 sm:p-9">
-              <h3 className="t-h3">{item.q}</h3>
-              <p className="mt-3 text-[1.0625rem] leading-[1.75] text-ink">{item.a}</p>
+            <article key={item.q} className="border-t border-line py-8 sm:py-10">
+              <h3 className="font-serif text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)] leading-[1.22] tracking-[-0.01em]">{item.q}</h3>
+              <p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-[1.75] text-ink">{item.a}</p>
             </article>
           ))}
         </div>
