@@ -310,6 +310,16 @@
 .btn-on-navy:hover {
   background: #e6f0f0;
 }
+.btn-outline-on-navy {
+  background: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+  --btn-echo: #8fd0ce;
+}
+.btn-outline-on-navy:hover {
+  background: #ffffff;
+  color: #0a3660;
+}
 .btn-on-teal {
   background: #061726;
   color: #ffffff;
@@ -415,9 +425,17 @@
   --ring-gap: var(--band-footer);
   --link-underline: #8fd0ce;
 }
-.band-navy :is(h2, h3),
+.band-navy :is(h1, h2, h3),
 .band-footer :is(h2, h3) {
   color: var(--on-navy);
+}
+/* Hero band: the audience line takes the light teal used on every navy
+   surface; the frame line and card echoes follow it. */
+.hero-band {
+  --echo: #8fd0ce;
+}
+.hero-band .t-h1-audience {
+  color: var(--on-navy-accent);
 }
 .band-teal :is(h2, h3) {
   color: var(--on-teal);
