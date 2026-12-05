@@ -8,11 +8,11 @@ export default function Hero({ latest }: { latest: Episode | null }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="hero-band band band-navy band-upper isolate py-0! animate-none!"
+      className="hero-band band band-navy band-upper isolate -mt-(--header-h) py-0! animate-none!"
     >
-      {/* A navy band in the house shape: its rounded top-right corner lifts
-          off the page under the header, its bottom-left hands off to Topics. */}
-      <div className="mx-auto grid max-w-[84rem] gap-16 px-4 pb-24 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pb-36 lg:pt-24">
+      {/* A navy band in the house shape. It starts under the floating header
+          card; its rounded bottom-left hands off to Topics. */}
+      <div className="mx-auto grid max-w-[84rem] gap-16 px-4 pb-24 pt-[calc(var(--header-h)+3.5rem)] sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pb-36 lg:pt-[calc(var(--header-h)+5rem)]">
         <div className="lg:col-span-7">
           <HeroHeadline />
 

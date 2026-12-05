@@ -557,28 +557,42 @@
   }
 }
 
-/* Header: solid by default; settles into a soft blur after 8px of scroll
-   where scroll-driven animation is supported. */
+/* Header: a floating card in the logo frame shape, with the frame's offset
+   second line behind it. The page (the navy hero at the top) shows around
+   it. --header-h is the space it takes, so the hero can tuck under it. */
+:root {
+  --header-h: 72px;
+}
+@media (min-width: 640px) {
+  :root {
+    --header-h: 84px;
+  }
+}
 .site-header {
-  background: var(--bg);
+  background: transparent;
+  pointer-events: none;
 }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .site-header {
-      animation: header-settle linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 8px;
-    }
-  }
+.header-frame {
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  border-radius: 0 22px 0 22px;
 }
-@keyframes header-settle {
-  to {
-    background: color-mix(in oklab, var(--bg) 92%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 var(--line);
-  }
+.header-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: inherit;
 }
+.header-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1.5px solid var(--on-navy-accent);
+  border-radius: inherit;
+  transform: translate(6px, 6px);
+}
+
 
 /* Mobile menu entrance */
 .mobile-menu::backdrop {
