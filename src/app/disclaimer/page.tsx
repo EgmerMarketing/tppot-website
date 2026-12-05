@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/disclaimer" },
 };
 
-/* Draft: needs Tyler's yes before it goes to the client or live. */
+/* Approved by Tyler, Dec 5, 2026. */
 export default function DisclaimerPage() {
   return (
     <LegalPage title="Disclaimer: Educational Information, Not Medical Advice" crumb="Disclaimer" href="/disclaimer" updated="2026-12-04">

@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 };
 
 /*
-  Draft written from what the code does on Dec 4, 2026: the signup and
+  Written from what the code does on Dec 4, 2026: the signup and
   contact forms email the inbox through an email delivery service; no
   analytics, ad pixels or cookies are set; the theme choice is kept in the
   browser's local storage. Update this page when an email list tool, GA4 or
-  the consent banner is added. Needs Tyler's yes before it goes live.
+  the consent banner is added. Approved by Tyler, Dec 5, 2026.
 */
 export default function PrivacyPage() {
   return (

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-/* Draft: needs Tyler's yes before it goes live. No venue, refund or
+/* Approved by Tyler, Dec 5, 2026. No venue, refund or
    guarantee terms on purpose; nothing is sold on the site today. */
 export default function TermsPage() {
   return (
