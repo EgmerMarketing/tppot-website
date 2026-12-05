@@ -1,29 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import { helpLines } from "@/lib/helplines";
 
-/* Numbers verified Nov 19, 2026 per the plan. The maternal hotline is a
-   support line, not a crisis line, and says so. Test every number before
-   launch. Sits inside the teal help band (page.tsx); all text #061726. */
-const lines = [
-  {
-    name: "988 Suicide and Crisis Lifeline",
-    detail: "Call or text 988, any time.",
-    href: "tel:988",
-    action: "Call 988",
-  },
-  {
-    name: "National Maternal Mental Health Hotline",
-    detail: "Call or text 1-833-TLC-MAMA (1-833-852-6262), 24/7. A support line, not a crisis line.",
-    href: "tel:18338526262",
-    action: "Call the hotline",
-  },
-  {
-    name: "Emergency",
-    detail: "If you or your baby are in danger, call 911.",
-    href: "tel:911",
-    action: "Call 911",
-  },
-];
+/* Sits inside the teal help band; all text #061726. Lines live in
+   lib/helplines.ts. */
+const lines = helpLines;
 
 export default function HelpNow() {
   return (

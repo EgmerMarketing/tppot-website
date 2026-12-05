@@ -1,0 +1,130 @@
+import Link from "next/link";
+import HelpNow from "@/components/home/HelpNow";
+import SignupForm from "@/components/site/SignupForm";
+import EpisodePlayer from "@/components/site/EpisodePlayer";
+import { type Episode, formatEpisodeDate } from "@/lib/podcast";
+import { handouts, type Handout } from "@/content/handouts";
+import { Container } from "@/components/page/Blocks";
+import { cn } from "@/lib/utils";
+
+/*
+  Teal help band that closes every page. The navy footer is band-lower and
+  slides under it, so every page must end with this (or another band-upper).
+*/
+export function ClosingBand({ showHelp = true }: { showHelp?: boolean }) {
+  return (
+    <div className="band band-teal band-upper mt-14 lg:mt-20">
+      <Container>
+        {showHelp && <HelpNow />}
+        <p className={cn("font-sans text-[1rem]", showHelp && "mt-14 border-t border-[rgb(6_23_38/0.25)] pt-6")}>
+          Healthcare professional?{" "}
+          <Link href="/for-professionals" className="tlink">
+            Find postpartum OT resources
+          </Link>
+          .
+        </p>
+      </Container>
+    </div>
+  );
+}
+
+/** The signup card on a light page, framed with the static echo line. */
+export function SignupPanel({
+  id = "signup",
+  title = "Get new episodes, free handouts and the community launch date",
+  lead = "Just your email. No health questions, ever.",
+  source,
+  submitLabel = "Sign me up",
+}: {
+  id?: string;
+  title?: string;
+  lead?: string;
+  source: string;
+  submitLabel?: string;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 py-14 lg:py-20">
+      <Container>
+        <div className="echo echo-static max-w-[52rem] rounded-frame-card [--echo-color:var(--echo)]">
+          <div className="rounded-frame-card border border-line bg-surface p-6 [--ring-gap:var(--surface)] sm:p-10">
+            <h2 id={`${id}-title`} className="t-h2-band max-w-[26ch]">
+              {title}
+            </h2>
+            <p className="mt-3 text-muted">{lead}</p>
+            <div className="mt-8">
+              <SignupForm source={source} submitLabel={submitLabel} />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** Ruled episode list on a light page. */
+export function EpisodeList({ episodes, headingLevel = 3 }: { episodes: Episode[]; headingLevel?: 3 | 4 }) {
+  const H = headingLevel === 3 ? "h3" : "h4";
+  if (episodes.length === 0) {
+    return (
+      <p className="max-w-[60ch] text-muted">
+        Episodes are loading slowly right now. You can listen on Apple Podcasts or Spotify in the meantime.
+      </p>
+    );
+  }
+  return (
+    <ol className="border-t border-line">
+      {episodes.map((episode) => (
+        <li key={episode.id} className="border-b border-line">
+          <article className="grid gap-5 py-8 md:grid-cols-[6rem_1fr_auto] md:items-center md:gap-10">
+            <p aria-hidden="true" className="font-serif text-[2.75rem] italic leading-none text-accent-display">
+              {episode.number ?? "New"}
+            </p>
+            <div>
+              <H className="t-h3">
+                {episode.number ? <span className="sr-only">Episode {episode.number}: </span> : null}
+                {episode.title}
+              </H>
+              <p className="mt-2 font-sans text-[0.875rem] tabular-nums text-muted">
+                {formatEpisodeDate(episode.date)}
+                {episode.minutes ? `, ${episode.minutes} minutes` : ""}
+              </p>
+              <p className="mt-3 line-clamp-3 max-w-[68ch] text-muted">{episode.summary}</p>
+            </div>
+            {episode.audio && <EpisodePlayer src={episode.audio} title={episode.title} size="lg" />}
+          </article>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const tones = ["navy", "teal", "surface"] as const;
+
+/** Typographic handout covers. Files are not ready yet, so covers do not link to downloads. */
+export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: Handout[]; headingLevel?: 3 | 4 }) {
+  const H = headingLevel === 3 ? "h3" : "h4";
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((handout, i) => {
+        const tone = tones[i % tones.length];
+        const sub = tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted";
+        return (
+          <li
+            key={handout.title}
+            className={cn(
+              "relative flex min-h-[15rem] flex-col rounded-frame-card p-6",
+              tone === "navy" && "bg-navy text-on-navy dark:border dark:border-white/8",
+              tone === "teal" && "bg-teal text-on-teal",
+              tone === "surface" && "border border-line bg-surface text-heading",
+            )}
+          >
+            <span aria-hidden="true" className="absolute left-5 top-5 size-5 border-l-[1.5px] border-t-[1.5px] border-current opacity-50" />
+            <span className={cn("mt-8 font-sans text-[0.875rem]", sub)}>{handout.topic}</span>
+            <H className={cn("t-h3 mt-auto", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>{handout.title}</H>
+            <p className={cn("mt-3 text-[0.98rem] leading-snug", sub)}>{handout.blurb}</p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

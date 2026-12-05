@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/site/Logo";
-import SignupForm from "@/components/site/SignupForm";
+import FooterSignup from "@/components/site/FooterSignup";
 import { footerNav, mainNav } from "@/lib/nav";
 import { PODCAST } from "@/lib/schema";
 
@@ -15,14 +15,7 @@ export default function Footer() {
     <footer className="band-footer band-lower relative pb-10" style={{ paddingTop: "calc(var(--seam) + 96px)" }}>
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-          <section aria-labelledby="footer-signup">
-            <h2 id="footer-signup" className="t-h2-band max-w-[22ch]">
-              Get new episodes, free handouts and the community launch date.
-            </h2>
-            <div className="mt-8 max-w-xl">
-              <SignupForm source="footer" submitLabel="Sign me up" tone="navy" />
-            </div>
-          </section>
+          <FooterSignup />
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             <nav aria-label="Explore">

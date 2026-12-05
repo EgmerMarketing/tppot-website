@@ -1,0 +1,154 @@
+import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
+import { helpLines } from "@/lib/helplines";
+import { cn } from "@/lib/utils";
+
+/* Shared building blocks for inner pages. Type and color only: no icon
+   chips, no shadows, no hover lifts. */
+
+export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <div className={cn("mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-10", className)}>{children}</div>;
+}
+
+/** A page section with a keyword-bearing H2 and a left-aligned reading column. */
+export function Section({
+  id,
+  title,
+  intro,
+  children,
+  className,
+}: {
+  id: string;
+  title: React.ReactNode;
+  intro?: React.ReactNode;
+  children?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-28 py-14 lg:py-20", className)}>
+      <Container>
+        <h2 id={`${id}-title`} className="t-h2-page max-w-[24ch]">
+          {title}
+        </h2>
+        {intro && <div className="t-lead mt-5 max-w-[60ch] text-muted">{intro}</div>}
+        {children && <div className="mt-10">{children}</div>}
+      </Container>
+    </section>
+  );
+}
+
+/** Answer-first capsule: 40 to 60 words, real text, a teal rule on the left. */
+export function Capsule({ children }: { children: React.ReactNode }) {
+  return (
+    <Container className="pt-14 lg:pt-20">
+      <p className="capsule max-w-[60ch] font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] leading-[1.6] text-heading">
+        {children}
+      </p>
+    </Container>
+  );
+}
+
+/** Question entries ruled like the home FAQ: an H3 and its answer. */
+export function QuestionList({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  return (
+    <div className="max-w-[48rem] border-b border-line">
+      {items.map((item) => (
+        <article key={item.q} className="border-t border-line py-8 sm:py-10">
+          <h3 className="font-serif text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)] leading-[1.22] tracking-[-0.01em]">{item.q}</h3>
+          <div className="mt-4 max-w-[62ch] space-y-4 text-[1.0625rem] leading-[1.75] text-ink">{item.a}</div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/** Plain bulleted list in the reading column. */
+export function List({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul className="max-w-[62ch] space-y-3">
+      {items.map((item, i) => (
+        <li key={i} className="relative pl-6 text-[1.0625rem] leading-[1.7] before:absolute before:left-0 before:top-[0.8em] before:h-[1.5px] before:w-3 before:bg-accent-display">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Help box for safety topics, placed in the first screen. The three
+ * verified lines as call buttons.
+ */
+export function HelpBox({ className }: { className?: string }) {
+  return (
+    <Container className={cn("pt-10", className)}>
+      <aside aria-labelledby="helpbox-title" className="rounded-frame-card bg-teal p-6 text-on-teal sm:p-8">
+        <h2 id="helpbox-title" className="font-sans text-[1.125rem] font-bold text-on-teal">
+          Need help right now?
+        </h2>
+        <ul className="mt-5 grid gap-6 md:grid-cols-3">
+          {helpLines.map((line) => (
+            <li key={line.name} className="flex flex-col">
+              <p className="font-sans font-bold leading-snug">{line.name}</p>
+              <p className="mt-1 text-[0.98rem]">{line.detail}</p>
+              <a href={line.href} className="btn btn-on-teal mt-4 w-fit">
+                <Phone aria-hidden="true" strokeWidth={1.75} className="size-[18px]" />
+                {line.action}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Link href="/need-help-now" className="tlink mt-6 inline-flex min-h-11 items-center">
+          Warning signs and more support
+        </Link>
+      </aside>
+    </Container>
+  );
+}
+
+/** Byline and date line under topic pages and posts. */
+export function Byline({ updated, label = "Updated" }: { updated: string; label?: string }) {
+  const date = new Date(`${updated}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  return (
+    <p className="font-sans text-[0.9375rem] text-muted">
+      By{" "}
+      <Link href="/about" className="tlink text-heading">
+        Melissa O&apos;Neal, OTR/L
+      </Link>
+      . {label} <time dateTime={updated}>{date}</time>.
+    </p>
+  );
+}
+
+export function ArrowLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+  return (
+    <Link href={href} className={cn("tlink arrow-link inline-flex min-h-11 items-center gap-2 text-heading", className)}>
+      {children}
+      <ArrowRight aria-hidden="true" strokeWidth={2} className="size-4" />
+    </Link>
+  );
+}
+
+/** Ruled cards in a grid, used for stage lists, topic links and offers. */
+export function LinkCards({
+  items,
+  columns = 3,
+}: {
+  items: { href: string; title: string; body: string }[];
+  columns?: 2 | 3;
+}) {
+  return (
+    <ul className={cn("grid gap-3 sm:grid-cols-2", columns === 3 && "lg:grid-cols-3")}>
+      {items.map((item) => (
+        <li key={item.href} className="echo rounded-frame-card">
+          <Link href={item.href} className="group flex h-full flex-col justify-between gap-8 rounded-frame-card border border-line bg-surface p-7">
+            <h3 className="t-h3 underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
+              {item.title}
+            </h3>
+            <p className="text-[1rem] leading-relaxed text-muted">{item.body}</p>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

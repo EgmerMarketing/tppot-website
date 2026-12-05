@@ -13,20 +13,18 @@ export const FRIENDLY_SEND_ERROR = `We couldn't send your message right now. Ple
 
 export const RATE_LIMIT_ERROR = `Too many messages were sent from this connection. Please wait a few minutes and try again, or email ${PUBLIC_INBOX}.`;
 
-/** Matches the three stages in the homepage "mentorship journey" section. */
-const JOURNEY_LABELS: Record<string, string> = {
-  curious: "Curious Clinician",
-  launching: "Confident Launcher",
-  growing: "Growing Practitioner",
-  // Previous option values, accepted so a cached page still submits cleanly.
-  exploring: "Just Exploring",
-  ready: "Ready to Start",
-  practicing: "Already Practicing",
-};
 
 const EMAIL_RE = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 
 const NAME_MAX = 100;
+/** The contact page's "I am a" choices (copy doc, Nov 4, 2026). The form
+    field keeps its old name, journey, so a cached page still submits. */
+const JOURNEY_LABELS: Record<string, string> = {
+  parent: "Parent or caregiver",
+  professional: "Professional",
+  media: "Media or podcast",
+};
+
 const EMAIL_MAX = 254;
 const MESSAGE_MAX = 5000;
 
@@ -184,7 +182,7 @@ export function parseContactSubmission(body: unknown): ContactParseResult {
     if (typeof journeyRaw !== "string" || !JOURNEY_LABELS[journeyRaw]) {
       return {
         kind: "invalid",
-        error: "Please choose a mentorship journey stage from the list.",
+        error: "Please choose who you are from the list.",
         field: "journey",
       };
     }
@@ -225,7 +223,7 @@ export function buildContactEmail(
         <h1 style="font-size: 20px; margin: 0 0 16px;">New inquiry from the website</h1>
         <p><strong>Name:</strong> ${safeName}</p>
         <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
-        <p><strong>Mentorship journey:</strong> ${safeJourney}</p>
+        <p><strong>I am a:</strong> ${safeJourney}</p>
         <p><strong>Message:</strong></p>
         <p style="white-space: pre-wrap; margin-top: 0;">${safeMessage}</p>
         <p style="color: #6B6560; font-size: 13px;">Reply to this email to respond directly to ${safeName}.</p>
@@ -236,7 +234,7 @@ export function buildContactEmail(
       "",
       `Name: ${data.name}`,
       `Email: ${data.email}`,
-      `Mentorship journey: ${data.journeyLabel}`,
+      `I am a: ${data.journeyLabel}`,
       "",
       data.message,
       "",

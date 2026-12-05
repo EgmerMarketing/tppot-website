@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageIntro from "@/components/page/PageIntro";
+import { List, Section } from "@/components/page/Blocks";
+import { ClosingBand } from "@/components/page/Shared";
+import { blogPosts } from "@/content/blog";
+import { isParentPost } from "@/content/blog/audience";
+
+export const metadata: Metadata = {
+  title: "Postpartum OT Resources for Healthcare Professionals",
+  description:
+    "For OTs, therapists, lactation consultants, doulas and pelvic health providers: be a Functional Fourth Trimester guest, lead a session, and read Melissa's writing on postpartum practice.",
+  alternates: { canonical: "/for-professionals" },
+};
+
+/*
+  Copy doc (Nov 4, 2026). Only the offers that are free to apply are shown.
+  The resource directory, the professional community, tools and training,
+  discovery calls and the professional Facebook group wait on Melissa's
+  decisions (plan question 11) and attorney review.
+*/
+export default function ForProfessionalsPage() {
+  const writing = blogPosts.filter((p) => !isParentPost(p.slug));
+  return (
+    <>
+      <PageIntro
+        title="Postpartum OT Resources for Healthcare Professionals"
+        wide
+        crumbs={[{ name: "For Professionals", href: "/for-professionals" }]}
+        lead="Are you an OT, therapist, lactation consultant, doula, pelvic health provider or other professional serving new families? Here is how to work with Melissa."
+      />
+
+      <Section id="podcast-guest" title="Be a guest on Functional Fourth Trimester">
+        <p className="max-w-[60ch] text-[1.0625rem] leading-[1.75]">
+          Share what you wish every new family knew. Melissa looks for conversations that are warm, practical and useful for
+          parents. Free to apply.
+        </p>
+        <Link href="/contact?as=professional" className="btn btn-primary mt-8">
+          Apply to be a guest
+        </Link>
+      </Section>
+
+      <Section id="lead-a-session" title="Lead a support group session" className="border-t border-line">
+        <p className="max-w-[60ch] text-[1.0625rem] leading-[1.75]">
+          Apply to teach a topic in Melissa&apos;s live support sessions for parents. Free to apply. Good sessions are:
+        </p>
+        <div className="mt-5">
+          <List items={["Practical", "Evidence based", "Respectful of every family", "Free of sales pitches"]} />
+        </div>
+        <Link href="/contact?as=professional" className="btn btn-primary mt-8">
+          Apply to lead a session
+        </Link>
+      </Section>
+
+      <Section id="writing" title="Writing for postpartum professionals" className="border-t border-line">
+        <ul className="max-w-[56rem] border-b border-line">
+          {writing.map((post) => (
+            <li key={post.slug} className="border-t border-line py-6">
+              <Link href={`/blog/${post.slug}`} className="group block">
+                <h3 className="t-h3 underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
+                  {post.title}
+                </h3>
+                <p className="mt-2 line-clamp-2 max-w-[64ch] text-muted">{post.excerpt}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <ClosingBand showHelp={false} />
+    </>
+  );
+}

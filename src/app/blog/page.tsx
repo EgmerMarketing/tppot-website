@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageIntro from "@/components/page/PageIntro";
+import { Container, Section } from "@/components/page/Blocks";
+import { ClosingBand, SignupPanel } from "@/components/page/Shared";
+import { blogPosts } from "@/content/blog";
+import { isParentPost, parentPostTopic } from "@/content/blog/audience";
+
+export const metadata: Metadata = {
+  title: "Postpartum Questions Answered by an Occupational Therapist",
+  description:
+    "Practical ideas for life after a baby from occupational therapist Melissa O'Neal, OTR/L, written for tired parents. Short enough to read during a feed.",
+  alternates: { canonical: "/blog" },
+};
+
+const fmt = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+export default function BlogPage() {
+  const posts = blogPosts.filter((p) => isParentPost(p.slug));
+  return (
+    <>
+      <PageIntro
+        title="Postpartum Questions Answered by an Occupational Therapist"
+        wide
+        crumbs={[{ name: "Blog", href: "/blog" }]}
+        lead="Practical ideas from an occupational therapist, written for tired parents. Short enough to read during a feed."
+        disclaimer
+      />
+      <Section id="posts" title="Real life after a baby">
+        <ul className="max-w-[56rem] border-b border-line">
+          {posts.map((post) => (
+            <li key={post.slug} className="border-t border-line">
+              <article className="group relative grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-10">
+                <p className="font-sans text-[0.875rem] text-muted">
+                  {parentPostTopic[post.slug]}
+                  <span className="block tabular-nums">
+                    <time dateTime={post.date}>{fmt(post.date)}</time>
+                  </span>
+                </p>
+                <div>
+                  <h3 className="t-h3">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 after:absolute after:inset-0 group-hover:decoration-current"
+                    >
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 line-clamp-3 max-w-[64ch] text-muted">{post.excerpt}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Container>
+        <p className="max-w-[60ch] text-muted">
+          Writing for professionals lives on the{" "}
+          <Link href="/for-professionals#writing" className="tlink text-heading">
+            For Professionals
+          </Link>{" "}
+          page.
+        </p>
+      </Container>
+      <SignupPanel source="blog" />
+      <ClosingBand />
+    </>
+  );
+}

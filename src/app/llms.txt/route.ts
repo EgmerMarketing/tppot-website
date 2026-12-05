@@ -17,6 +17,14 @@ Functional Fourth Trimester: honest conversations about life after a baby, hoste
 ## Important
 The Postpartum OT shares educational information. It is not medical or professional advice. In crisis, call or text 988; in an emergency, call 911.
 
+## Key pages
+- Start here, by stage: https://thepostpartumot.com/start-here
+- Topics: https://thepostpartumot.com/topics
+- What is postpartum occupational therapy: https://thepostpartumot.com/what-is-postpartum-occupational-therapy
+- Podcast: https://thepostpartumot.com/podcast
+- Need help now (crisis lines and warning signs): https://thepostpartumot.com/need-help-now
+- FAQ: https://thepostpartumot.com/faq
+
 ## Contact
 - Email: hello@thepostpartumot.com
 - Website: https://thepostpartumot.com`;

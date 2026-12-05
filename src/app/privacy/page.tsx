@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import LegalPage from "@/components/page/LegalPage";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "What The Postpartum OT collects through its forms, how it is used, and how to ask for it to be deleted.",
+  alternates: { canonical: "/privacy" },
+};
+
+/*
+  Draft written from what the code does on Dec 4, 2026: the signup and
+  contact forms email the inbox through an email delivery service; no
+  analytics, ad pixels or cookies are set; the theme choice is kept in the
+  browser's local storage. Update this page when an email list tool, GA4 or
+  the consent banner is added. Needs Tyler's yes before it goes live.
+*/
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy Policy" crumb="Privacy" href="/privacy" updated="2026-12-04">
+      <p>
+        This policy explains what The Postpartum OT (Postpartum OT LLC) collects through thepostpartumot.com and what happens
+        to it.
+      </p>
+      <h2>What we collect</h2>
+      <ul>
+        <li>
+          <strong>Email signup:</strong> your email address, your first name if you give it, which updates you asked for, and
+          the page you signed up on.
+        </li>
+        <li>
+          <strong>Contact form:</strong> your name, email address, the option you chose under &quot;I am a&quot;, and your
+          message.
+        </li>
+      </ul>
+      <p>The forms never ask for health information. Please don&apos;t include health details in a message.</p>
+      <h2>How it is used</h2>
+      <p>
+        Form entries are sent by email to Melissa&apos;s inbox through an email delivery service, so she can reply to you
+        and send the updates you asked for. Your information is not sold or shared for advertising.
+      </p>
+      <h2>Cookies and tracking</h2>
+      <p>
+        This site does not use analytics, advertising pixels or tracking cookies. If you switch to dark mode, that choice is
+        saved in your own browser so the site remembers it. Our hosting provider keeps standard server logs, such as IP
+        addresses, to run and protect the site.
+      </p>
+      <p>
+        Podcast audio plays from the podcast&apos;s hosting service when you press play, and links to Apple Podcasts or
+        Spotify take you to those services, which have their own privacy policies.
+      </p>
+      <h2>Your choices</h2>
+      <p>
+        You can unsubscribe from emails at any time. To see, correct or delete what you have sent us, email{" "}
+        <a href="mailto:hello@thepostpartumot.com">hello@thepostpartumot.com</a> or use the{" "}
+        <Link href="/contact">contact form</Link>.
+      </p>
+      <h2>Children</h2>
+      <p>This site is for adults. We don&apos;t knowingly collect information from children.</p>
+      <h2>Changes</h2>
+      <p>If this policy changes, the date at the top of this page changes with it.</p>
+    </LegalPage>
+  );
+}
