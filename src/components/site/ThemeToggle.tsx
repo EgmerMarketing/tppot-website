@@ -13,20 +13,7 @@ function subscribe(onChange: () => void) {
   // Re-read whenever the theme attribute changes.
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  // Follow the system setting until the visitor picks a theme themselves.
-  const media = matchMedia("(prefers-color-scheme: dark)");
-  const onSystem = (event: MediaQueryListEvent) => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem("theme");
-    } catch {}
-    if (!saved) document.documentElement.setAttribute("data-theme", event.matches ? "dark" : "light");
-  };
-  media.addEventListener("change", onSystem);
-  return () => {
-    observer.disconnect();
-    media.removeEventListener("change", onSystem);
-  };
+  return () => observer.disconnect();
 }
 
 export default function ThemeToggle() {

@@ -43,14 +43,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7fafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#061726" },
-  ],
+  themeColor: "#f7fafa",
 };
 
-// Runs before paint so the saved or system theme is applied with no flash.
-const themeScript = `(function(){try{var s=localStorage.getItem("theme");var t=s==="light"||s==="dark"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
+// Runs before paint so a saved theme is applied with no flash. Light is the
+// default; dark only when the visitor picks it with the toggle.
+const themeScript = `(function(){var t="light";try{if(localStorage.getItem("theme")==="dark")t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();`;
 
 const jsonLd = [organizationSchema(), personSchema(), websiteSchema()];
 
