@@ -13,7 +13,7 @@ export const podcastGroups = [
   { id: "feeding", label: "Feeding", pattern: /feed|breastfeed|pump/i },
   { id: "development", label: "Baby development", pattern: /tummy time|toy|infant massage|power of touch|pediatric pelvic/i },
   { id: "mental-health", label: "Mental health", pattern: /baby blues|self-care|mental wellness|postpartum gap/i },
-  { id: "birth", label: "Birth stories and recovery", pattern: /birth|c-section|nicu|pelvic floor recovery|pain and leaking|preeclampsia|hormonal/i },
+  { id: "birth", label: "Birth stories and recovery", pattern: /birth doesn|story|c-section|nicu|pelvic floor recovery|pain and leaking|preeclampsia|hormonal/i },
   { id: "work", label: "Going back to work", pattern: /return to work/i },
   { id: "multiples", label: "Multiples", pattern: /multiple/i },
 ] as const;

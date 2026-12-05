@@ -67,7 +67,7 @@ export function List({ items }: { items: React.ReactNode[] }) {
   return (
     <ul className="max-w-[62ch] space-y-3">
       {items.map((item, i) => (
-        <li key={i} className="relative pl-6 text-[1.0625rem] leading-[1.7] before:absolute before:left-0 before:top-[0.8em] before:h-[1.5px] before:w-3 before:bg-accent-display">
+        <li key={i} className="relative pl-6 text-[1.0625rem] leading-[1.7] before:absolute before:left-0 before:top-[0.6em] before:size-2.5 before:border-l-[1.5px] before:border-t-[1.5px] before:border-accent-display">
           {item}
         </li>
       ))}

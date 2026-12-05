@@ -166,7 +166,7 @@ export const topics: Topic[] = [
   {
     slug: "postpartum-recovery",
     name: "Postpartum recovery",
-    h1: "Postpartum Recovery: How Long It Takes, What's Normal and What Helps",
+    h1: "Postpartum Recovery: What's Normal and What Helps",
     title: "Postpartum Recovery: What's Normal and What Helps",
     description:
       "Healing while you lift, carry and feed all day: postpartum recovery, warning signs and when to call, from occupational therapist Melissa O'Neal, OTR/L.",

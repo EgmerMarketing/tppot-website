@@ -104,7 +104,7 @@ const tones = ["navy", "teal", "surface"] as const;
 export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: Handout[]; headingLevel?: 3 | 4 }) {
   const H = headingLevel === 3 ? "h3" : "h4";
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className={cn("grid gap-3 sm:grid-cols-2", items.length === 5 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-4")}>
       {items.map((handout, i) => {
         const tone = tones[i % tones.length];
         const sub = tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted";
