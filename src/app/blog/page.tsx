@@ -1,42 +1,69 @@
 import type { Metadata } from "next";
-import { breadcrumbSchema } from "@/lib/schema";
+import Link from "next/link";
+import PageIntro from "@/components/page/PageIntro";
+import { Container, Section } from "@/components/page/Blocks";
+import { ClosingBand, SignupPanel } from "@/components/page/Shared";
 import { blogPosts } from "@/content/blog";
-import BlogFilter from "@/components/blog/BlogFilter";
+import { isParentPost, parentPostTopic } from "@/content/blog/audience";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Postpartum Questions Answered by an Occupational Therapist",
   description:
-    "Insights for OTs building postpartum practices. Articles on clinical practice, business strategy, and maternal health.",
+    "Practical ideas for life after a baby from occupational therapist Melissa O'Neal, OTR/L, written for tired parents. Short enough to read during a feed.",
+  alternates: { canonical: "/blog" },
 };
 
+const fmt = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
 export default function BlogPage() {
-  // Extract unique categories
-  const categories = Array.from(new Set(blogPosts.map((p) => p.category))).sort();
-
-  // Pass serializable data to the client component (no functions, no complex objects)
-  const posts = blogPosts.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    date: p.date,
-    excerpt: p.excerpt,
-    category: p.category,
-  }));
-
+  const posts = blogPosts.filter((p) => isParentPost(p.slug));
   return (
-    <main className="bg-[#FAF7F2]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Home", url: "https://thepostpartumot.com" }, { name: "Blog", url: "https://thepostpartumot.com/blog" }])) }} />
-      <section className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-32">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#0A3660] mb-4 font-serif">
-            Blog
-          </h1>
-          <p className="text-lg text-[#6B6560] font-serif max-w-lg mx-auto">
-            Insights for OTs building postpartum practices
-          </p>
-        </div>
-
-        <BlogFilter posts={posts} categories={categories} />
-      </section>
-    </main>
+    <>
+      <PageIntro
+        title="Postpartum Questions Answered by an Occupational Therapist"
+        wide
+        crumbs={[{ name: "Blog", href: "/blog" }]}
+        lead="Practical ideas from an occupational therapist, written for tired parents. Short enough to read during a feed."
+        disclaimer
+      />
+      <Section id="posts" title="Real life after a baby">
+        <ul className="max-w-[56rem] border-b border-line">
+          {posts.map((post) => (
+            <li key={post.slug} className="border-t border-line">
+              <article className="group relative grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-10">
+                <p className="font-sans text-[0.875rem] text-muted">
+                  {parentPostTopic[post.slug]}
+                  <span className="block tabular-nums">
+                    <time dateTime={post.date}>{fmt(post.date)}</time>
+                  </span>
+                </p>
+                <div>
+                  <h3 className="t-h3">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 after:absolute after:inset-0 group-hover:decoration-current"
+                    >
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 line-clamp-3 max-w-[64ch] text-muted">{post.excerpt}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Container>
+        <p className="max-w-[60ch] text-muted">
+          Writing for professionals lives on the{" "}
+          <Link href="/for-professionals#writing" className="tlink text-heading">
+            For Professionals
+          </Link>{" "}
+          page.
+        </p>
+      </Container>
+      <SignupPanel source="blog" />
+      <ClosingBand />
+    </>
   );
 }

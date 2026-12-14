@@ -1,0 +1,136 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import PageIntro from "@/components/page/PageIntro";
+import { ArrowLink, Byline, Capsule, Container, HelpBox, List, QuestionList, Section } from "@/components/page/Blocks";
+import { ClosingBand, EpisodeList, HandoutCards, SignupPanel } from "@/components/page/Shared";
+import { getTopic, topics } from "@/content/topics";
+import { handoutsFor } from "@/content/handouts";
+import { getBlogBySlug } from "@/content/blog";
+import { getEpisodes } from "@/lib/podcast";
+import { episodesForTopic } from "@/lib/episode-topics";
+import { BASE_URL, articleSchema } from "@/lib/schema";
+
+export const revalidate = 3600;
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return topics.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const topic = getTopic((await params).slug);
+  if (!topic) return {};
+  return {
+    title: topic.title,
+    description: topic.description,
+    alternates: { canonical: `/topics/${topic.slug}` },
+  };
+}
+
+export default async function TopicPage({ params }: Props) {
+  const topic = getTopic((await params).slug);
+  if (!topic) notFound();
+
+  const episodes = episodesForTopic(await getEpisodes(), topic.slug);
+  const topicHandouts = handoutsFor(topic.slug);
+  const posts = topic.relatedPosts.map(getBlogBySlug).filter((p) => p !== undefined);
+  const others = topics.filter((t) => t.slug !== topic.slug);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            articleSchema({
+              headline: topic.h1,
+              description: topic.description,
+              datePublished: topic.updated,
+              dateModified: topic.updated,
+              url: `${BASE_URL}/topics/${topic.slug}`,
+            }),
+          ),
+        }}
+      />
+      <PageIntro
+        title={topic.h1}
+        wide
+        crumbs={[
+          { name: "Topics", href: "/topics" },
+          { name: topic.name, href: `/topics/${topic.slug}` },
+        ]}
+        disclaimer
+      />
+
+      {topic.safety && <HelpBox />}
+      <Capsule>{topic.capsule}</Capsule>
+      <Container className="mt-6">
+        <Byline updated={topic.updated} />
+      </Container>
+
+      <Section id="questions" title={`${topic.name}: questions parents ask`}>
+        <QuestionList items={topic.questions.map((item) => ({ q: item.q, a: item.a.map((p) => <p key={p}>{p}</p>) }))} />
+      </Section>
+
+      <Section id="when-to-call" title="When to call your provider" className="pt-0 lg:pt-0">
+        <List items={topic.whenToCall} />
+        <ArrowLink href="/need-help-now" className="mt-6">
+          Urgent warning signs and help lines
+        </ArrowLink>
+      </Section>
+
+      {episodes.length > 0 && (
+        <Section id="episodes" title="Related Functional Fourth Trimester episodes" className="pt-0 lg:pt-0">
+          <EpisodeList episodes={episodes} />
+          <ArrowLink href="/podcast" className="mt-6">
+            All episodes
+          </ArrowLink>
+        </Section>
+      )}
+
+      {posts.length > 0 && (
+        <Section id="posts" title="Related reading" className="pt-0 lg:pt-0">
+          <ul className="max-w-[48rem] border-b border-line">
+            {posts.map((post) => (
+              <li key={post.slug} className="border-t border-line py-6">
+                <Link href={`/blog/${post.slug}`} className="group block">
+                  <h3 className="t-h3 underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-muted">{post.excerpt}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {topicHandouts.length > 0 && (
+        <Section
+          id="handouts"
+          title="Free handouts for this topic"
+          intro="Melissa's handouts are being prepared for download. Sign up below and you'll hear when they're ready."
+          className="pt-0 lg:pt-0"
+        >
+          <HandoutCards items={topicHandouts} />
+        </Section>
+      )}
+
+      <SignupPanel source={`topic-${topic.slug}`} />
+
+      <Section id="more-topics" title="More postpartum topics" className="pt-0 lg:pt-0">
+        <ul className="flex flex-wrap gap-x-8 gap-y-1">
+          {others.map((t) => (
+            <li key={t.slug}>
+              <ArrowLink href={`/topics/${t.slug}`}>{t.name}</ArrowLink>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <ClosingBand />
+    </>
+  );
+}

@@ -1,165 +1,140 @@
 import type { Metadata } from "next";
-import { Headphones, Play, ChevronRight } from "lucide-react";
-import { breadcrumbSchema, podcastSeriesSchema } from "@/lib/schema";
+import Link from "next/link";
+import PageIntro from "@/components/page/PageIntro";
+import { ArrowLink, Container, Section } from "@/components/page/Blocks";
+import { ClosingBand, SignupPanel } from "@/components/page/Shared";
+import EpisodePlayer from "@/components/site/EpisodePlayer";
+import { formatEpisodeDate, getEpisodes } from "@/lib/podcast";
+import { episodesForGroup, podcastGroups } from "@/lib/episode-topics";
+import { PODCAST, podcastSeriesSchema } from "@/lib/schema";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "The Functional Fourth Trimester Podcast | The Postpartum OT",
+  title: "Functional Fourth Trimester: The Postpartum Podcast for New Parents",
   description:
-    "Weekly conversations about building a postpartum OT practice. Clinical insights, business strategy, and honest talk with Melissa O'Neal.",
+    "Honest conversations about life after a baby with occupational therapist Melissa O'Neal, OTR/L, and guests: sleep, feeding, birth stories, going back to work and more.",
+  alternates: { canonical: "/podcast" },
 };
 
-const FFT = "https://functionalfourthtrimester.com";
+const anchor = (id: string) => `episode-${id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
 
-const episodes = [
-  {
-    number: 7,
-    title: "Tummy Time and Milestones: What to Expect in the Early Months",
-    date: "Mar 19, 2026",
-    duration: "27 min",
-    blog: `${FFT}/episodes/tummy-time-milestones-early-months`,
-  },
-  {
-    number: 6,
-    title: "Beyond Outnumbered: Practical Survival Strategies for Parents of Multiples",
-    date: "Mar 15, 2026",
-    duration: "29 min",
-    blog: `${FFT}/episodes/beyond-outnumbered-survival-strategies-parents-multiples`,
-  },
-  {
-    number: 5,
-    title: "The Power of Touch: How Infant Massage Supports Regulation and Bonding",
-    date: "Mar 8, 2026",
-    duration: "24 min",
-    blog: `${FFT}/episodes/power-of-touch-infant-massage-regulation-bonding`,
-  },
-  {
-    number: 4,
-    title: "From Chaos to Calm: Simple Sleep Strategies for New Parents",
-    date: "Feb 28, 2026",
-    duration: "19 min",
-    blog: `${FFT}/episodes/from-chaos-to-calm-sleep-strategies-new-parents`,
-  },
-  {
-    number: 3,
-    title: "Wired and Tired: How the Nervous System Shapes Infant Sleep",
-    date: "Feb 28, 2026",
-    duration: "18 min",
-    blog: `${FFT}/episodes/wired-and-tired-nervous-system-infant-sleep`,
-  },
-  {
-    number: 2,
-    title: "More Than Baby Blues: Understanding Postpartum Mood and Anxiety Disorders",
-    date: "Feb 28, 2026",
-    duration: "28 min",
-    blog: `${FFT}/episodes/more-than-baby-blues-postpartum-mood-anxiety`,
-  },
-  {
-    number: 1,
-    title: "Welcome to Functional Fourth Trimester: Rethinking Daily Life After Birth",
-    date: "Feb 28, 2026",
-    duration: "6 min",
-    blog: `${FFT}/episodes/welcome-to-functional-fourth-trimester`,
-  },
-];
+export default async function PodcastPage() {
+  const episodes = await getEpisodes();
+  const groups = podcastGroups
+    .map((g) => ({ ...g, items: episodesForGroup(episodes, g.pattern) }))
+    .filter((g) => g.items.length > 0);
 
-export default function PodcastPage() {
   return (
-    <main className="bg-[#FAF7F2]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema([{ name: "Home", url: "https://thepostpartumot.com" }, { name: "Podcast", url: "https://thepostpartumot.com/podcast" }])) }} />
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(podcastSeriesSchema()) }} />
-      <section className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16 py-24 md:py-32">
-        <div className="max-w-2xl mb-16">
-          <p className="text-[#469695] font-bold text-xs tracking-[0.2em] uppercase mb-6 font-sans">
-            The Podcast
-          </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-[#0A3660] mb-6 font-serif">
-            The Functional Fourth Trimester
-          </h1>
-          <p className="text-[17px] text-[#6B6560] leading-relaxed font-serif">
-            Weekly conversations about building a postpartum practice that makes
-            a real difference. Clinical insights, business strategy, and honest
-            talk from someone who has been in the trenches for over a decade.
-            New episodes every week.
-          </p>
-        </div>
-
-        {/* Platform Links */}
-        <div className="flex flex-wrap gap-4 mb-16">
-          <a
-            href="https://podcasts.apple.com/us/podcast/functional-fourth-trimester/id1881077069"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 bg-[#061D37] text-white px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-[#0A3660] transition-colors font-sans"
-          >
-            <Headphones className="w-4 h-4" strokeWidth={2} />
+      <PageIntro
+        title="The Postpartum Podcast for New Parents: Functional Fourth Trimester"
+        wide
+        crumbs={[{ name: "Podcast", href: "/podcast" }]}
+        lead="Honest conversations about life after a baby. Melissa talks with parents and experts about the real stuff, from sleep and feeding to going back to work and births that didn't go as planned."
+        disclaimer
+      >
+        <div className="flex flex-wrap gap-3">
+          <a href={PODCAST.apple} className="btn btn-on-navy">
             Apple Podcasts
           </a>
-          <a
-            href="https://open.spotify.com/show/0yuF6uerJGVWdhgysa7Ug3"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 border-2 border-[#0A3660]/15 text-[#0A3660] px-6 py-3.5 rounded-xl font-bold text-sm hover:border-[#0A3660]/30 transition-colors font-sans"
-          >
-            <Headphones className="w-4 h-4" strokeWidth={2} />
+          <a href={PODCAST.spotify} className="btn btn-outline-on-navy">
             Spotify
           </a>
         </div>
+      </PageIntro>
 
-        {/* Episode List */}
-        <div className="space-y-4 mb-16">
-          {episodes.map((ep) => (
-            <div
-              key={ep.number}
-              className="bg-white rounded-2xl shadow-sm shadow-[#0A3660]/4 hover:shadow-md hover:shadow-[#0A3660]/8 transition-shadow p-6 flex items-center gap-5"
-            >
-              <a
-                href="https://podcasts.apple.com/us/podcast/functional-fourth-trimester/id1881077069"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Listen to Episode ${ep.number} on Apple Podcasts`}
-                className="group w-14 h-14 rounded-xl bg-[#469695]/10 flex items-center justify-center flex-shrink-0 hover:bg-[#469695] transition-colors"
-              >
-                <Play
-                  className="w-6 h-6 text-[#469695] group-hover:text-white transition-colors"
-                  strokeWidth={1.5}
-                />
-              </a>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-3 mb-1">
-                  <p className="text-[11px] text-[#469695] font-bold tracking-wider uppercase font-sans">
-                    Episode {ep.number}
-                  </p>
-                  <span className="text-[11px] text-[#6B6560] font-sans">{ep.date}</span>
-                  <span className="text-[11px] text-[#6B6560] font-sans">{ep.duration}</span>
-                </div>
-                <a href={ep.blog} target="_blank" rel="noopener noreferrer" className="text-[15px] font-bold text-[#0A3660] font-sans hover:text-[#469695] transition-colors">
-                  {ep.title}
-                </a>
-              </div>
-              <a href={ep.blog} target="_blank" rel="noopener noreferrer" aria-label="Read show notes" className="text-[11px] text-[#469695] font-sans font-bold hover:text-[#357574] transition-colors flex-shrink-0 hidden md:block">
-                Show Notes
-              </a>
-            </div>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <div className="bg-[#E6F0F0] rounded-2xl p-8 md:p-12 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#0A3660] mb-4 font-serif">
-            Have a topic suggestion?
-          </h2>
-          <p className="text-[17px] text-[#6B6560] leading-relaxed mb-8 max-w-lg mx-auto font-serif">
-            The best episodes come from real questions. If there&apos;s something
-            you want to hear about, let us know.
+      <Section
+        id="latest"
+        title="Latest Functional Fourth Trimester episodes"
+        intro={episodes.length > 0 ? `${episodes.length} episodes, newest first.` : undefined}
+      >
+        {episodes.length === 0 ? (
+          <p className="max-w-[60ch] text-muted">
+            Episodes are loading slowly right now. You can listen on Apple Podcasts or Spotify in the meantime.
           </p>
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-2.5 bg-[#357574] text-white px-7 py-4 rounded-xl font-bold text-[15px] hover:bg-[#0A3660] transition-colors font-sans"
-          >
-            Contact Us
+        ) : (
+          <ol className="border-t border-line">
+            {episodes.map((episode) => (
+              <li key={episode.id} id={anchor(episode.id)} className="scroll-mt-28 border-b border-line">
+                <article className="grid gap-5 py-8 md:grid-cols-[6rem_1fr_auto] md:items-center md:gap-10">
+                  <p aria-hidden="true" className="font-serif text-[2.75rem] italic leading-none text-accent-display">
+                    {episode.number ?? "New"}
+                  </p>
+                  <div>
+                    <h3 className="t-h3">
+                      {episode.number ? <span className="sr-only">Episode {episode.number}: </span> : null}
+                      {episode.title}
+                    </h3>
+                    <p className="mt-2 font-sans text-[0.875rem] tabular-nums text-muted">
+                      {formatEpisodeDate(episode.date)}
+                      {episode.minutes ? `, ${episode.minutes} minutes` : ""}
+                    </p>
+                    <p className="mt-3 max-w-[68ch] text-muted">{episode.summary}</p>
+                  </div>
+                  {episode.audio && <EpisodePlayer src={episode.audio} title={episode.title} size="lg" />}
+                </article>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Section>
+
+      {groups.length > 0 && (
+        <Section id="by-topic" title="Postpartum podcast episodes by topic" className="pt-0 lg:pt-0">
+          <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {groups.map((group) => (
+              <div key={group.id} className="border-t-[1.5px] border-heading pt-5">
+                <h3 className="t-h3">{group.label}</h3>
+                <ul className="mt-4 space-y-1">
+                  {group.items.map((e) => (
+                    <li key={e.id}>
+                      <a href={`#${anchor(e.id)}`} className="inline-flex min-h-11 items-center py-1 text-[1rem] leading-snug text-ink underline decoration-line underline-offset-4 hover:decoration-current">
+                        {e.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <Section id="listen" title="Listen on Apple Podcasts or Spotify" className="border-t border-line">
+        <div className="flex flex-wrap gap-3">
+          <a href={PODCAST.apple} className="btn btn-primary">
+            Apple Podcasts
+          </a>
+          <a href={PODCAST.spotify} className="btn btn-secondary">
+            Spotify
           </a>
         </div>
-      </section>
-    </main>
+      </Section>
+
+      <Section id="host" title="About the host, Melissa O'Neal, OTR/L" className="border-t border-line">
+        <p className="max-w-[60ch] text-[1.0625rem] leading-[1.75]">
+          Melissa is an occupational therapist and the host of Functional Fourth Trimester. Her focus is daily life after
+          birth: the routines, roles and small tasks that suddenly feel hard, for moms, dads and everyone helping at home.
+        </p>
+        <ArrowLink href="/about" className="mt-6">
+          Meet Melissa
+        </ArrowLink>
+      </Section>
+
+      <Container>
+        <p className="max-w-[60ch] text-muted">
+          Are you a professional with something useful for parents?{" "}
+          <Link href="/for-professionals#podcast-guest" className="tlink text-heading">
+            Apply to be a guest
+          </Link>
+          .
+        </p>
+      </Container>
+
+      <SignupPanel source="podcast" />
+      <ClosingBand />
+    </>
   );
 }

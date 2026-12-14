@@ -1,12 +1,13 @@
-import type { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
 
+/* Stays closed to search engines until launch. Set SITE_LAUNCHED=true in
+   the production environment when the domain moves over. */
 export default function robots(): MetadataRoute.Robots {
+  if (process.env.SITE_LAUNCHED !== "true") {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/_next/'],
-    },
-    sitemap: 'https://thepostpartumot.com/sitemap.xml',
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
+    sitemap: "https://thepostpartumot.com/sitemap.xml",
   };
 }
