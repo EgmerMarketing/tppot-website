@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "@/components/site/Logo";
 import FooterSignup from "@/components/site/FooterSignup";
 import { footerNav, mainNav } from "@/lib/nav";
-import { PODCAST } from "@/lib/schema";
+import { PODCAST, SOCIAL } from "@/lib/schema";
 
 const linkClass =
   "inline-flex min-h-11 items-center font-sans text-[0.9375rem] text-on-navy-muted decoration-on-navy-accent underline-offset-4 transition-colors hover:text-on-navy hover:underline sm:min-h-10";
@@ -55,6 +55,16 @@ export default function Footer() {
                     Spotify
                   </a>
                 </li>
+              </ul>
+              <h2 className="mt-8 font-sans text-[0.9375rem] font-bold">Follow</h2>
+              <ul className="mt-4 grid gap-0.5">
+                {SOCIAL.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className={linkClass}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>

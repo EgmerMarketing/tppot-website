@@ -88,7 +88,7 @@ export default function SignupForm({
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5">
+    <form onSubmit={onSubmit} noValidate data-signup={source} className="grid gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-email`} className={labelClass}>

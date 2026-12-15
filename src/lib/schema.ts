@@ -14,6 +14,13 @@ export const PODCAST = {
   spotify: "https://open.spotify.com/show/0yuF6uerJGVWdhgysa7Ug3",
 };
 
+/** Profiles linked from the live WordPress site (crawled Dec 15, 2026). */
+export const SOCIAL = [
+  { label: "Instagram", href: "https://www.instagram.com/thepostpartumot/" },
+  { label: "Facebook group", href: "https://www.facebook.com/groups/1967522367025806" },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCiP8zC0g3LBP4qAmsLiQ6aw" },
+];
+
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
@@ -27,7 +34,7 @@ export function organizationSchema() {
       "Postpartum support for new moms and dads from an occupational therapist: sleep, feeding, recovery, routines and daily life after a baby.",
     email: "hello@thepostpartumot.com",
     areaServed: "US",
-    sameAs: [PODCAST.apple, PODCAST.spotify],
+    sameAs: [PODCAST.apple, PODCAST.spotify, ...SOCIAL.map((s) => s.href)],
   };
 }
 
@@ -75,7 +82,7 @@ export function podcastSeriesSchema() {
       "Honest conversations about life after a baby, with occupational therapist Melissa O'Neal, OTR/L, and guests.",
     author: { "@id": `${BASE_URL}/#melissa-oneal` },
     publisher: { "@id": `${BASE_URL}/#organization` },
-    sameAs: [PODCAST.apple, PODCAST.spotify],
+    sameAs: [PODCAST.apple, PODCAST.spotify, ...SOCIAL.map((s) => s.href)],
   };
 }
 

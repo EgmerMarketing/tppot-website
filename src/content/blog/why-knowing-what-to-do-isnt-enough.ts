@@ -78,5 +78,5 @@ Start by telling one person what you do and who you help. Post one piece of cont
 
 The confidence you are searching for is not found in another course. It is found in the doing.
 
-**Explore ThePostpartumOT.com** for resources, community, and guidance as you take your first steps into postpartum OT practice. The path is waiting for you, and so are the families who need what only you can offer.`,
+**[Explore The Postpartum OT for professionals](/for-professionals)** for resources, community, and guidance as you take your first steps into postpartum OT practice. The path is waiting for you, and so are the families who need what only you can offer.`,
 };

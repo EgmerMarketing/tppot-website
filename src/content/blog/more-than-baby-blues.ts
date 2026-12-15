@@ -78,7 +78,7 @@ A five minute walk outside. A phone call with a friend. Completing one household
 
 If you or someone you know is experiencing symptoms of a perinatal mood or anxiety disorder, help is available.
 
-**Postpartum Support International (PSI)** offers a helpline, online support groups, and a provider directory. Visit postpartum.net for more information.
+**Postpartum Support International (PSI)** offers a helpline, online support groups, and a provider directory. Visit [postpartum.net](https://postpartum.net/) for more information, or [find local support near you](https://postpartum.net/get-help/locations/).
 
 **The National Maternal Mental Health Hotline** is available 24 hours a day, 7 days a week, at **1-833-852-6262**. This free, confidential service provides support in English and Spanish with access to interpreters for additional languages.
 
@@ -92,5 +92,16 @@ Checking in regularly, offering practical help without being asked, listening wi
 
 If you are a support person, do not wait for the new mother to ask for help. Show up. Bring food. Hold the baby so she can shower. And most importantly, ask how she is really doing and be prepared to listen to the honest answer.
 
-You are not alone in this. Help exists. Recovery is possible. And reaching out is not a sign of weakness. It is one of the bravest things a mother can do.`,
+You are not alone in this. Help exists. Recovery is possible. And reaching out is not a sign of weakness. It is one of the bravest things a mother can do.
+
+## Practice Along and Further Reading
+
+- [Belly breathing demo](https://youtu.be/acUZdGd_3Dg)
+- [Belly breathing demo, second version](https://youtu.be/OXjlR4mXxSk)
+- [Belly breathing demo, third version](https://youtu.be/o79_gmO5ppg)
+- [Guided 5 minute breathing exercise](https://youtu.be/DbDoBzGY3vo)
+- [Progressive muscle relaxation exercise](https://youtu.be/SNqYG95j_UQ)
+- [Activity scheduling worksheets](https://positivepsychology.com/activity-scheduling-worksheets/)
+- [The cognitive behavioural frame of reference](https://musculoskeletalkey.com/the-cognitive-behavioural-frame-of-reference/)
+- [The power of routine: how establishing daily habits supports mental health](https://www.psych.on.ca/Public/Blog/2025/The-Power-of-Routine-How-Establishing-Daily-Habits)`,
 };
