@@ -1,5 +1,27 @@
 import type { NextConfig } from "next";
 
+/** Old WordPress post slugs to their new home. Podcast episode posts go to the podcast page. */
+const oldPostSlugs: Record<string, string> = {
+  "more-than-baby-blues-understanding-postpartum-mood-and-anxiety-disorders": "/blog/more-than-baby-blues",
+  "how-the-nervous-system-impacts-infant-sleep-and-what-you-can-do": "/blog/how-the-nervous-system-impacts-infant-sleep",
+  "how-to-stop-second-guessing-yourself-and-start-serving-moms-with-confidence": "/blog/how-to-stop-second-guessing",
+  "why-knowing-what-to-do-isnt-enough-the-confidence-gap-holding-postpartum-ots-back": "/blog/why-knowing-what-to-do-isnt-enough",
+  "from-overwhelmed-to-in-control-how-to-build-confidence-as-a-postpartum-care-professional": "/blog/from-overwhelmed-to-in-control",
+  "the-ot-advantage-why-occupational-therapists-are-perfectly-suited-to-run-mom-and-baby-classes": "/blog/the-ot-advantage",
+  "why-the-questions-we-ask-families-matter-more-than-the-answers": "/blog/why-the-questions-we-ask-families-matter",
+  "self-settling-vs-self-soothing-what-healthcare-professionals-need-to-know": "/blog/self-settling-vs-self-soothing",
+  "getting-paid-for-your-postpartum-ot-services-what-you-need-to-know": "/blog/getting-paid-for-postpartum-ot-services",
+  "the-invisible-weight-understanding-the-mental-load-of-new-motherhood": "/blog/the-invisible-weight",
+  "creating-moments-that-matter-a-guide-to-supporting-new-mothers-through-the-mental-load": "/blog/creating-moments-that-matter",
+  "being-you-is-your-superpower-why-authenticity-beats-conformity-in-business": "/blog/being-you-is-your-superpower",
+  "the-power-of-showing-up-why-ots-are-needed-in-postpartum-care": "/blog/the-power-of-showing-up",
+  "welcome-to-the-postpartum-ot-transforming-postpartum-care-for-families-everywhere": "/blog/welcome-to-the-postpartum-ot",
+  "tummy-time-and-milestones-what-to-expect-in-the-early-months": "/podcast",
+  "beyond-outnumbered-practical-survival-strategies-for-parents-of-multiple": "/podcast",
+  "the-power-of-touch-how-infant-massage-supports-regulation-and-bonding": "/podcast",
+  "welcome-to-functional-fourth-trimester": "/podcast",
+};
+
 const nextConfig: NextConfig = {
   images: {
     domains: ['thepostpartumot.com'],
@@ -16,6 +38,18 @@ const nextConfig: NextConfig = {
       { source: "/free-resources", destination: "/resources", permanent: true },
       { source: "/legal/privacy-policy", destination: "/privacy", permanent: true },
       { source: "/legal/terms-and-conditions", destination: "/terms", permanent: true },
+      // Live WordPress URLs, crawled Dec 15, 2026.
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/terms-and-conditions", destination: "/terms", permanent: true },
+      { source: "/legal-terms", destination: "/terms", permanent: true },
+      { source: "/consulting-agreement", destination: "/terms", permanent: true },
+      { source: "/refund-and-cancellation-policy", destination: "/terms", permanent: true },
+      { source: "/affiliate-marketing-disclaimer", destination: "/disclaimer", permanent: true },
+      { source: "/earning-disclaimer", destination: "/disclaimer", permanent: true },
+      { source: "/category/:path*", destination: "/blog", permanent: true },
+      { source: "/author/:path*", destination: "/blog", permanent: true },
+      ...Object.entries(oldPostSlugs).map(([source, slug]) => ({ source: `/${source}`, destination: slug, permanent: true })),
     ];
   },
   async headers() {

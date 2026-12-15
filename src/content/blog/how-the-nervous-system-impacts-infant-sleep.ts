@@ -14,7 +14,7 @@ The answer often lies in something most parents never learn about: the nervous s
 
 ## Guest Speaker: Kaili Ets
 
-This episode features Kaili Ets, a pediatric occupational therapist and holistic sleep specialist who brings a refreshingly different perspective to infant sleep. Rather than focusing on rigid sleep training methods, Kaili looks at sleep through the lens of nervous system regulation, and that changes everything.
+This episode features [Kaili Ets](https://kailiets.com/), a pediatric occupational therapist and holistic sleep specialist who brings a refreshingly different perspective to infant sleep. Rather than focusing on rigid sleep training methods, Kaili looks at sleep through the lens of nervous system regulation, and that changes everything.
 
 ## The Nervous System Connection
 

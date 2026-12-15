@@ -56,11 +56,15 @@ Rather than taking a rigid stance for or against any particular method, focus on
 
 Some families will choose more structured approaches. Others will choose fully responsive methods. Our role is not to judge their choice but to ensure they have accurate information, realistic expectations, and ongoing support.
 
+## Watch the Conversation
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/S-tEMKzp83o" title="Self settling vs self soothing video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+
 ## Supporting Families Forward
 
 The most important thing we can do for families navigating infant sleep is to normalize the struggle without dismissing it. Yes, infant sleep is biologically normal, even when it's hard. And yes, families deserve support and strategies to help everyone in the household get the rest they need to function.
 
 Hold both of these truths at the same time. Validate the exhaustion. Offer practical tools. And always, always bring it back to the relationship between parent and child, because that relationship is the foundation on which everything else is built.
 
-**Download our free sleep guide** for a comprehensive resource you can share with the families you serve. It includes age appropriate wake windows, sample routines, troubleshooting tips, and guidance for when to seek additional support.`,
+**[Download the free sleep guide](https://melissaoneal.kartra.com/page/supporting-infance-sleep-patterns)** for a comprehensive resource you can share with the families you serve. It includes age appropriate wake windows, sample routines, troubleshooting tips, and guidance for when to seek additional support.`,
 };

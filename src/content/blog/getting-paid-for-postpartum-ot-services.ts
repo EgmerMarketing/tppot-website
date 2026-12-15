@@ -68,6 +68,10 @@ Postpartum OT can be delivered in a variety of settings, each with its own billi
 
 Many successful practices combine multiple settings to create a comprehensive service model.
 
+## Watch the Conversation
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/wWsk23lKNyA" title="Getting paid for postpartum OT services video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+
 ## Next Steps
 
 Getting paid for your postpartum OT services is not only possible, it's happening right now for therapists across the country. The key is understanding your options, choosing the model that fits your practice, and communicating the value of your services clearly to both families and referral sources.
