@@ -5,6 +5,8 @@ import { Container, Section } from "@/components/page/Blocks";
 import { ClosingBand, SignupPanel } from "@/components/page/Shared";
 import { blogPosts } from "@/content/blog";
 import { isParentPost, parentPostTopic } from "@/content/blog/audience";
+import FramedPhoto from "@/components/page/FramedPhoto";
+import { postPhotos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Postpartum Questions Answered by an Occupational Therapist",
@@ -30,15 +32,21 @@ export default function BlogPage() {
         <ul className="max-w-[56rem] border-b border-line">
           {posts.map((post) => (
             <li key={post.slug} className="border-t border-line">
-              <article className="group relative grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-10">
-                <p className="font-sans text-[0.875rem] text-muted">
-                  {parentPostTopic[post.slug]}
-                  <span className="block tabular-nums">
-                    <time dateTime={post.date}>{fmt(post.date)}</time>
-                  </span>
-                </p>
+              <article className="group relative grid gap-5 py-8 sm:grid-cols-[13rem_1fr] sm:gap-8 md:grid-cols-[16rem_1fr] md:gap-10">
+                {postPhotos[post.slug] && (
+                  <FramedPhoto
+                    photo={postPhotos[post.slug]}
+                    aspect="aspect-[3/2]"
+                    rounded="rounded-frame-sm"
+                    sizes="(min-width: 768px) 16rem, (min-width: 640px) 13rem, 100vw"
+                    position={post.slug === "welcome-to-the-postpartum-ot" ? "50% 25%" : "center"}
+                  />
+                )}
                 <div>
-                  <h3 className="t-h3">
+                  <p className="font-sans text-[0.875rem] text-muted">
+                    {parentPostTopic[post.slug]}, <time dateTime={post.date} className="tabular-nums">{fmt(post.date)}</time>
+                  </p>
+                  <h3 className="t-h3 mt-2">
                     <Link
                       href={`/blog/${post.slug}`}
                       className="underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 after:absolute after:inset-0 group-hover:decoration-current"

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageIntro from "@/components/page/PageIntro";
+import FramedPhoto from "@/components/page/FramedPhoto";
+import { melissaPhotos } from "@/lib/photos";
 import { Container } from "@/components/page/Blocks";
 import { ClosingBand } from "@/components/page/Shared";
 import ContactForm from "@/components/site/ContactForm";
@@ -53,6 +55,12 @@ export default async function ContactPage({ searchParams }: Props) {
                 Need help now
               </Link>
             </div>
+            <FramedPhoto
+              photo={melissaPhotos.beach}
+              aspect="aspect-[4/5]"
+              sizes="(min-width: 1024px) 22rem, 100vw"
+              className="mt-8 w-full max-w-[22rem] max-lg:hidden"
+            />
           </aside>
         </div>
       </Container>

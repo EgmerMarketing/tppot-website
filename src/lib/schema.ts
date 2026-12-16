@@ -105,6 +105,7 @@ export function articleSchema(opts: {
   datePublished: string;
   dateModified: string;
   url: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -114,6 +115,7 @@ export function articleSchema(opts: {
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
     mainEntityOfPage: opts.url,
+    ...(opts.image ? { image: opts.image } : {}),
     author: { "@id": `${BASE_URL}/#melissa-oneal` },
     publisher: { "@id": `${BASE_URL}/#organization` },
   };

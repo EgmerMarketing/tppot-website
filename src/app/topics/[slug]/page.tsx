@@ -10,6 +10,8 @@ import { getBlogBySlug } from "@/content/blog";
 import { getEpisodes } from "@/lib/podcast";
 import { episodesForTopic } from "@/lib/episode-topics";
 import { BASE_URL, articleSchema } from "@/lib/schema";
+import FramedPhoto from "@/components/page/FramedPhoto";
+import { topicPhotos } from "@/lib/photos";
 
 export const revalidate = 3600;
 
@@ -36,6 +38,7 @@ export default async function TopicPage({ params }: Props) {
   const episodes = episodesForTopic(await getEpisodes(), topic.slug);
   const topicHandouts = handoutsFor(topic.slug);
   const posts = topic.relatedPosts.map(getBlogBySlug).filter((p) => p !== undefined);
+  const photo = topicPhotos[topic.slug];
   const others = topics.filter((t) => t.slug !== topic.slug);
 
   return (
@@ -50,6 +53,7 @@ export default async function TopicPage({ params }: Props) {
               datePublished: topic.updated,
               dateModified: topic.updated,
               url: `${BASE_URL}/topics/${topic.slug}`,
+              image: photo ? `${BASE_URL}${photo.src}` : undefined,
             }),
           ),
         }}
@@ -68,6 +72,9 @@ export default async function TopicPage({ params }: Props) {
       <Capsule>{topic.capsule}</Capsule>
       <Container className="mt-6">
         <Byline updated={topic.updated} />
+        {photo && (
+          <FramedPhoto photo={photo} sizes="(min-width: 1024px) 56rem, 100vw" className="mt-12 max-w-[56rem]" />
+        )}
       </Container>
 
       <Section id="questions" title={`${topic.name}: questions parents ask`}>
