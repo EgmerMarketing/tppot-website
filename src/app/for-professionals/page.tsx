@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageIntro from "@/components/page/PageIntro";
+import FramedPhoto from "@/components/page/FramedPhoto";
+import { melissaPhotos, postPhotos } from "@/lib/photos";
 import { List, Section } from "@/components/page/Blocks";
 import { ClosingBand } from "@/components/page/Shared";
 import { blogPosts } from "@/content/blog";
@@ -31,13 +33,23 @@ export default function ForProfessionalsPage() {
       />
 
       <Section id="podcast-guest" title="Be a guest on Functional Fourth Trimester">
-        <p className="max-w-[60ch] text-[1.0625rem] leading-[1.75]">
-          Share what you wish every new family knew. Melissa looks for conversations that are warm, practical and useful for
-          parents. Free to apply.
-        </p>
-        <Link href="/contact?as=professional" className="btn btn-primary mt-8">
-          Apply to be a guest
-        </Link>
+        <div className="grid items-start gap-10 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="max-w-[60ch] text-[1.0625rem] leading-[1.75]">
+              Share what you wish every new family knew. Melissa looks for conversations that are warm, practical and useful
+              for parents. Free to apply.
+            </p>
+            <Link href="/contact?as=professional" className="btn btn-primary mt-8">
+              Apply to be a guest
+            </Link>
+          </div>
+          <FramedPhoto
+            photo={melissaPhotos.beachSunrise}
+            aspect="aspect-[4/5]"
+            sizes="(min-width: 768px) 20rem, 100vw"
+            className="w-full max-w-[20rem] md:col-span-4 md:col-start-9"
+          />
+        </div>
       </Section>
 
       <Section id="lead-a-session" title="Lead a support group session" className="border-t border-line">
@@ -56,11 +68,22 @@ export default function ForProfessionalsPage() {
         <ul className="max-w-[56rem] border-b border-line">
           {writing.map((post) => (
             <li key={post.slug} className="border-t border-line py-6">
-              <Link href={`/blog/${post.slug}`} className="group block">
-                <h3 className="t-h3 underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
-                  {post.title}
-                </h3>
-                <p className="mt-2 line-clamp-2 max-w-[64ch] text-muted">{post.excerpt}</p>
+              <Link href={`/blog/${post.slug}`} className="group grid gap-5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8">
+                {postPhotos[post.slug] && (
+                  <FramedPhoto
+                    photo={postPhotos[post.slug]}
+                    aspect="aspect-[3/2]"
+                    rounded="rounded-frame-sm"
+                    sizes="(min-width: 640px) 11rem, 100vw"
+                    className="max-sm:hidden"
+                  />
+                )}
+                <div>
+                  <h3 className="t-h3 underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 max-w-[64ch] text-muted">{post.excerpt}</p>
+                </div>
               </Link>
             </li>
           ))}

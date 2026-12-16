@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/page/PageIntro";
+import FramedPhoto from "@/components/page/FramedPhoto";
+import { melissaPhotos } from "@/lib/photos";
 import { ArrowLink, Container, List, Section } from "@/components/page/Blocks";
 import { ClosingBand, SignupPanel } from "@/components/page/Shared";
 
@@ -13,16 +15,9 @@ export const metadata: Metadata = {
 /*
   Third person, confirmed facts only: OTR/L and host of the podcast. Her
   story, years of practice, licenses, other credentials, the Ability Village
-  role and the Lauren tribute all wait on Melissa's approval. No photo until
-  she clears one; her bracket P mark holds the frame.
+  role and the Lauren tribute all wait on Melissa's approval. Photos are the
+  ones already published on her live site (Tyler, Dec 15, 2026).
 */
-const corners = [
-  "left-3.5 top-3.5 border-l-2 border-t-2",
-  "right-3.5 top-3.5 border-r-2 border-t-2 rounded-tr-[6px]",
-  "right-3.5 bottom-3.5 border-b-2 border-r-2",
-  "left-3.5 bottom-3.5 border-b-2 border-l-2 rounded-bl-[6px]",
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -35,12 +30,14 @@ export default function AboutPage() {
       <Container className="pt-14 lg:pt-20">
         <div className="grid items-start gap-12 md:grid-cols-12 md:gap-10">
           <div className="echo echo-static w-full max-w-[17rem] rounded-[0_40px_0_40px] md:col-span-4">
-            <div aria-hidden="true" className="relative aspect-[4/5] rounded-[0_40px_0_40px] bg-navy text-on-navy-accent">
-              {corners.map((c) => (
-                <span key={c} className={`absolute size-7 border-on-navy-accent ${c}`} />
-              ))}
-              <span className="brand-mark absolute inset-[22%]" />
-            </div>
+            <FramedPhoto
+              photo={melissaPhotos.headshot}
+              aspect="aspect-[4/5]"
+              rounded="rounded-[0_40px_0_40px]"
+              sizes="(min-width: 768px) 17rem, 100vw"
+              position="50% 30%"
+              priority
+            />
           </div>
           <div className="md:col-span-8">
             <p className="capsule max-w-[56ch] font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] leading-[1.6] text-heading">
@@ -52,7 +49,8 @@ export default function AboutPage() {
       </Container>
 
       <Section id="why" title="Why Melissa O'Neal focuses on daily life after birth">
-        <div className="max-w-[62ch] space-y-4 text-[1.0625rem] leading-[1.75]">
+        <div className="grid items-start gap-10 md:grid-cols-12">
+        <div className="max-w-[62ch] space-y-4 text-[1.0625rem] leading-[1.75] md:col-span-7">
           <p>
             Occupational therapy helps people do what they want and need to do. When Melissa entered OT school, she realized
             that supporting new families fit within occupational therapy. For new parents, that includes sleep, roles and
@@ -62,6 +60,13 @@ export default function AboutPage() {
             She can&apos;t promise the early weeks will be easy. She wants every parent to feel held, cared for, and not
             alone. Stress, overwhelm and anxiety are okay to feel, and you deserve a plan that works for your family.
           </p>
+        </div>
+        <FramedPhoto
+          photo={melissaPhotos.overlook}
+          aspect="aspect-[4/5]"
+          sizes="(min-width: 768px) 20rem, 100vw"
+          className="w-full max-w-[20rem] md:col-span-4 md:col-start-9"
+        />
         </div>
       </Section>
 
