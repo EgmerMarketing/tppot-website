@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/site/Logo";
 import FooterSignup from "@/components/site/FooterSignup";
+import CookieSettingsButton from "@/components/site/CookieSettingsButton";
 import { footerNav, mainNav } from "@/lib/nav";
 import { PODCAST, SOCIAL } from "@/lib/schema";
 
@@ -40,6 +41,9 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <CookieSettingsButton className={linkClass} />
+                </li>
               </ul>
             </nav>
             <div className="col-span-2 sm:col-span-1">

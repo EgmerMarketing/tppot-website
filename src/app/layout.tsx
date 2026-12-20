@@ -3,6 +3,8 @@ import { Lato, Lora } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
+import CookieConsent from "@/components/site/CookieConsent";
+import { googleTagGateScript } from "@/lib/google-tag";
 import { BASE_URL, organizationSchema, personSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
@@ -56,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${lato.variable} ${lora.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: googleTagGateScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
@@ -75,6 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <Footer />
+          <CookieConsent />
         </MotionConfig>
       </body>
     </html>

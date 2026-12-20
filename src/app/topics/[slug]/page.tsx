@@ -118,7 +118,11 @@ export default async function TopicPage({ params }: Props) {
         <Section
           id="handouts"
           title="Free handouts for this topic"
-          intro="Melissa's handouts are being prepared for download. Sign up below and you'll hear when they're ready."
+          intro={
+            topicHandouts.some((h) => h.href)
+              ? "Download the guides marked ready below as free PDFs. Sign up below to hear when the remaining handouts are added."
+              : "Melissa's handouts are being prepared for download. Sign up below and you'll hear when they're ready."
+          }
           className="pt-0 lg:pt-0"
         >
           <HandoutCards items={topicHandouts} />

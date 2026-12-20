@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Download } from "lucide-react";
 import HelpNow from "@/components/home/HelpNow";
 import SignupForm from "@/components/site/SignupForm";
 import EpisodePlayer from "@/components/site/EpisodePlayer";
@@ -100,7 +101,7 @@ export function EpisodeList({ episodes, headingLevel = 3 }: { episodes: Episode[
 
 const tones = ["navy", "teal", "surface"] as const;
 
-/** Typographic handout covers. Files are not ready yet, so covers do not link to downloads. */
+/** Typographic handout covers. Handouts with an href render an accessible PDF download link. */
 export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: Handout[]; headingLevel?: 3 | 4 }) {
   const H = headingLevel === 3 ? "h3" : "h4";
   return (
@@ -112,7 +113,7 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
           <li
             key={handout.title}
             className={cn(
-              "relative flex min-h-[15rem] flex-col rounded-frame-card p-6",
+              "relative flex min-h-[16rem] flex-col rounded-frame-card p-6",
               tone === "navy" && "bg-navy text-on-navy dark:border dark:border-white/8",
               tone === "teal" && "bg-teal text-on-teal",
               tone === "surface" && "border border-line bg-surface text-heading",
@@ -120,8 +121,29 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
           >
             <span aria-hidden="true" className="absolute left-5 top-5 size-5 border-l-[1.5px] border-t-[1.5px] border-current opacity-50" />
             <span className={cn("mt-8 font-sans text-[0.875rem]", sub)}>{handout.topic}</span>
-            <H className={cn("t-h3 mt-auto", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>{handout.title}</H>
+            <H className={cn("t-h3 mt-auto pt-4", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>{handout.title}</H>
             <p className={cn("mt-3 text-[0.98rem] leading-snug", sub)}>{handout.blurb}</p>
+            {handout.href ? (
+              <a
+                href={handout.href}
+                download
+                className={cn(
+                  "mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors",
+                  tone === "navy" && "bg-white text-[#0a3660] hover:bg-[#e6f0f0] [--ring-gap:var(--band-navy)]",
+                  tone === "teal" && "bg-[#061726] text-white hover:bg-[#0b2238] [--ring-gap:var(--band-teal)]",
+                  tone === "surface" && "btn btn-primary [--ring-gap:var(--surface)]",
+                )}
+              >
+                <Download aria-hidden="true" strokeWidth={2} className="size-4 shrink-0" />
+                <span>
+                  Download guide (PDF)<span className="sr-only">: {handout.title}</span>
+                </span>
+              </a>
+            ) : (
+              <span className={cn("mt-5 inline-block font-sans text-[0.875rem]", sub)}>
+                Coming soon
+              </span>
+            )}
           </li>
         );
       })}

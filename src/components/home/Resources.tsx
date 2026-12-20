@@ -1,19 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { handouts } from "@/content/handouts";
 import { cn } from "@/lib/utils";
-
-/* Handout titles come from Melissa's existing family handouts (copy doc,
-   Nov 4, 2026). Covers are typographic: no stock or AI imagery. */
-const handouts = [
-  { title: "Sleep Schedules and Wake Windows", topic: "Sleep" },
-  { title: "Split Nights", topic: "Sleep" },
-  { title: "Tummy Time Doesn't Have to Happen on the Floor", topic: "Development" },
-  { title: "Moving to a Crib", topic: "Sleep" },
-  { title: "Conversation Starters", topic: "For family and friends" },
-  { title: "Short Naps", topic: "Sleep" },
-  { title: "Traveling with a Baby", topic: "Daily life" },
-  { title: "Night Weaning", topic: "Feeding" },
-] as const;
 
 const tones = ["navy", "teal", "surface"] as const;
 
@@ -35,39 +23,39 @@ export default function Resources() {
         <ul aria-label="Free handouts" tabIndex={0} className="rail mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 pt-2 sm:px-6">
           {handouts.map((handout, i) => {
             const tone = tones[i % tones.length];
+            const cardClass = cn(
+              "relative flex aspect-[3/4] w-[15.5rem] flex-col rounded-frame-card p-6 sm:w-[17rem]",
+              tone === "navy" && "bg-navy text-on-navy dark:border dark:border-white/8",
+              tone === "teal" && "bg-teal text-on-teal",
+              tone === "surface" && "border border-line bg-surface text-heading",
+            );
+            const subClass = cn(
+              "font-sans text-[0.875rem]",
+              tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted",
+            );
+            const inner = (
+              <>
+                <span aria-hidden="true" className="absolute left-5 top-5 size-5 border-l-[1.5px] border-t-[1.5px] border-current opacity-50" />
+                <span className={cn("mt-8", subClass)}>{handout.topic}</span>
+                <h3 className={cn("t-h3 mt-auto", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>
+                  {handout.title}
+                </h3>
+                <span className={cn("mt-5", subClass)}>
+                  {handout.href ? "Free download (PDF)" : "The Postpartum OT"}
+                </span>
+              </>
+            );
             return (
               <li key={handout.title} className="echo shrink-0 snap-start rounded-frame-card">
-                <Link
-                  href="/resources"
-                  className={cn(
-                    "relative flex aspect-[3/4] w-[15.5rem] flex-col rounded-frame-card p-6 sm:w-[17rem]",
-                    tone === "navy" && "bg-navy text-on-navy dark:border dark:border-white/8",
-                    tone === "teal" && "bg-teal text-on-teal",
-                    tone === "surface" && "border border-line bg-surface text-heading",
-                  )}
-                >
-                  {/* One bracket corner from the brand mark */}
-                  <span aria-hidden="true" className="absolute left-5 top-5 size-5 border-l-[1.5px] border-t-[1.5px] border-current opacity-50" />
-                  <span
-                    className={cn(
-                      "mt-8 font-sans text-[0.875rem]",
-                      tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted",
-                    )}
-                  >
-                    {handout.topic}
-                  </span>
-                  <h3 className={cn("t-h3 mt-auto", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>
-                    {handout.title}
-                  </h3>
-                  <span
-                    className={cn(
-                      "mt-5 font-sans text-[0.875rem]",
-                      tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted",
-                    )}
-                  >
-                    The Postpartum OT
-                  </span>
-                </Link>
+                {handout.href ? (
+                  <a href={handout.href} download className={cardClass}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link href="/resources" className={cardClass}>
+                    {inner}
+                  </Link>
+                )}
               </li>
             );
           })}
