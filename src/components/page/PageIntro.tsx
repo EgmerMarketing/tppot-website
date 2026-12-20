@@ -40,9 +40,9 @@ export default function PageIntro({
           }}
         />
       )}
-      <div className="mx-auto max-w-[84rem] px-4 pb-20 pt-[calc(var(--header-h)+3rem)] sm:px-6 lg:px-10 lg:pb-28 lg:pt-[calc(var(--header-h)+4.5rem)]">
+      <div className="mx-auto max-w-[84rem] px-4 pb-12 pt-[calc(var(--header-h)+1.75rem)] sm:px-6 lg:px-10 lg:pb-16 lg:pt-[calc(var(--header-h)+2.5rem)]">
         {crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-8">
+          <nav aria-label="Breadcrumb" className="mb-4">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[0.875rem] text-on-navy-muted">
               {trail.map((crumb, i) => {
                 const last = i === trail.length - 1;
@@ -64,13 +64,13 @@ export default function PageIntro({
             </ol>
           </nav>
         )}
-        <h1 id="page-title" className={cn("t-h1-page", wide ? "max-w-[24ch]" : "max-w-[20ch]")}>
+        <h1 id="page-title" className={cn("t-h1-page", wide ? "max-w-[28ch]" : "max-w-[20ch]")}>
           {title}
         </h1>
-        {lead && <div className="t-lead mt-7 max-w-[58ch] text-on-navy-muted">{lead}</div>}
-        {children && <div className="mt-9">{children}</div>}
+        {lead && <div className="t-lead mt-5 max-w-[58ch] text-on-navy-muted">{lead}</div>}
+        {children && <div className="mt-6">{children}</div>}
         {disclaimer && (
-          <p className="mt-8 max-w-[60ch] font-sans text-[0.875rem] text-on-navy-muted">
+          <p className="mt-6 max-w-[60ch] font-sans text-[0.875rem] text-on-navy-muted">
             Educational information, not medical or professional advice. In crisis? Call or text{" "}
             <a href="tel:988" className="tlink text-on-navy">
               988

@@ -28,8 +28,10 @@ export const homeQuestions = [
 
 export default function Questions() {
   return (
-    <section aria-labelledby="questions-title" className="mx-auto max-w-[84rem] px-4 pb-[72px] pt-20 sm:px-6 lg:px-10 lg:pb-28 lg:pt-28">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+    /* Full-bleed mist teal surface with a top rule so the FAQ reads as its
+       own section between the Meet Melissa section and the teal help band. */
+    <section aria-labelledby="questions-title" className="border-t border-[rgb(10_54_96/0.16)] bg-chip pb-[72px] pt-20 lg:pb-28 lg:pt-28 dark:border-white/10">
+      <div className="mx-auto grid max-w-[84rem] gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <div>
@@ -46,9 +48,9 @@ export default function Questions() {
           </div>
         </div>
 
-        <div className="border-b border-line lg:col-span-7 lg:col-start-6">
+        <div className="border-b border-[rgb(10_54_96/0.2)] lg:col-span-7 lg:col-start-6 dark:border-white/16">
           {homeQuestions.map((item) => (
-            <article key={item.q} className="border-t border-line py-8 sm:py-10">
+            <article key={item.q} className="border-t border-[rgb(10_54_96/0.2)] py-8 sm:py-10 dark:border-white/16">
               <h3 className="font-serif text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)] leading-[1.22] tracking-[-0.01em]">{item.q}</h3>
               <p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-[1.75] text-ink">{item.a}</p>
             </article>

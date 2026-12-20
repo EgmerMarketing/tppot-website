@@ -32,13 +32,24 @@ export default function Podcast({ episodes, total }: { episodes: Episode[]; tota
             {episodes.map((episode) => (
               <li key={episode.id} className="group border-b border-white/14 transition-colors duration-300 [@media(pointer:fine)]:hover:bg-white/[0.04]">
                 <article className="grid gap-5 py-8 md:grid-cols-[7rem_1fr_auto] md:items-center md:gap-10 md:px-4 lg:py-10">
-                  <p
-                    aria-hidden="true"
-                    className="t-num font-serif italic text-on-navy-accent transition-transform duration-300 ease-(--ease-out-soft) group-hover:translate-x-1.5"
-                  >
-                    {episode.number ?? "New"}
-                  </p>
+                  {episode.number ? (
+                    <p
+                      aria-hidden="true"
+                      className="t-num font-serif italic text-on-navy-accent transition-transform duration-300 ease-(--ease-out-soft) group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                    >
+                      {episode.number}
+                    </p>
+                  ) : (
+                    /* Episodes without a number get a "New episode" badge above the
+                       title instead of a wide italic "New" in the number column. */
+                    <div aria-hidden="true" className="hidden md:block" />
+                  )}
                   <div>
+                    {!episode.number && (
+                      <p className="mb-3 inline-flex items-center rounded-full border border-on-navy-accent/60 bg-on-navy-accent/10 px-3 py-1 font-sans text-[0.875rem] font-bold leading-tight text-on-navy-accent">
+                        New episode
+                      </p>
+                    )}
                     <h3 className="t-h3">
                       {episode.number ? <span className="sr-only">Episode {episode.number}: </span> : null}
                       {episode.title}
@@ -60,9 +71,9 @@ export default function Podcast({ episodes, total }: { episodes: Episode[]; tota
           </p>
         )}
 
-        <Link href="/podcast" className="tlink arrow-link mt-10 inline-flex min-h-11 items-center gap-2 text-on-navy">
+        <Link href="/podcast" className="tlink arrow-link mt-10 inline-flex min-h-11 items-center gap-2 text-[1.25rem] text-on-navy">
           See all {total > 0 ? `${total} episodes` : "episodes"}
-          <ArrowRight aria-hidden="true" strokeWidth={2} className="size-4" />
+          <ArrowRight aria-hidden="true" strokeWidth={2} className="size-5 shrink-0" />
         </Link>
       </div>
     </section>

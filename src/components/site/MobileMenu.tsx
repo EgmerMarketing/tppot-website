@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import Logo from "@/components/site/Logo";
-import { footerNav, helpHref, mainNav } from "@/lib/nav";
+import { footerNav, helpHref, mainNav, topicNav } from "@/lib/nav";
 
 /**
  * Small-screen menu on the native dialog element (focus trap, Escape to close
@@ -78,6 +78,31 @@ export default function MobileMenu() {
                   >
                     {item.label}
                   </Link>
+                  {item.href === "/topics" && (
+                    <ul aria-label="Topic pages" className="mb-3 ml-1 grid gap-0.5 border-l-[1.5px] border-on-navy-accent/60 pl-4">
+                      {topicNav.map((topic) => (
+                        <li key={topic.href}>
+                          <Link
+                            href={topic.href}
+                            onClick={close}
+                            aria-current={pathname === topic.href ? "page" : undefined}
+                            className="flex min-h-11 cursor-pointer items-center py-1.5 font-sans text-[1.0625rem] leading-snug text-on-navy-muted hover:text-on-navy aria-[current=page]:font-bold aria-[current=page]:text-on-navy"
+                          >
+                            {topic.label}
+                          </Link>
+                        </li>
+                      ))}
+                      <li>
+                        <Link
+                          href="/topics"
+                          onClick={close}
+                          className="flex min-h-11 cursor-pointer items-center py-1.5 font-sans text-[1.0625rem] font-bold leading-snug text-on-navy underline decoration-on-navy-accent underline-offset-4"
+                        >
+                          All topics
+                        </Link>
+                      </li>
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

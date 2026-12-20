@@ -72,7 +72,7 @@ export default function EpisodePlayer({
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} episode: ${title}`}
         className={cn(
-          "relative grid shrink-0 place-items-center rounded-full transition-transform duration-300 ease-(--ease-out-soft) hover:scale-[1.04] active:scale-[0.96]",
+          "relative grid shrink-0 cursor-pointer place-items-center rounded-full transition-[transform,box-shadow] duration-300 ease-(--ease-out-soft) hover:scale-[1.04] hover:shadow-[0_0_0_3px_var(--ring-gap),0_0_0_5px_var(--echo)] active:scale-[0.96] motion-reduce:transition-none motion-reduce:hover:scale-100",
           tone === "navy" ? "bg-white text-navy" : "bg-btn text-btn-fg",
           big ? "size-[60px]" : "size-[52px]",
         )}

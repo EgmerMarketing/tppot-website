@@ -17,17 +17,22 @@ export function Section({
   intro,
   children,
   className,
+  tone = "default",
 }: {
   id: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
+  /** "tinted" gives the section a full-width mist teal surface so neighbouring sections read as separate. */
+  tone?: "default" | "tinted";
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-28 py-14 lg:py-20", className)}>
+    <section
+      id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-28 py-14 lg:py-20", tone === "tinted" && "section-tinted border-t border-line", className)}
+    >
       <Container>
-        <h2 id={`${id}-title`} className="t-h2-page max-w-[24ch]">
+        <h2 id={`${id}-title`} className="t-h2-page max-w-[24ch] text-balance">
           {title}
         </h2>
         {intro && <div className="t-lead mt-5 max-w-[60ch] text-muted">{intro}</div>}
@@ -67,7 +72,9 @@ export function List({ items }: { items: React.ReactNode[] }) {
   return (
     <ul className="max-w-[62ch] space-y-3">
       {items.map((item, i) => (
-        <li key={i} className="relative pl-6 text-[1.0625rem] leading-[1.7] before:absolute before:left-0 before:top-[0.6em] before:size-2.5 before:border-l-[1.5px] before:border-t-[1.5px] before:border-accent-display">
+        <li key={i} className="relative pl-6 text-[1.0625rem] leading-[1.7]">
+          {/* Solid round bullet, decorative only, aligned to the first line. */}
+          <span aria-hidden="true" className="absolute left-0.5 top-[0.7em] size-2 rounded-full bg-accent-display" />
           {item}
         </li>
       ))}

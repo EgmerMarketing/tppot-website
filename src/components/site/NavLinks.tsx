@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import TopicsMenu from "@/components/site/TopicsMenu";
 import { mainNav } from "@/lib/nav";
 
 export default function NavLinks() {
@@ -10,6 +11,7 @@ export default function NavLinks() {
     <ul className="flex items-center gap-7">
       {mainNav.map((item) => {
         const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+        if (item.href === "/topics") return <TopicsMenu key={item.href} />;
         return (
           <li key={item.href}>
             <Link
