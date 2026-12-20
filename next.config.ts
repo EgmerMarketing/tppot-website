@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
       { source: "/earning-disclaimer", destination: "/disclaimer", permanent: true },
       { source: "/category/:path*", destination: "/blog", permanent: true },
       { source: "/author/:path*", destination: "/blog", permanent: true },
+      { source: "/feed", destination: "/blog", permanent: true },
       ...Object.entries(oldPostSlugs).map(([source, slug]) => ({ source: `/${source}`, destination: slug, permanent: true })),
     ];
   },

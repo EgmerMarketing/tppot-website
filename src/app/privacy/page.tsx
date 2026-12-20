@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" crumb="Privacy" href="/privacy" updated="2026-12-04">
+    <LegalPage title="Privacy Policy" crumb="Privacy" href="/privacy" updated="2026-12-20">
       <p>
         This policy explains what The Postpartum OT (Postpartum OT LLC) collects through thepostpartumot.com and what happens
         to it.
@@ -41,9 +41,12 @@ export default function PrivacyPage() {
       </p>
       <h2>Cookies and tracking</h2>
       <p>
-        This site does not use analytics, advertising pixels or tracking cookies. If you switch to dark mode, that choice is
-        saved in your own browser so the site remembers it. Our hosting provider keeps standard server logs, such as IP
-        addresses, to run and protect the site.
+        This site uses optional Google Analytics (GA4) to understand which articles and handouts are most helpful. Analytics
+        cookies stay off by default until you accept them in our cookie banner, and they stay off if your browser sends a
+        Global Privacy Control signal. You can change or withdraw your choice at any time using the Cookie settings button in
+        the footer. We do not use advertising pixels. If you switch to dark mode, that choice is saved in your own browser so
+        the site remembers it. Our hosting provider keeps standard server logs, such as IP addresses, to run and protect the
+        site.
       </p>
       <p>
         Podcast audio plays from the podcast&apos;s hosting service when you press play, and links to Apple Podcasts or

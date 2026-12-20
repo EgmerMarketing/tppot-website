@@ -9,14 +9,12 @@ import { helpLines } from "@/lib/helplines";
 export const metadata: Metadata = {
   title: "Free Postpartum Handouts and Checklists for New Parents",
   description:
-    "Free handouts from occupational therapist Melissa O'Neal on wake windows, split nights, short naps, moving to a crib, tummy time and more.",
+    "Free handouts from occupational therapist Melissa O'Neal on safe sleep, gentle night weaning, wake windows, split nights, short naps, moving to a crib, tummy time and more.",
   alternates: { canonical: "/resources" },
 };
 
 /*
-  Handout files have not been sent yet, so covers do not link to downloads.
-  The postpartum plan template and Who to Call list are new and still need
-  writing. Safety resources are never behind an email form.
+  Safety resources are never behind an email form.
 */
 export default function ResourcesPage() {
   const forParents = handouts.filter((h) => h.audience === "parents");
@@ -30,15 +28,15 @@ export default function ResourcesPage() {
         lead="Print them, save them to your phone, or share them with whoever is helping you. Take what fits your family and leave the rest."
         disclaimer
       >
-        <a href="#signup" className="btn btn-on-navy">
-          Tell me when they&apos;re ready
+        <a href="#handouts" className="btn btn-on-navy">
+          Browse free handouts
         </a>
       </PageIntro>
 
       <Section
         id="handouts"
         title="Free handouts for sleep, feeding and daily life"
-        intro="Melissa's handouts are being prepared for download. Sign up below and you'll hear when they're ready."
+        intro="Download Melissa's Safe Sleep and Harm Reduction guide and Gentle Night Weaning guide as free PDFs below. More handouts are on the way, and you can sign up below to hear when new ones are added."
       >
         <HandoutCards items={forParents} />
       </Section>
@@ -74,10 +72,10 @@ export default function ResourcesPage() {
       </Section>
 
       <SignupPanel
-        title="Where should we send your handouts?"
-        lead="Leave your email and you'll hear when the handouts are ready to download. No health questions, ever."
+        title="Get notified when new handouts are added"
+        lead="Leave your email and you'll hear when new guides are ready to download. No health questions, ever."
         source="resources"
-        submitLabel="Send me the handouts"
+        submitLabel="Send me new handouts"
       />
       <ClosingBand />
     </>

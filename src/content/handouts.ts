@@ -1,8 +1,6 @@
 /*
-  Melissa's existing family handouts, titles and card text from the copy doc
-  (Nov 4, 2026). The files themselves have not been sent yet, so nothing
-  links to a download. Postpartum Plan and Who to Call are new and still need
-  writing; they stay off the site until they exist.
+  Melissa's family handouts. Live PDFs live in public/handouts/ and carry an
+  href; remaining handouts stay without an href until their PDFs are ready.
 */
 export type Handout = {
   title: string;
@@ -11,9 +9,27 @@ export type Handout = {
   /** Topic page slugs this handout belongs to. */
   topics: string[];
   audience: "parents" | "family";
+  /** Hosted PDF path under /handouts/ when available for direct download. */
+  href?: string;
 };
 
 export const handouts: Handout[] = [
+  {
+    title: "Safe Sleep and Harm Reduction",
+    topic: "Sleep",
+    blurb: "Clear AAP safe sleep guidance and practical overnight harm-reduction strategies for exhausted families.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/safe-sleep-and-harm-reduction-handout.pdf",
+  },
+  {
+    title: "Dropping Feeds, Dream Feeding, and Gentle Night Weaning",
+    topic: "Feeding",
+    blurb: "Gentle, responsive approaches to dream feeding, dropping feeds and night weaning when your family feels ready.",
+    topics: ["feeding-routines", "postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/dropping-feeds-dream-feeding-night-weaning-handout.pdf",
+  },
   {
     title: "Sleep Schedules and Wake Windows",
     topic: "Sleep",
@@ -40,13 +56,6 @@ export const handouts: Handout[] = [
     topic: "Sleep",
     blurb: "Gentle ways to move from your bed or room to a crib.",
     topics: ["postpartum-sleep"],
-    audience: "parents",
-  },
-  {
-    title: "Night Weaning",
-    topic: "Feeding",
-    blurb: "Gentle approaches for families who feel ready, from 9 months.",
-    topics: ["feeding-routines", "postpartum-sleep"],
     audience: "parents",
   },
   {
