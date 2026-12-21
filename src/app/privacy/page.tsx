@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   the consent banner is added. Approved by Tyler, Dec 5, 2026.
   Updated Dec 20, 2026: email signups now go to Melissa's umails.app list
   (double opt-in) instead of being emailed to her inbox.
+  Updated Dec 20, 2026: the contact form is now Melissa's uforms.app form,
+  embedded on the contact page, instead of the site's own form.
 */
 export default function PrivacyPage() {
   return (
@@ -30,16 +32,17 @@ export default function PrivacyPage() {
           <strong>Email signup:</strong> your email address and your first name if you give it.
         </li>
         <li>
-          <strong>Contact form:</strong> your name, email address, the option you chose under &quot;I am a&quot;, and your
-          message.
+          <strong>Contact form:</strong> your name, email address, the option you chose under &quot;I am a&quot; if you
+          pick one, your message, and your agreement to be contacted about your request.
         </li>
       </ul>
       <p>The forms never ask for health information. Please don&apos;t include health details in a message.</p>
       <h2>How it is used</h2>
       <p>
         Email signups are sent to Melissa&apos;s email list, which is managed with umails.app. We use a double opt-in, so
-        you will get an email asking you to confirm your address before you receive her updates. Contact form messages are
-        sent by email to Melissa&apos;s inbox through an email delivery service, so she can reply to you. Your information
+        you will get an email asking you to confirm your address before you receive her updates. The contact form on our
+        contact page is provided by uforms.app and loads from uforms.app inside that page. When you send it, your
+        message is stored in Melissa&apos;s uforms.app account so she can read it and reply to you by email. Your information
         is not sold or shared for advertising.
       </p>
       <h2>Cookies and tracking</h2>

@@ -5,7 +5,7 @@ import FramedPhoto from "@/components/page/FramedPhoto";
 import { melissaPhotos } from "@/lib/photos";
 import { Container } from "@/components/page/Blocks";
 import { ClosingBand } from "@/components/page/Shared";
-import ContactForm from "@/components/site/ContactForm";
+import UformsContactEmbed from "@/components/site/UformsContactEmbed";
 
 export const metadata: Metadata = {
   title: "Contact Melissa at The Postpartum OT",
@@ -13,11 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-type Props = { searchParams: Promise<{ as?: string }> };
-
-export default async function ContactPage({ searchParams }: Props) {
-  const as = (await searchParams).as;
-  const audience = as === "professional" || as === "parent" || as === "media" ? as : "";
+export default function ContactPage() {
   return (
     <>
       <PageIntro
@@ -27,12 +23,12 @@ export default async function ContactPage({ searchParams }: Props) {
       />
       <Container className="py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          <section aria-labelledby="form-title" className="lg:col-span-7">
+          <section aria-labelledby="form-title" className="min-w-0 lg:col-span-7">
             <h2 id="form-title" className="t-h2-band">
               Send a message
             </h2>
             <div className="mt-8">
-              <ContactForm defaultAudience={audience} />
+              <UformsContactEmbed />
             </div>
           </section>
           <aside aria-labelledby="urgent-title" className="lg:col-span-4 lg:col-start-9">
