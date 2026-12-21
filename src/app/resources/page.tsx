@@ -54,12 +54,12 @@ export default function ResourcesPage() {
         intro="Free, with no email required. A parent in trouble should never have to sign up first."
         className="border-t border-line"
       >
-        <ul className="grid max-w-[64rem] gap-6 md:grid-cols-3">
+        <ul className="grid max-w-[64rem] items-stretch gap-6 md:grid-cols-3">
           {helpLines.map((line) => (
-            <li key={line.name} className="flex flex-col border-t-[1.5px] border-heading pt-5">
+            <li key={line.name} className="flex h-full flex-col border-t-[1.5px] border-heading pt-5">
               <h3 className="font-sans text-[1.0625rem] font-bold leading-snug text-heading">{line.name}</h3>
-              <p className="mt-2 text-muted">{line.detail}</p>
-              <a href={line.href} className="btn btn-primary mt-5 w-fit">
+              <p className="mt-2 pb-5 text-muted">{line.detail}</p>
+              <a href={line.href} className="btn btn-primary mt-auto w-fit self-start">
                 <Phone aria-hidden="true" strokeWidth={1.75} className="size-[18px]" />
                 {line.action}
               </a>

@@ -53,12 +53,12 @@ export default function NeedHelpNowPage() {
           </>
         }
       >
-        <ul className="grid max-w-[64rem] gap-3 md:grid-cols-3">
+        <ul className="grid max-w-[64rem] items-stretch gap-3 md:grid-cols-3">
           {helpLines.map((line) => (
             <li key={line.name} className="flex flex-col rounded-frame-card bg-surface p-6 text-ink">
               <p className="font-sans font-bold leading-snug text-heading">{line.name}</p>
-              <p className="mt-2 text-[0.98rem] text-muted">{line.detail}</p>
-              <a href={line.href} className="btn btn-primary mt-5 w-fit [--ring-gap:var(--surface)]">
+              <p className="mt-2 pb-5 text-[0.98rem] text-muted">{line.detail}</p>
+              <a href={line.href} className="btn btn-primary mt-auto w-fit self-start [--ring-gap:var(--surface)]">
                 <Phone aria-hidden="true" strokeWidth={1.75} className="size-[18px]" />
                 {line.action}
               </a>
@@ -70,6 +70,7 @@ export default function NeedHelpNowPage() {
       <Section
         id="warning-signs"
         title="Urgent maternal warning signs: get medical care right away"
+        tone="tinted"
         intro="These are CDC's urgent maternal warning signs, for pregnancy and the year after. Tell whoever helps you that you are pregnant or were pregnant in the last year."
       >
         <ul className="grid max-w-[64rem] gap-x-10 border-t border-line sm:grid-cols-2">
@@ -96,7 +97,8 @@ export default function NeedHelpNowPage() {
         </div>
       </Section>
 
-      <Section id="asking-for-help" title="How to ask for help with postpartum depression or anxiety" className="border-t border-line">
+      <Section id="asking-for-help" title="How to ask for help with postpartum depression or anxiety" className="border-t border-line"
+        tone="tinted">
         <div className="max-w-[62ch] space-y-4 text-[1.0625rem] leading-[1.75]">
           <p>
             Doing it all alone doesn&apos;t make you a superhero. Asking for help does. The question isn&apos;t whether you
@@ -147,7 +149,8 @@ export default function NeedHelpNowPage() {
         </div>
       </Section>
 
-      <Section id="dads-and-partners" title="Help for dads and partners" className="border-t border-line">
+      <Section id="dads-and-partners" title="Help for dads and partners" className="border-t border-line"
+        tone="tinted">
         <div className="max-w-[62ch] space-y-4 text-[1.0625rem] leading-[1.75]">
           <p>
             About 1 in 10 dads experience depression or anxiety during pregnancy or the first year after birth. In dads it can
