@@ -35,7 +35,6 @@ export default function Resources() {
             );
             const inner = (
               <>
-                <span aria-hidden="true" className="absolute left-5 top-5 size-5 border-l-[1.5px] border-t-[1.5px] border-current opacity-50" />
                 <span className={cn("mt-8", subClass)}>{handout.topic}</span>
                 <h3 className={cn("t-h3 mt-auto", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>
                   {handout.title}

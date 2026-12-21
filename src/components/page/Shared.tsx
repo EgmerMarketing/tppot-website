@@ -119,7 +119,6 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
               tone === "surface" && "border border-line bg-surface text-heading",
             )}
           >
-            <span aria-hidden="true" className="absolute left-5 top-5 size-5 border-l-[1.5px] border-t-[1.5px] border-current opacity-50" />
             <span className={cn("mt-8 font-sans text-[0.875rem]", sub)}>{handout.topic}</span>
             <H className={cn("t-h3 mt-auto pt-4", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>{handout.title}</H>
             <p className={cn("mt-3 text-[0.98rem] leading-snug", sub)}>{handout.blurb}</p>

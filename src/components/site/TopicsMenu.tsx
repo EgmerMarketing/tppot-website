@@ -83,16 +83,6 @@ export default function TopicsMenu() {
               </Link>
             </li>
           ))}
-          <li className="mt-1 border-t border-line pt-1">
-            <Link
-              href="/topics"
-              aria-current={pathname === "/topics" ? "page" : undefined}
-              onClick={() => setOpen(false)}
-              className={`${linkClass} font-bold text-heading`}
-            >
-              All topics
-            </Link>
-          </li>
         </ul>
       </div>
     </li>
