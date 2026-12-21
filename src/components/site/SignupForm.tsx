@@ -69,9 +69,9 @@ export default function SignupForm({
           <Check aria-hidden="true" strokeWidth={2} className="size-5" />
         </span>
         <div>
-          <p className={cn("font-sans text-[1.05rem] font-bold", navy ? "text-on-navy" : "text-heading")}>You&apos;re on the list.</p>
+          <p className={cn("font-sans text-[1.05rem] font-bold", navy ? "text-on-navy" : "text-heading")}>You&apos;re almost in.</p>
           <p className={cn("mt-1", navy ? "text-on-navy-muted" : "text-muted")}>
-            Thank you. You&apos;ll hear from Melissa when there&apos;s something to send.
+            Check your inbox to confirm your email and get Melissa&apos;s updates.
           </p>
         </div>
       </div>

@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   analytics, ad pixels or cookies are set; the theme choice is kept in the
   browser's local storage. Update this page when an email list tool, GA4 or
   the consent banner is added. Approved by Tyler, Dec 5, 2026.
+  Updated Dec 20, 2026: email signups now go to Melissa's umails.app list
+  (double opt-in) instead of being emailed to her inbox.
 */
 export default function PrivacyPage() {
   return (
@@ -25,8 +27,7 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Email signup:</strong> your email address, your first name if you give it, which updates you asked for, and
-          the page you signed up on.
+          <strong>Email signup:</strong> your email address and your first name if you give it.
         </li>
         <li>
           <strong>Contact form:</strong> your name, email address, the option you chose under &quot;I am a&quot;, and your
@@ -36,8 +37,10 @@ export default function PrivacyPage() {
       <p>The forms never ask for health information. Please don&apos;t include health details in a message.</p>
       <h2>How it is used</h2>
       <p>
-        Form entries are sent by email to Melissa&apos;s inbox through an email delivery service, so she can reply to you
-        and send the updates you asked for. Your information is not sold or shared for advertising.
+        Email signups are sent to Melissa&apos;s email list, which is managed with umails.app. We use a double opt-in, so
+        you will get an email asking you to confirm your address before you receive her updates. Contact form messages are
+        sent by email to Melissa&apos;s inbox through an email delivery service, so she can reply to you. Your information
+        is not sold or shared for advertising.
       </p>
       <h2>Cookies and tracking</h2>
       <p>
