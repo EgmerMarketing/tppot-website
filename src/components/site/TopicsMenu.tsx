@@ -7,9 +7,10 @@ import { ChevronDown } from "lucide-react";
 import { topicNav } from "@/lib/nav";
 
 /**
- * Desktop Topics disclosure (WAI-ARIA disclosure navigation pattern).
- * Enter or Space toggles, Escape closes and returns focus to the button,
- * and the panel closes when focus or a pointer click leaves it.
+ * Desktop Topics split control: the "Topics" link goes to /topics, and a
+ * separate chevron button toggles the submenu (WAI-ARIA disclosure pattern).
+ * Enter or Space on the chevron toggles, Escape closes and returns focus to
+ * the chevron, and the panel closes when focus or a pointer click leaves it.
  */
 export default function TopicsMenu() {
   const [open, setOpen] = useState(false);
@@ -49,22 +50,31 @@ export default function TopicsMenu() {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
       }}
     >
-      <button
-        ref={buttonRef}
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
-        className="nav-link inline-flex min-h-11 cursor-pointer items-center gap-1 font-sans text-[0.9375rem] tracking-[0.005em] text-ink transition-colors duration-200 hover:text-heading aria-[current=page]:font-bold aria-[current=page]:text-heading"
-        aria-current={current ? "page" : undefined}
-      >
-        Topics
-        <ChevronDown
-          aria-hidden="true"
-          strokeWidth={2}
-          className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
-        />
-      </button>
+      <div className="flex items-center">
+        <Link
+          href="/topics"
+          onClick={() => setOpen(false)}
+          aria-current={current ? "page" : undefined}
+          className="nav-link inline-flex min-h-11 items-center font-sans text-[0.9375rem] tracking-[0.005em] text-ink transition-colors duration-200 hover:text-heading aria-[current=page]:font-bold aria-[current=page]:text-heading"
+        >
+          Topics
+        </Link>
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-label="Topics menu"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+          className="-mr-2 ml-0.5 inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 hover:text-heading"
+        >
+          <ChevronDown
+            aria-hidden="true"
+            strokeWidth={2}
+            className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </div>
       <div
         id={panelId}
         hidden={!open}
@@ -83,16 +93,6 @@ export default function TopicsMenu() {
               </Link>
             </li>
           ))}
-          <li className="mt-1 border-t border-line pt-1">
-            <Link
-              href="/topics"
-              aria-current={pathname === "/topics" ? "page" : undefined}
-              onClick={() => setOpen(false)}
-              className={`${linkClass} font-bold text-heading`}
-            >
-              All topics
-            </Link>
-          </li>
         </ul>
       </div>
     </li>
