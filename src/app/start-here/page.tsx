@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/page/PageIntro";
+import { ArrowDown } from "lucide-react";
 import { ArrowLink, List, Section } from "@/components/page/Blocks";
 import { ClosingBand, EpisodeList, SignupPanel } from "@/components/page/Shared";
 import { getEpisodes } from "@/lib/podcast";
@@ -84,11 +85,19 @@ export default async function StartHerePage() {
         disclaimer
       >
         <nav aria-label="Stages on this page">
-          <ul className="flex flex-wrap gap-x-6 gap-y-1">
+          <ul className="grid max-w-[64rem] gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {stages.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="tlink inline-flex min-h-11 items-center text-on-navy">
-                  {s.title.split(":")[0]}
+              <li key={s.id} className="flex">
+                <a
+                  href={`#${s.id}`}
+                  className="stage-pill group/pill inline-flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-2 font-sans text-sm font-semibold leading-snug text-white transition-colors hover:border-white hover:bg-white hover:text-[#0a3660] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8fd0ce]"
+                >
+                  <span>{s.title.split(":")[0]}</span>
+                  <ArrowDown
+                    aria-hidden="true"
+                    strokeWidth={2}
+                    className="size-4 shrink-0 transition-transform duration-200 group-hover/pill:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/pill:translate-y-0"
+                  />
                 </a>
               </li>
             ))}
@@ -96,7 +105,7 @@ export default async function StartHerePage() {
         </nav>
       </PageIntro>
 
-      <Section id="fourth-trimester" title="What is the fourth trimester?">
+      <Section id="fourth-trimester" title="What is the fourth trimester?" tone="tinted">
         <p className="capsule max-w-[60ch] font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.5rem)] leading-[1.6] text-heading">
           The fourth trimester is the first 12 weeks after birth. Your body, your emotions, your relationships and your sense
           of self are all changing, often at the same time. Many parents find these weeks harder than they expected, and that
@@ -105,7 +114,23 @@ export default async function StartHerePage() {
       </Section>
 
       {stages.map((stage) => (
-        <Section key={stage.id} id={stage.id} title={stage.title} className="border-t border-line">
+        <Section
+          key={stage.id}
+          id={stage.id}
+          title={
+            stage.id === "pregnant" ? (
+              <>
+                Before baby arrives:
+                <br />{" "}
+                plan for the weeks after birth
+              </>
+            ) : (
+              stage.title
+            )
+          }
+          className="border-t border-line"
+          tone={stages.indexOf(stage) % 2 === 0 ? "default" : "tinted"}
+        >
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <h3 className="font-sans text-[1rem] font-bold text-heading">What matters now</h3>
@@ -116,7 +141,7 @@ export default async function StartHerePage() {
               </div>
             </div>
             <div className="lg:col-span-5 lg:col-start-8">
-              <p className="rounded-frame-card bg-chip p-6 text-[1.0625rem] leading-[1.7] text-ink">{stage.note}</p>
+              <p className="rounded-frame-card border border-line bg-surface p-6 text-[1.0625rem] leading-[1.7] text-ink">{stage.note}</p>
               {stage.link && (
                 <ArrowLink href={stage.link.href} className="mt-5">
                   {stage.link.label}

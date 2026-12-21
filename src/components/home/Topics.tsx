@@ -48,7 +48,8 @@ const topics = [
 
 /* No icons, corner arrows or watermarks: the type carries each tile. The
    sleep tile sets its title at display size. Hover draws the logo frame's
-   echo line behind the tile. */
+   echo line behind the tile. The topic-tile
+   class adds the hover and keyboard focus highlight in globals.css. */
 export default function Topics() {
   return (
     <section aria-labelledby="topics-title" className="mx-auto max-w-[84rem] px-4 pb-20 pt-[72px] sm:px-6 lg:px-10 lg:pb-28 lg:pt-24">
@@ -64,7 +65,7 @@ export default function Topics() {
           const navy = topic.tone === "navy";
           const teal = topic.tone === "teal";
           return (
-            <li key={topic.href} className={cn("echo rounded-frame-card", topic.span)}>
+            <li key={topic.href} className={cn("echo topic-tile rounded-frame-card", topic.span)}>
               <Link
                 href={topic.href}
                 className={cn(
@@ -76,7 +77,7 @@ export default function Topics() {
               >
                 <h3
                   className={cn(
-                    "underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current",
+                    "underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current group-focus-visible:decoration-current",
                     navy ? "max-w-[12ch] font-serif text-[clamp(2.5rem,1.6rem+2.6vw,4rem)] leading-[1.04] tracking-[-0.02em] text-on-navy" : "t-h3",
                     teal && "text-on-teal",
                   )}

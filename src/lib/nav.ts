@@ -8,6 +8,16 @@ export const mainNav = [
   { href: "/about", label: "About" },
 ] as const;
 
+/** The 6 topic pages, shared by the header Topics menu, the mobile menu and the footer. */
+export const topicNav = [
+  { href: "/topics/postpartum-sleep", label: "Postpartum sleep deprivation" },
+  { href: "/topics/feeding-routines", label: "Feeding routines and pumping" },
+  { href: "/topics/newborn-daily-routine", label: "Newborn daily routine" },
+  { href: "/topics/postpartum-recovery", label: "Postpartum recovery" },
+  { href: "/topics/postpartum-mental-load-identity", label: "Postpartum mental load and identity" },
+  { href: "/topics/dads-and-partners", label: "Help for dads and partners" },
+] as const;
+
 export const helpHref = "/need-help-now";
 
 export const footerNav = [

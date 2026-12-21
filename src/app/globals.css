@@ -195,6 +195,19 @@
   ::selection {
     background: rgb(70 150 149 / 0.3);
   }
+
+  /* Tailwind v4 preflight leaves buttons at cursor: default. Utilities such as
+     cursor-pointer or cursor-not-allowed still override these base rules. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 /* Component classes sit in the components layer so Tailwind utilities
@@ -550,6 +563,67 @@
   }
 }
 
+/* Homepage topic tiles: a tactile hover and keyboard-focus highlight that
+   keeps the logo frame shape. Border width never changes (the highlight is an
+   inset box-shadow), so nothing shifts. The existing .echo line still slides
+   out behind the tile. */
+.topic-tile > a {
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    translate 260ms var(--ease-out-soft);
+}
+.topic-tile:hover > a,
+.topic-tile:has(> a:focus-visible) > a {
+  box-shadow:
+    inset 0 0 0 2px var(--topic-edge, #0a3660),
+    0 14px 28px -18px rgb(10 54 96 / 0.55);
+}
+/* Plain tiles pick up a soft teal tint; navy text 11.34:1, muted text 6.48:1. */
+.topic-tile > a.bg-surface:hover,
+.topic-tile:has(> a.bg-surface:focus-visible) > a.bg-surface {
+  background-color: #f1f7f7;
+}
+/* Navy tile: light teal edge, 7.07:1 on navy. */
+.topic-tile > a.bg-navy {
+  --topic-edge: #8fd0ce;
+}
+/* Teal tile: deep ink edge, 5.23:1 on teal. */
+.topic-tile > a.bg-teal {
+  --topic-edge: #061726;
+}
+[data-theme="dark"] .topic-tile > a.bg-surface {
+  --topic-edge: #8fd0ce;
+}
+[data-theme="dark"] .topic-tile > a.bg-surface:hover,
+[data-theme="dark"] .topic-tile:has(> a.bg-surface:focus-visible) > a.bg-surface {
+  background-color: #0e2840;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic-tile:hover > a,
+  .topic-tile:has(> a:focus-visible) > a {
+    translate: 0 -4px;
+  }
+}
+
+/* Homepage community waitlist band: deep teal with white and near-white
+   text so the left column is easy to read (white 9.42:1, #e6f4f4 8.35:1).
+   Scoped to #community so other teal bands keep the brand teal. */
+#community.band-teal {
+  background: #1b4d52;
+  color: #e6f4f4;
+  --ring-gap: #1b4d52;
+  --focus: #ffffff;
+  --link-underline: #e6f4f4;
+}
+#community.band-teal :is(h2, h3) {
+  color: #ffffff;
+}
+#community .seal {
+  background: #ffffff;
+  opacity: 0.06;
+}
+
 /* The bracket P mark, drawn in the current text color. */
 .brand-mark {
   background: currentColor;
@@ -752,4 +826,149 @@ body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup {
 }
 body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup-alt {
   display: block;
+}
+
+/* Teal help bands (homepage "If you need help right now" and the closing band
+   on every page): deep teal with white text, white 9.42:1. */
+.band-teal {
+  background: #1b4d52;
+  color: #ffffff;
+  --ring-gap: #1b4d52;
+  --focus: #ffffff;
+  --link-underline: #ffffff;
+}
+.band-teal :is(h2, h3) {
+  color: #ffffff;
+}
+.band-teal .help-line,
+.band-teal .border-\[rgb\(6_23_38\/0\.25\)\] {
+  border-color: rgb(255 255 255 / 0.3);
+}
+.band-teal .btn-on-teal {
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
+}
+
+/* Logo link (header and footer): subtle hover cue, focus ring stays global. */
+.logo-link {
+  transition: opacity 200ms ease;
+}
+.logo-link:hover {
+  opacity: 0.8;
+}
+
+/* Alternating tinted section surfaces (Section tone="tinted"). */
+.section-tinted {
+  background: var(--chip);
+}
+
+/* Stage jump pills on the navy intro: light teal focus ring (8.09:1 on navy). */
+.stage-pill:focus-visible {
+  outline-color: #8fd0ce;
+}
+
+/* Keyboard focus visibility fixes (WCAG 2.2 AA, 2.4.7, 2.4.11, 2.4.13). */
+
+/* Links with Tailwind transition-colors also animate outline-color, so the
+   focus ring faded in from the text color. Keep color transitions, drop
+   outline-color, so the ring appears at full contrast right away. */
+.transition-colors {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke,
+    --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+}
+
+/* Navy surfaces are dark in both themes: light ring (white 12.28:1 on navy). */
+.band-navy,
+.band-footer {
+  --focus: #ffffff;
+}
+/* Navy cards sit on the page surface, so the card itself keeps the page ring;
+   only controls inside the card get the light ring. */
+.bg-navy > * {
+  --focus: #ffffff;
+}
+/* Light and tinted cards sitting on a navy surface go back to the page ring. */
+:is(.band-navy, .bg-navy) :is(.bg-surface, .bg-white):not(.bg-navy) {
+  --focus: #0a3660;
+}
+[data-theme="dark"] :is(.band-navy, .bg-navy) .bg-surface:not(.bg-navy) {
+  --focus: #8fd0ce;
+}
+/* White round controls on navy keep the light ring drawn outside them. */
+:is(.band-navy, .bg-navy) .bg-white:not(.bg-surface) {
+  --focus: #ffffff;
+}
+/* Controls inside teal cards (#469695): deep ink ring, 5.23:1 on teal, in
+   both themes. The card itself draws its ring outside, on the page. */
+.bg-teal > * {
+  --focus: #061726;
+}
+/* A teal card on a navy surface draws its ring outside, on navy. */
+.band-navy .bg-teal {
+  --focus: #ffffff;
+}
+/* Light signup card inside the teal community band. */
+.band-teal .bg-surface {
+  --focus: #0a3660;
+}
+[data-theme="dark"] .band-teal .bg-surface {
+  --focus: #8fd0ce;
+}
+
+/* Form fields: a real 2px outline in the surface's focus color. */
+:is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Skip link: shown below the sticky header, above it in stacking order,
+   white pill with navy text (12.28:1) and a white ring on the navy hero. */
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: calc(var(--header-h) + 0.75rem);
+  z-index: 100;
+  width: auto;
+  height: 48px;
+  margin: 0;
+  padding-inline: 24px;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: nowrap;
+  background: #ffffff;
+  color: #0a3660;
+  border-color: #0a3660;
+}
+.skip-link:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Handout rail: room for focus rings (offset 4px + 2px) and keep focused
+   cards out of the right edge fade on wide screens. */
+.rail {
+  scroll-padding-block: 8px;
+}
+@media (min-width: 1024px) {
+  .rail {
+    padding-block: 12px;
+    padding-inline-end: 104px;
+    scroll-padding-inline-end: 104px;
+    margin-block: -4px;
+  }
+}
+
+/* Small screens: keep the next handout's peek from leaving a focused card
+   half off the right edge, so its focus ring is fully visible. */
+@media (max-width: 1023px) {
+  .rail {
+    scroll-padding-inline: 28px 150px;
+  }
+}
+
+/* Chrome scrolls the focused card link into view, so give the link itself
+   scroll margin; keeps its focus ring (offset 4px + 2px) inside the rail. */
+.rail a {
+  scroll-margin-inline: 16px;
 }

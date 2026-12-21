@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "@/components/site/Logo";
 import FooterSignup from "@/components/site/FooterSignup";
 import CookieSettingsButton from "@/components/site/CookieSettingsButton";
-import { footerNav, mainNav } from "@/lib/nav";
+import { footerNav, mainNav, topicNav } from "@/lib/nav";
 import { PODCAST, SOCIAL } from "@/lib/schema";
 
 const linkClass =
@@ -15,14 +15,26 @@ export default function Footer() {
   return (
     <footer className="band-footer band-lower relative pb-10" style={{ paddingTop: "calc(var(--seam) + 96px)" }}>
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.6fr] lg:gap-16">
           <FooterSignup />
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
             <nav aria-label="Explore">
               <h2 className="font-sans text-[0.9375rem] font-bold">Explore</h2>
               <ul className="mt-4 grid gap-0.5">
                 {mainNav.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Topics">
+              <h2 className="font-sans text-[0.9375rem] font-bold">Topics</h2>
+              <ul className="mt-4 grid gap-0.5">
+                {topicNav.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className={linkClass}>
                       {item.label}
