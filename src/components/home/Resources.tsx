@@ -20,7 +20,7 @@ export default function Resources() {
       </div>
 
       <div>
-        <ul aria-label="Free handouts" tabIndex={0} className="rail mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 pt-2 sm:px-6">
+        <ul aria-label="Free handouts" tabIndex={0} className="rail mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-8 pt-3 sm:px-6">
           {handouts.map((handout, i) => {
             const tone = tones[i % tones.length];
             const cardClass = cn(

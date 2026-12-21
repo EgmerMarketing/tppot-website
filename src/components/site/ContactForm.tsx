@@ -70,7 +70,7 @@ export default function ContactForm({ defaultAudience = "" }: { defaultAudience?
   const label = "font-sans text-[0.9375rem] font-bold text-heading";
   const hint = "font-normal text-muted";
   const input =
-    "mt-2 block w-full rounded-frame-input border-[1.5px] border-[var(--field-border)] bg-surface px-4 font-sans text-base text-ink transition-[border-color,box-shadow] duration-200 focus:border-heading focus:outline-none focus:ring-4 focus:ring-[rgb(70_150_149/0.25)] aria-[invalid=true]:border-error dark:focus:border-[#8fd0ce]";
+    "mt-2 block w-full rounded-frame-input border-[1.5px] border-[var(--field-border)] bg-surface px-4 font-sans text-base text-ink transition-[border-color,box-shadow] duration-200 focus:border-heading aria-[invalid=true]:border-error dark:focus:border-[#8fd0ce]";
   const describe = (f: Field) => (field === f ? `${id}-error` : undefined);
 
   return (

@@ -865,3 +865,110 @@ body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup-alt 
 .stage-pill:focus-visible {
   outline-color: #8fd0ce;
 }
+
+/* Keyboard focus visibility fixes (WCAG 2.2 AA, 2.4.7, 2.4.11, 2.4.13). */
+
+/* Links with Tailwind transition-colors also animate outline-color, so the
+   focus ring faded in from the text color. Keep color transitions, drop
+   outline-color, so the ring appears at full contrast right away. */
+.transition-colors {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke,
+    --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+}
+
+/* Navy surfaces are dark in both themes: light ring (white 12.28:1 on navy). */
+.band-navy,
+.band-footer {
+  --focus: #ffffff;
+}
+/* Navy cards sit on the page surface, so the card itself keeps the page ring;
+   only controls inside the card get the light ring. */
+.bg-navy > * {
+  --focus: #ffffff;
+}
+/* Light and tinted cards sitting on a navy surface go back to the page ring. */
+:is(.band-navy, .bg-navy) :is(.bg-surface, .bg-white):not(.bg-navy) {
+  --focus: #0a3660;
+}
+[data-theme="dark"] :is(.band-navy, .bg-navy) .bg-surface:not(.bg-navy) {
+  --focus: #8fd0ce;
+}
+/* White round controls on navy keep the light ring drawn outside them. */
+:is(.band-navy, .bg-navy) .bg-white:not(.bg-surface) {
+  --focus: #ffffff;
+}
+/* Controls inside teal cards (#469695): deep ink ring, 5.23:1 on teal, in
+   both themes. The card itself draws its ring outside, on the page. */
+.bg-teal > * {
+  --focus: #061726;
+}
+/* A teal card on a navy surface draws its ring outside, on navy. */
+.band-navy .bg-teal {
+  --focus: #ffffff;
+}
+/* Light signup card inside the teal community band. */
+.band-teal .bg-surface {
+  --focus: #0a3660;
+}
+[data-theme="dark"] .band-teal .bg-surface {
+  --focus: #8fd0ce;
+}
+
+/* Form fields: a real 2px outline in the surface's focus color. */
+:is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Skip link: shown below the sticky header, above it in stacking order,
+   white pill with navy text (12.28:1) and a white ring on the navy hero. */
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: calc(var(--header-h) + 0.75rem);
+  z-index: 100;
+  width: auto;
+  height: 48px;
+  margin: 0;
+  padding-inline: 24px;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: nowrap;
+  background: #ffffff;
+  color: #0a3660;
+  border-color: #0a3660;
+}
+.skip-link:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Handout rail: room for focus rings (offset 4px + 2px) and keep focused
+   cards out of the right edge fade on wide screens. */
+.rail {
+  scroll-padding-block: 8px;
+}
+@media (min-width: 1024px) {
+  .rail {
+    padding-block: 12px;
+    padding-inline-end: 104px;
+    scroll-padding-inline-end: 104px;
+    margin-block: -4px;
+  }
+}
+
+/* Small screens: keep the next handout's peek from leaving a focused card
+   half off the right edge, so its focus ring is fully visible. */
+@media (max-width: 1023px) {
+  .rail {
+    scroll-padding-inline: 28px 150px;
+  }
+}
+
+/* Chrome scrolls the focused card link into view, so give the link itself
+   scroll margin; keeps its focus ring (offset 4px + 2px) inside the rail. */
+.rail a {
+  scroll-margin-inline: 16px;
+}
