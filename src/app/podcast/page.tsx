@@ -7,7 +7,7 @@ import EpisodePlayer from "@/components/site/EpisodePlayer";
 import TopicListeningGuide, { type GuideTopic } from "@/components/site/TopicListeningGuide";
 import { formatEpisodeDate, getEpisodes } from "@/lib/podcast";
 import { groupEpisodesByTopic } from "@/lib/episode-topics";
-import { PODCAST, podcastSeriesSchema } from "@/lib/schema";
+import { PODCAST, episodeAnchor, podcastEpisodeSchemas, podcastSeriesSchema } from "@/lib/schema";
 
 export const revalidate = 3600;
 
@@ -24,7 +24,7 @@ function firstSentence(summary: string): string {
   return (match ? match[0] : summary).trim();
 }
 
-const anchor = (id: string) => `episode-${id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+const anchor = episodeAnchor;
 
 export default async function PodcastPage() {
   const episodes = await getEpisodes();
@@ -48,6 +48,12 @@ export default async function PodcastPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(podcastSeriesSchema()) }} />
+      {episodes.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(podcastEpisodeSchemas(episodes)) }}
+        />
+      )}
       <PageIntro
         title="The Postpartum Podcast for New Parents: Functional Fourth Trimester"
         wide

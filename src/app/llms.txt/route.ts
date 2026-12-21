@@ -1,33 +1,91 @@
+import { BASE_URL, PODCAST } from "@/lib/schema";
+import { topics } from "@/content/topics";
+import { blogPosts } from "@/content/blog";
+import { isParentPost } from "@/content/blog/audience";
+import { handouts } from "@/content/handouts";
+
+/*
+  llms.txt (llmstxt.org): a short Markdown guide for AI assistants.
+  Built from the same content the site renders, so titles and URLs stay accurate.
+  Only facts published on the site go here.
+*/
+
+const link = (title: string, path: string, note?: string) =>
+  `- [${title}](${path.startsWith("http") ? path : `${BASE_URL}${path}`})${note ? `: ${note}` : ""}`;
+
 export function GET() {
-  const content = `# The Postpartum OT
+  const availableHandouts = handouts.filter((h) => h.href);
+  const parentPosts = blogPosts.filter((p) => isParentPost(p.slug));
+  const professionalPosts = blogPosts.filter((p) => !isParentPost(p.slug));
 
-> Postpartum support for new moms and dads from an occupational therapist, Melissa O'Neal, OTR/L.
-
-## What this site covers
-- Postpartum sleep deprivation and infant sleep
-- Feeding routines and pumping
-- Newborn daily routines
-- Postpartum recovery and daily tasks
-- Postpartum mental load and identity
-- Help for dads and partners
-
-## Podcast
-Functional Fourth Trimester: honest conversations about life after a baby, hosted by Melissa O'Neal, OTR/L. Available on Apple Podcasts and Spotify.
-
-## Important
-The Postpartum OT shares educational information. It is not medical or professional advice. In crisis, call or text 988; in an emergency, call 911.
-
-## Key pages
-- Start here, by stage: https://thepostpartumot.com/start-here
-- Topics: https://thepostpartumot.com/topics
-- What is postpartum occupational therapy: https://thepostpartumot.com/what-is-postpartum-occupational-therapy
-- Podcast: https://thepostpartumot.com/podcast
-- Need help now (crisis lines and warning signs): https://thepostpartumot.com/need-help-now
-- FAQ: https://thepostpartumot.com/faq
-
-## Contact
-- Email: hello@thepostpartumot.com
-- Website: https://thepostpartumot.com`;
+  const content = [
+    "# The Postpartum OT",
+    "",
+    "> Postpartum support for new moms and dads from an occupational therapist, Melissa O'Neal, OTR/L.",
+    "",
+    "The Postpartum OT (Postpartum OT LLC) helps new parents with daily life after a baby: sleep, feeding, recovery, routines, mental load and support for dads and partners. It also hosts the Functional Fourth Trimester podcast.",
+    "",
+    "## Important",
+    "",
+    "The Postpartum OT shares educational information. It is not medical or professional advice. In crisis, call or text 988; in an emergency, call 911.",
+    "",
+    "## Key pages",
+    "",
+    link("Home", "/"),
+    link("Start here, by stage", "/start-here", "before baby arrives, the first 12 weeks, months 3 to 12, going back to work, dads and partners, grandparents and caregivers"),
+    link("What is postpartum occupational therapy", "/what-is-postpartum-occupational-therapy"),
+    link("About Melissa O'Neal, OTR/L", "/about"),
+    link("Topics", "/topics"),
+    link("Podcast: Functional Fourth Trimester", "/podcast"),
+    link("Free handouts and resources", "/resources"),
+    link("Community: Functional Fourth Trimester Circle", "/community"),
+    link("Blog", "/blog"),
+    link("FAQ", "/faq"),
+    link("Need help now", "/need-help-now", "crisis lines and warning signs"),
+    link("For healthcare professionals", "/for-professionals"),
+    link("Contact", "/contact"),
+    "",
+    "## Topics",
+    "",
+    ...topics.map((t) => link(t.name, `/topics/${t.slug}`, t.description)),
+    "",
+    "## Podcast",
+    "",
+    "Functional Fourth Trimester: honest conversations about life after a baby, hosted by Melissa O'Neal, OTR/L. Available on Apple Podcasts and Spotify.",
+    "",
+    link("All episodes on The Postpartum OT", "/podcast"),
+    link("Apple Podcasts", PODCAST.apple),
+    link("Spotify", PODCAST.spotify),
+    link("RSS feed", PODCAST.feed),
+    "",
+    "## Free handouts",
+    "",
+    ...availableHandouts.map((h) => link(`${h.title} (PDF)`, h.href!, h.blurb)),
+    link("All handouts", "/resources"),
+    "",
+    "## Blog posts for parents",
+    "",
+    ...parentPosts.map((p) => link(p.title, `/blog/${p.slug}`)),
+    "",
+    "## Articles for healthcare professionals",
+    "",
+    ...professionalPosts.map((p) => link(p.title, `/blog/${p.slug}`)),
+    "",
+    "## Site information",
+    "",
+    link("Privacy Policy", "/privacy"),
+    link("Terms of Use", "/terms"),
+    link("Disclaimer", "/disclaimer"),
+    link("Accessibility", "/accessibility"),
+    link("Sitemap", "/sitemap.xml"),
+    "",
+    "## Contact",
+    "",
+    "- Email: hello@thepostpartumot.com",
+    link("Contact page", "/contact"),
+    `- Website: ${BASE_URL}`,
+    "",
+  ].join("\n");
 
   return new Response(content, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
