@@ -86,6 +86,39 @@ export function podcastSeriesSchema() {
   };
 }
 
+/** Same anchor ids the /podcast page uses for each episode in its Latest episodes list. */
+export const episodeAnchor = (id: string) => `episode-${id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+
+/**
+ * Episodes of Functional Fourth Trimester, built only from the live RSS feed
+ * fields the page already shows. Each episode links to its anchor on /podcast.
+ */
+export function podcastEpisodeSchemas(
+  episodes: {
+    id: string;
+    title: string;
+    number: number | null;
+    date: string;
+    minutes: number | null;
+    summary: string;
+    audio: string | null;
+  }[],
+) {
+  return episodes.map((e) => ({
+    "@context": "https://schema.org",
+    "@type": "PodcastEpisode",
+    "@id": `${BASE_URL}/podcast#${episodeAnchor(e.id)}`,
+    url: `${BASE_URL}/podcast#${episodeAnchor(e.id)}`,
+    name: e.title,
+    ...(e.number !== null ? { episodeNumber: e.number } : {}),
+    datePublished: e.date,
+    ...(e.summary ? { description: e.summary } : {}),
+    ...(e.minutes !== null ? { timeRequired: `PT${e.minutes}M` } : {}),
+    ...(e.audio ? { associatedMedia: { "@type": "MediaObject", contentUrl: e.audio } } : {}),
+    partOfSeries: { "@id": `${BASE_URL}/#podcast` },
+  }));
+}
+
 export function breadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
