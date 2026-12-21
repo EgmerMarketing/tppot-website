@@ -39,8 +39,6 @@ export default function SignupForm({
         body: JSON.stringify({
           email: form.get("email"),
           firstName: form.get("firstName"),
-          community: form.get("community") === "on",
-          updates: form.get("updates") === "on",
           website: form.get("website"),
           source,
         }),
@@ -69,9 +67,9 @@ export default function SignupForm({
           <Check aria-hidden="true" strokeWidth={2} className="size-5" />
         </span>
         <div>
-          <p className={cn("font-sans text-[1.05rem] font-bold", navy ? "text-on-navy" : "text-heading")}>You&apos;re on the list.</p>
+          <p className={cn("font-sans text-[1.05rem] font-bold", navy ? "text-on-navy" : "text-heading")}>You&apos;re almost in.</p>
           <p className={cn("mt-1", navy ? "text-on-navy-muted" : "text-muted")}>
-            Thank you. You&apos;ll hear from Melissa when there&apos;s something to send.
+            Check your inbox to confirm your email and get Melissa&apos;s updates.
           </p>
         </div>
       </div>
@@ -112,26 +110,6 @@ export default function SignupForm({
           <input id={`${id}-name`} name="firstName" type="text" autoComplete="given-name" className={inputClass} />
         </div>
       </div>
-
-      <fieldset className="grid gap-1">
-        <legend className="sr-only">What would you like?</legend>
-        {[
-          { name: "community", label: "Tell me when the community opens" },
-          { name: "updates", label: "Send me new podcast episodes and handouts" },
-        ].map((option) => (
-          <label
-            key={option.name}
-            className={cn("flex min-h-11 cursor-pointer items-center gap-3 font-sans text-[0.98rem]", navy ? "text-on-navy" : "text-ink")}
-          >
-            <input
-              type="checkbox"
-              name={option.name}
-              className={cn("size-5 shrink-0 cursor-pointer", navy ? "accent-[#8fd0ce]" : "accent-[var(--btn-bg)]")}
-            />
-            {option.label}
-          </label>
-        ))}
-      </fieldset>
 
       {/* Hidden from people; bots that fill every field get dropped quietly. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
