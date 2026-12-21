@@ -4,8 +4,9 @@ import PageIntro from "@/components/page/PageIntro";
 import { ArrowLink, Container, Section } from "@/components/page/Blocks";
 import { ClosingBand, SignupPanel } from "@/components/page/Shared";
 import EpisodePlayer from "@/components/site/EpisodePlayer";
+import TopicListeningGuide, { type GuideTopic } from "@/components/site/TopicListeningGuide";
 import { formatEpisodeDate, getEpisodes } from "@/lib/podcast";
-import { episodesForGroup, podcastGroups } from "@/lib/episode-topics";
+import { groupEpisodesByTopic } from "@/lib/episode-topics";
 import { PODCAST, podcastSeriesSchema } from "@/lib/schema";
 
 export const revalidate = 3600;
@@ -17,13 +18,32 @@ export const metadata: Metadata = {
   alternates: { canonical: "/podcast" },
 };
 
+/** First sentence of the feed summary, used as the one-line takeaway on the featured pick. */
+function firstSentence(summary: string): string {
+  const match = summary.match(/^.*?[.!?](?=\s|$)/);
+  return (match ? match[0] : summary).trim();
+}
+
 const anchor = (id: string) => `episode-${id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
 
 export default async function PodcastPage() {
   const episodes = await getEpisodes();
-  const groups = podcastGroups
-    .map((g) => ({ ...g, items: episodesForGroup(episodes, g.pattern) }))
-    .filter((g) => g.items.length > 0);
+  const topics: GuideTopic[] = groupEpisodesByTopic(episodes).map((topic) => ({
+    id: topic.id,
+    label: topic.label,
+    cue: topic.cue,
+    moreNoun: topic.moreNoun,
+    episodes: topic.items.map((e) => ({
+      id: e.id,
+      anchor: anchor(e.id),
+      title: e.title,
+      number: e.number,
+      date: formatEpisodeDate(e.date),
+      minutes: e.minutes,
+      excerpt: firstSentence(e.summary),
+      audio: e.audio,
+    })),
+  }));
 
   return (
     <>
@@ -81,24 +101,14 @@ export default async function PodcastPage() {
         )}
       </Section>
 
-      {groups.length > 0 && (
-        <Section id="by-topic" title="Postpartum podcast episodes by topic" className="pt-0 lg:pt-0">
-          <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {groups.map((group) => (
-              <div key={group.id} className="border-t-[1.5px] border-heading pt-5">
-                <h3 className="t-h3">{group.label}</h3>
-                <ul className="mt-4 space-y-1">
-                  {group.items.map((e) => (
-                    <li key={e.id}>
-                      <a href={`#${anchor(e.id)}`} className="inline-flex min-h-11 items-center py-1 text-[1rem] leading-snug text-ink underline decoration-line underline-offset-4 hover:decoration-current">
-                        {e.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+      {topics.length > 0 && (
+        <Section
+          id="by-topic"
+          title="Postpartum podcast episodes by topic"
+          intro="Pick what you need right now, and start with the episode that fits."
+          className="pt-0 lg:pt-0"
+        >
+          <TopicListeningGuide topics={topics} />
         </Section>
       )}
 
