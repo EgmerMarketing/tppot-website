@@ -9,12 +9,9 @@ import { isEmail } from "@/lib/contact";
 
 export const DEFAULT_UMAILS_SIGNUP_FORM_URL = "https://umails.app/api/forms/84176a88f5bfaff0e9";
 
-export type SignupInterest = "community" | "updates";
-
 export type SignupPayload = {
   email: string;
   firstName: string;
-  interests: SignupInterest[];
   source: string;
 };
 
@@ -45,12 +42,9 @@ export function parseSignup(body: unknown): SignupParseResult {
   }
 
   const firstName = clean(record.firstName, 80);
-  const interests = (["community", "updates"] as const).filter(
-    (key) => record[key] === true || record[key] === "on" || record[key] === "true",
-  );
   const source = clean(record.source, 60) || "site";
 
-  return { kind: "valid", data: { email, firstName, interests, source } };
+  return { kind: "valid", data: { email, firstName, source } };
 }
 
 export function umailsSignupFormUrl(): string {
