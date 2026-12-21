@@ -972,3 +972,16 @@ body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup-alt 
 .rail a {
   scroll-margin-inline: 16px;
 }
+
+/* Compact closing strip for pages without the help section. The footer
+   overlaps the last 96px (--seam), so bottom padding clears that overlap. */
+.closing-strip {
+  padding-top: 1.25rem;
+  padding-bottom: calc(var(--seam) + 1.25rem);
+}
+@media (min-width: 640px) {
+  .closing-strip {
+    padding-top: 1.5rem;
+    padding-bottom: calc(var(--seam) + 1.5rem);
+  }
+}

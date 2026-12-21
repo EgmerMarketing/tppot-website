@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import HelpNow from "@/components/home/HelpNow";
 import SignupForm from "@/components/site/SignupForm";
 import EpisodePlayer from "@/components/site/EpisodePlayer";
@@ -13,11 +13,35 @@ import { cn } from "@/lib/utils";
   slides under it, so every page must end with this (or another band-upper).
 */
 export function ClosingBand({ showHelp = true }: { showHelp?: boolean }) {
+  if (!showHelp) {
+    /*
+      Pages without the help section (Need Help Now, contact, legal,
+      professionals, not found) get a compact horizontal strip instead of a
+      tall band with one short line. Extra bottom padding keeps the strip's
+      content above the navy footer, which slides 96px under this band.
+    */
+    return (
+      <div className="band band-teal band-upper closing-strip mt-14 lg:mt-20">
+        <Container className="sm:pr-32! lg:pr-36!">
+          <div className="flex flex-col gap-x-8 gap-y-1 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-sans text-[1.0625rem] font-bold">Healthcare professional?</p>
+            <Link
+              href="/for-professionals"
+              className="tlink arrow-link inline-flex min-h-11 w-fit items-center gap-2 font-sans"
+            >
+              Find postpartum OT resources
+              <ArrowRight aria-hidden="true" strokeWidth={2} className="size-4" />
+            </Link>
+          </div>
+        </Container>
+      </div>
+    );
+  }
   return (
     <div className="band band-teal band-upper mt-14 lg:mt-20">
       <Container>
-        {showHelp && <HelpNow />}
-        <p className={cn("font-sans text-[1rem]", showHelp && "mt-14 border-t border-[rgb(6_23_38/0.25)] pt-6")}>
+        <HelpNow />
+        <p className="mt-14 border-t border-[rgb(6_23_38/0.25)] pt-6 font-sans text-[1rem]">
           Healthcare professional?{" "}
           <Link href="/for-professionals" className="tlink">
             Find postpartum OT resources
@@ -121,13 +145,13 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
           >
             <span className={cn("mt-8 font-sans text-[0.875rem]", sub)}>{handout.topic}</span>
             <H className={cn("t-h3 mt-auto pt-4", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>{handout.title}</H>
-            <p className={cn("mt-3 text-[0.98rem] leading-snug", sub)}>{handout.blurb}</p>
+            <p className={cn("mb-5 mt-3 text-[0.98rem] leading-snug", sub)}>{handout.blurb}</p>
             {handout.href ? (
               <a
                 href={handout.href}
                 download
                 className={cn(
-                  "mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors",
+                  "mt-auto inline-flex min-h-11 w-fit items-center gap-2 self-start rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors",
                   tone === "navy" && "bg-white text-[#0a3660] hover:bg-[#e6f0f0] [--ring-gap:var(--band-navy)]",
                   tone === "teal" && "bg-[#061726] text-white hover:bg-[#0b2238] [--ring-gap:var(--band-teal)]",
                   tone === "surface" && "btn btn-primary [--ring-gap:var(--surface)]",
@@ -139,7 +163,7 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
                 </span>
               </a>
             ) : (
-              <span className={cn("mt-5 inline-block font-sans text-[0.875rem]", sub)}>
+              <span className={cn("mt-auto inline-block pt-5 font-sans text-[0.875rem]", sub)}>
                 Coming soon
               </span>
             )}

@@ -84,28 +84,33 @@ export function List({ items }: { items: React.ReactNode[] }) {
 
 /**
  * Help box for safety topics, placed in the first screen. The three
- * verified lines as call buttons.
+ * verified lines as call buttons. Styled like the deep teal help band
+ * (#1b4d52, white text) used on the homepage and in the closing band, with
+ * the three call buttons aligned on one baseline on desktop.
  */
 export function HelpBox({ className }: { className?: string }) {
   return (
     <Container className={cn("pt-10", className)}>
-      <aside aria-labelledby="helpbox-title" className="rounded-frame-card bg-teal p-6 text-on-teal sm:p-8">
-        <h2 id="helpbox-title" className="font-sans text-[1.125rem] font-bold text-on-teal">
+      <aside
+        aria-labelledby="helpbox-title"
+        className="help-box rounded-frame-card bg-[#1b4d52] p-6 text-white [--focus:#ffffff] [--link-underline:#ffffff] [--ring-gap:#1b4d52] sm:p-8 lg:p-10"
+      >
+        <h2 id="helpbox-title" className="font-sans text-[1.25rem] font-bold text-white">
           Need help right now?
         </h2>
-        <ul className="mt-5 grid gap-6 md:grid-cols-3">
+        <ul className="mt-6 grid items-stretch gap-8 md:grid-cols-[1fr_1.4fr_1fr] md:gap-10">
           {helpLines.map((line) => (
-            <li key={line.name} className="flex flex-col">
-              <p className="font-sans font-bold leading-snug">{line.name}</p>
-              <p className="mt-1 text-[0.98rem]">{line.detail}</p>
-              <a href={line.href} className="btn btn-on-teal mt-4 w-fit">
+            <li key={line.name} className="flex h-full flex-col border-t-[1.5px] border-white/30 pt-5">
+              <p className="font-sans text-[1.0625rem] font-bold leading-snug text-white">{line.name}</p>
+              <p className="mt-2 pb-5 text-[1rem] leading-relaxed text-white">{line.detail}</p>
+              <a href={line.href} className="btn btn-on-teal mt-auto w-fit border-white/85">
                 <Phone aria-hidden="true" strokeWidth={1.75} className="size-[18px]" />
                 {line.action}
               </a>
             </li>
           ))}
         </ul>
-        <Link href="/need-help-now" className="tlink mt-6 inline-flex min-h-11 items-center">
+        <Link href="/need-help-now" className="tlink mt-8 inline-flex min-h-11 items-center text-white">
           Warning signs and more support
         </Link>
       </aside>
