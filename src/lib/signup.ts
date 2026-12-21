@@ -1,11 +1,13 @@
-import { escapeHtml, isEmail } from "@/lib/contact";
+import { isEmail } from "@/lib/contact";
 
 /**
  * Email signup for parents: community waitlist, new episodes and handouts.
- * Kartra is inactive and no list tool is chosen yet, so for now each signup is
- * emailed to the inbox through Resend. Swap the route body for the list tool's
- * API (with double opt-in) once Melissa picks one. Never collect health details.
+ * Valid signups are posted from the server to Melissa's umails.app signup form
+ * ("Postpartum OT Website Signup"), which adds them to her list with double
+ * opt-in. No Resend key is needed for signups. Never collect health details.
  */
+
+export const DEFAULT_UMAILS_SIGNUP_FORM_URL = "https://umails.app/api/forms/84176a88f5bfaff0e9";
 
 export type SignupInterest = "community" | "updates";
 
@@ -21,10 +23,8 @@ export type SignupParseResult =
   | { kind: "invalid"; error: string; field?: "email" | "firstName" }
   | { kind: "valid"; data: SignupPayload };
 
-const INTEREST_LABELS: Record<SignupInterest, string> = {
-  community: "Tell me when the community opens",
-  updates: "Send me new podcast episodes and handouts",
-};
+export const SIGNUP_SEND_ERROR =
+  "We couldn't sign you up right now. Please try again in a few minutes, or email us at hello@thepostpartumot.com.";
 
 function clean(value: unknown, max: number): string {
   if (typeof value !== "string") return "";
@@ -53,29 +53,14 @@ export function parseSignup(body: unknown): SignupParseResult {
   return { kind: "valid", data: { email, firstName, interests, source } };
 }
 
-export function buildSignupEmail(data: SignupPayload, to: string, from: string) {
-  const chosen = data.interests.length
-    ? data.interests.map((key) => INTEREST_LABELS[key])
-    : ["No boxes checked"];
-  const name = data.firstName || "(no first name given)";
-  return {
-    from,
-    to,
-    replyTo: data.email,
-    subject: `New signup: ${data.email} | The Postpartum OT`,
-    html: `<div style="font-family: Georgia, serif; color: #0A3660; line-height: 1.5;">
-      <h1 style="font-size: 20px; margin: 0 0 16px;">New email signup</h1>
-      <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-      <p><strong>First name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Asked for:</strong> ${chosen.map(escapeHtml).join("; ")}</p>
-      <p><strong>Form:</strong> ${escapeHtml(data.source)}</p>
-    </div>`,
-    text: [
-      "New email signup",
-      `Email: ${data.email}`,
-      `First name: ${name}`,
-      `Asked for: ${chosen.join("; ")}`,
-      `Form: ${data.source}`,
-    ].join("\n"),
-  };
+export function umailsSignupFormUrl(): string {
+  return process.env.UMAILS_SIGNUP_FORM_URL?.trim() || DEFAULT_UMAILS_SIGNUP_FORM_URL;
+}
+
+/**
+ * Body for POST https://umails.app/api/forms/<key> as JSON.
+ * umails expects the field names email, first_name and hp (its honeypot).
+ */
+export function buildUmailsPayload(data: SignupPayload): { email: string; first_name: string; hp: string } {
+  return { email: data.email, first_name: data.firstName, hp: "" };
 }
