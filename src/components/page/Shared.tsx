@@ -17,8 +17,8 @@ export function ClosingBand({ showHelp = true }: { showHelp?: boolean }) {
     /*
       Pages without the help section (Need Help Now, contact, legal,
       professionals, not found) get a compact horizontal strip instead of a
-      tall band with one short line. Extra bottom padding keeps the strip's
-      content above the navy footer, which slides 96px under this band.
+      tall band with one short line. The navy footer slides under this band,
+      and the strip paints above it, so the row is centered in the visible teal.
     */
     return (
       <div className="band band-teal band-upper closing-strip mt-14 lg:mt-20">

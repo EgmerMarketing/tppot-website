@@ -973,15 +973,24 @@ body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup-alt 
   scroll-margin-inline: 16px;
 }
 
-/* Compact closing strip for pages without the help section. The footer
-   overlaps the last 96px (--seam), so bottom padding clears that overlap. */
+/* Compact closing strip for pages without the help section. The navy footer
+   slides under this band by --seam, but the strip paints above the footer, so
+   the full strip stays visible. Equal padding keeps the row centered in that
+   teal. The strip also stays at least as tall as the seam, so the curved join
+   still covers the overlap. */
 .closing-strip {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--seam) + 0.75rem);
   padding-top: 1.25rem;
-  padding-bottom: calc(var(--seam) + 1.25rem);
+  padding-bottom: 1.25rem;
+}
+.closing-strip > * {
+  width: 100%;
 }
 @media (min-width: 640px) {
   .closing-strip {
-    padding-top: 1.5rem;
-    padding-bottom: calc(var(--seam) + 1.5rem);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 }
