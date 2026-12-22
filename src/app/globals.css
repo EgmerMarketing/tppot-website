@@ -978,7 +978,8 @@ body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup-alt 
    the full strip stays visible. Equal padding keeps the row centered in that
    teal. The strip also stays at least as tall as the seam, so the curved join
    still covers the overlap. On a short strip that overlap reaches the rounded
-   top-right corner, so a page-colored patch sits behind that corner only. */
+   top-right corner, so the wrapper paints page background behind that corner.
+   The patch stays outside the strip, otherwise it covers the teal. */
 .closing-strip {
   display: flex;
   align-items: center;
@@ -992,16 +993,28 @@ main:has(.closing-strip-wrap) {
   display: flex;
   flex-direction: column;
 }
-.closing-strip::before {
+.closing-strip-wrap {
+  position: relative;
+  z-index: 2;
+}
+.closing-strip-wrap::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 3.5rem;
   right: 0;
   width: var(--seam);
   height: var(--seam);
   background: var(--bg);
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
+}
+.closing-strip {
+  z-index: 1;
+}
+@media (min-width: 1024px) {
+  .closing-strip-wrap::before {
+    top: 5rem;
+  }
 }
 .closing-strip > * {
   width: 100%;
