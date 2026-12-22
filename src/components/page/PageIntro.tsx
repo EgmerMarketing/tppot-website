@@ -16,6 +16,7 @@ export default function PageIntro({
   disclaimer = false,
   children,
   wide = false,
+  headingClassName,
 }: {
   title: React.ReactNode;
   lead?: React.ReactNode;
@@ -23,6 +24,7 @@ export default function PageIntro({
   disclaimer?: boolean;
   children?: React.ReactNode;
   wide?: boolean;
+  headingClassName?: string;
 }) {
   const trail = [{ name: "Home", href: "/" }, ...crumbs];
   return (
@@ -64,7 +66,7 @@ export default function PageIntro({
             </ol>
           </nav>
         )}
-        <h1 id="page-title" className={cn("t-h1-page", wide ? "max-w-[28ch]" : "max-w-[20ch]")}>
+        <h1 id="page-title" className={cn("t-h1-page", wide ? "max-w-[28ch]" : "max-w-[20ch]", headingClassName)}>
           {title}
         </h1>
         {lead && <div className="t-lead mt-5 max-w-[58ch] text-on-navy-muted">{lead}</div>}

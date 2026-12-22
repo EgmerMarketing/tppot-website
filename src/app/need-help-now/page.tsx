@@ -41,7 +41,17 @@ export default function NeedHelpNowPage() {
   return (
     <>
       <PageIntro
-        title="Need Help Now? Crisis Lines and Warning Signs"
+        title={
+          <>
+            Need Help Now?{" "}
+            <br />
+            {/* Keep the two named phrases intact when they fit; allow wrap if they do not. */}
+            <span className="inline-block max-w-full">Crisis Lines</span>
+            {" and "}
+            <span className="inline-block max-w-full">Warning Signs</span>
+          </>
+        }
+        headingClassName="max-w-full text-wrap"
         crumbs={[{ name: "Need Help Now", href: "/need-help-now" }]}
         lead={
           <>
