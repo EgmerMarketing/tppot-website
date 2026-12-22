@@ -21,19 +21,21 @@ export function ClosingBand({ showHelp = true }: { showHelp?: boolean }) {
       and the strip paints above it, so the row is centered in the visible teal.
     */
     return (
-      <div className="band band-teal band-upper closing-strip mt-14 lg:mt-20">
-        <Container className="sm:pr-32! lg:pr-36!">
-          <div className="flex flex-col gap-x-8 gap-y-1 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-sans text-[1.0625rem] font-bold">Healthcare professional?</p>
-            <Link
-              href="/for-professionals"
-              className="tlink arrow-link inline-flex min-h-11 w-fit items-center gap-2 font-sans"
-            >
-              Find postpartum OT resources
-              <ArrowRight aria-hidden="true" strokeWidth={2} className="size-4" />
-            </Link>
-          </div>
-        </Container>
+      <div className="closing-strip-wrap mt-auto pt-14 lg:pt-20">
+        <div className="band band-teal band-upper closing-strip">
+          <Container className="sm:pr-32! lg:pr-36!">
+            <div className="flex flex-col gap-x-8 gap-y-1 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-sans text-[1.0625rem] font-bold">Healthcare professional?</p>
+              <Link
+                href="/for-professionals"
+                className="tlink arrow-link inline-flex min-h-11 w-fit items-center gap-2 font-sans"
+              >
+                Find postpartum OT resources
+                <ArrowRight aria-hidden="true" strokeWidth={2} className="size-4" />
+              </Link>
+            </div>
+          </Container>
+        </div>
       </div>
     );
   }

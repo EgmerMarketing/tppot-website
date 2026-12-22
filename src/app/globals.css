@@ -977,13 +977,31 @@ body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup-alt 
    slides under this band by --seam, but the strip paints above the footer, so
    the full strip stays visible. Equal padding keeps the row centered in that
    teal. The strip also stays at least as tall as the seam, so the curved join
-   still covers the overlap. */
+   still covers the overlap. On a short strip that overlap reaches the rounded
+   top-right corner, so a page-colored patch sits behind that corner only. */
 .closing-strip {
   display: flex;
   align-items: center;
   min-height: calc(var(--seam) + 0.75rem);
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
+}
+/* Short pages let main grow to the viewport. Keep the strip against the
+   footer so the curved join still overlaps, including in a tall window. */
+main:has(.closing-strip-wrap) {
+  display: flex;
+  flex-direction: column;
+}
+.closing-strip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--seam);
+  height: var(--seam);
+  background: var(--bg);
+  pointer-events: none;
+  z-index: -1;
 }
 .closing-strip > * {
   width: 100%;
