@@ -1274,7 +1274,7 @@ main:has(.closing-strip-wrap) {
   .topic-qa-reading {
     /* Keep the sticky rail pinned through the last questions. The rail is
        taller than the remaining reading column near the end of the list. */
-    padding-bottom: 22rem;
+    padding-bottom: 30rem;
   }
   .topic-qa-rail {
     position: sticky;
