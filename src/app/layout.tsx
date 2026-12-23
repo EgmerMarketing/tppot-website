@@ -18,7 +18,7 @@ const lato = Lato({
 const lora = Lora({
   variable: "--font-lora",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
