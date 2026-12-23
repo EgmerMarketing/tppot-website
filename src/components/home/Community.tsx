@@ -5,9 +5,8 @@ import SignupForm from "@/components/site/SignupForm";
   Facebook group started November 18, 2026, and Live runs Wednesdays 11:00 to
   11:30 AM MT. Platform, cost, sign-up and replays are still open, so none of
   them appear here.
-  Full-bleed deep teal band (#1b4d52, scoped in globals.css) that slides 96px
-  under the navy podcast band. Headings are white (9.42:1) and body text is
-  #e6f4f4 (8.35:1).
+  Full-bleed Brand Teal band (#469695) that slides 96px under the navy
+  podcast band. Headings and body text are #061726 (5.23:1).
 */
 export default function Community() {
   return (
@@ -22,11 +21,11 @@ export default function Community() {
             A place to ask questions, be heard and get real answers, without the trends and the noise. Add your email and you&apos;ll be the first to know when it opens.
           </p>
           <ul className="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-6">
-            <li className="border-t-[1.5px] border-white/30 pt-5">
+            <li className="border-t-[1.5px] border-[rgb(6_23_38/0.25)] pt-5">
               <h3 className="t-h3 leading-snug">Functional Fourth Trimester Circle</h3>
               <p className="mt-2 leading-relaxed">A Facebook group for new parents, started in November 2026.</p>
             </li>
-            <li className="border-t-[1.5px] border-white/30 pt-5">
+            <li className="border-t-[1.5px] border-[rgb(6_23_38/0.25)] pt-5">
               <h3 className="t-h3 leading-snug">Functional Fourth Trimester Live</h3>
               <p className="mt-2 leading-relaxed">Weekly sessions on Wednesdays, 11:00 to 11:30 AM Mountain Time.</p>
             </li>

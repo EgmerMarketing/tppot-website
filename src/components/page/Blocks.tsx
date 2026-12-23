@@ -84,8 +84,8 @@ export function List({ items }: { items: React.ReactNode[] }) {
 
 /**
  * Help box for safety topics, placed in the first screen. The three
- * verified lines as call buttons. Styled like the deep teal help band
- * (#1b4d52, white text) used on the homepage and in the closing band, with
+ * verified lines as call buttons. Styled like the Brand Teal help band
+ * (#469695, #061726 text) used on the homepage and in the closing band, with
  * the three call buttons aligned on one baseline on desktop.
  */
 export function HelpBox({ className }: { className?: string }) {
@@ -93,24 +93,24 @@ export function HelpBox({ className }: { className?: string }) {
     <Container className={cn("pt-10", className)}>
       <aside
         aria-labelledby="helpbox-title"
-        className="help-box rounded-frame-card bg-[#1b4d52] p-6 text-white [--focus:#ffffff] [--link-underline:#ffffff] [--ring-gap:#1b4d52] sm:p-8 lg:p-10"
+        className="help-box rounded-frame-card bg-teal p-6 text-on-teal [--focus:#061726] [--link-underline:#061726] [--ring-gap:#469695] sm:p-8 lg:p-10"
       >
-        <h2 id="helpbox-title" className="font-sans text-[1.25rem] font-bold text-white">
+        <h2 id="helpbox-title" className="font-sans text-[1.25rem] font-bold text-on-teal">
           Need help right now?
         </h2>
         <ul className="mt-6 grid items-stretch gap-8 md:grid-cols-[1fr_1.4fr_1fr] md:gap-10">
           {helpLines.map((line) => (
-            <li key={line.name} className="flex h-full flex-col border-t-[1.5px] border-white/30 pt-5">
-              <p className="font-sans text-[1.0625rem] font-bold leading-snug text-white">{line.name}</p>
-              <p className="mt-2 pb-5 text-[1rem] leading-relaxed text-white">{line.detail}</p>
-              <a href={line.href} className="btn btn-on-teal mt-auto w-fit border-white/85">
+            <li key={line.name} className="flex h-full flex-col border-t-[1.5px] border-[rgb(6_23_38/0.25)] pt-5">
+              <p className="font-sans text-[1.0625rem] font-bold leading-snug text-on-teal">{line.name}</p>
+              <p className="mt-2 pb-5 text-[1rem] leading-relaxed text-on-teal">{line.detail}</p>
+              <a href={line.href} className="btn btn-on-teal mt-auto w-fit">
                 <Phone aria-hidden="true" strokeWidth={1.75} className="size-[18px]" />
                 {line.action}
               </a>
             </li>
           ))}
         </ul>
-        <Link href="/need-help-now" className="tlink mt-8 inline-flex min-h-11 items-center text-white">
+        <Link href="/need-help-now" className="tlink mt-8 inline-flex min-h-11 items-center text-on-teal">
           Warning signs and more support
         </Link>
       </aside>

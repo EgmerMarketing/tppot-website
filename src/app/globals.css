@@ -451,6 +451,7 @@
   background: var(--band-teal);
   color: var(--on-teal);
   --ring-gap: var(--band-teal);
+  --focus: #061726;
   --link-underline: #061726;
 }
 .band-footer {
@@ -604,24 +605,6 @@
   .topic-tile:has(> a:focus-visible) > a {
     translate: 0 -4px;
   }
-}
-
-/* Homepage community waitlist band: deep teal with white and near-white
-   text so the left column is easy to read (white 9.42:1, #e6f4f4 8.35:1).
-   Scoped to #community so other teal bands keep the brand teal. */
-#community.band-teal {
-  background: #1b4d52;
-  color: #e6f4f4;
-  --ring-gap: #1b4d52;
-  --focus: #ffffff;
-  --link-underline: #e6f4f4;
-}
-#community.band-teal :is(h2, h3) {
-  color: #ffffff;
-}
-#community .seal {
-  background: #ffffff;
-  opacity: 0.06;
 }
 
 /* The bracket P mark, drawn in the current text color. */
@@ -826,26 +809,6 @@ body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup {
 }
 body:has(main form[data-signup]:not([data-signup="footer"])) .footer-signup-alt {
   display: block;
-}
-
-/* Teal help bands (homepage "If you need help right now" and the closing band
-   on every page): deep teal with white text, white 9.42:1. */
-.band-teal {
-  background: #1b4d52;
-  color: #ffffff;
-  --ring-gap: #1b4d52;
-  --focus: #ffffff;
-  --link-underline: #ffffff;
-}
-.band-teal :is(h2, h3) {
-  color: #ffffff;
-}
-.band-teal .help-line,
-.band-teal .border-\[rgb\(6_23_38\/0\.25\)\] {
-  border-color: rgb(255 255 255 / 0.3);
-}
-.band-teal .btn-on-teal {
-  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
 }
 
 /* Logo link (header and footer): subtle hover cue, focus ring stays global. */
