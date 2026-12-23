@@ -6,7 +6,10 @@ import BotanicalSprig from "@/components/topic/BotanicalSprig";
 import TopicCompanionCard from "@/components/topic/TopicCompanionCard";
 import type { TopicCompanion, TopicQaItem } from "@/lib/topic-qa";
 
-const ACTIVATE_AT = 124;
+/* Jump targets land near 208px because html scroll-padding (6rem) adds to
+   the article scroll-margin (112px). Activate a question once its top
+   reaches that landing line. */
+const ACTIVATE_AT = 220;
 
 function activeQuestionId(ids: string[]): string {
   let current = ids[0] ?? "";

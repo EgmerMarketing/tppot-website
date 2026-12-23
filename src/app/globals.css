@@ -1271,12 +1271,15 @@ main:has(.closing-strip-wrap) {
     column-gap: 56px;
     align-items: start;
   }
+  .topic-qa-reading {
+    /* Keep the sticky rail pinned through the last questions. The rail is
+       taller than the remaining reading column near the end of the list. */
+    padding-bottom: 22rem;
+  }
   .topic-qa-rail {
     position: sticky;
     top: 108px;
     align-self: start;
-    max-height: calc(100dvh - 124px);
-    overflow: auto;
   }
   .topic-qa-toc-card {
     display: block;
