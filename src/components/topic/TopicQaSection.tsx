@@ -6,6 +6,17 @@ import BotanicalSprig from "@/components/topic/BotanicalSprig";
 import TopicCompanionCard from "@/components/topic/TopicCompanionCard";
 import type { TopicCompanion, TopicQaItem } from "@/lib/topic-qa";
 
+const ACTIVATE_AT = 124;
+
+function activeQuestionId(ids: string[]): string {
+  let current = ids[0] ?? "";
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= ACTIVATE_AT) current = id;
+  }
+  return current;
+}
+
 function JumpList({
   items,
   activeId,
@@ -13,7 +24,7 @@ function JumpList({
 }: {
   items: TopicQaItem[];
   activeId: string;
-  onJump?: () => void;
+  onJump?: (id: string) => void;
 }) {
   return (
     <ul className="topic-qa-toc-list">
@@ -26,7 +37,7 @@ function JumpList({
               href={`#${item.id}`}
               aria-current={current ? "location" : undefined}
               aria-label={`Jump to ${item.q}`}
-              onClick={onJump}
+              onClick={() => onJump?.(item.id)}
             >
               <span>{item.q}</span>
               <span aria-hidden="true">›</span>
@@ -58,25 +69,23 @@ export default function TopicQaSection({
       .filter((el): el is HTMLElement => el !== null);
     if (articles.length === 0) return;
 
-    const visible = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
-          else visible.delete(entry.target.id);
-        }
-        if (visible.size === 0) return;
-        const next = [...visible.entries()].sort((a, b) => a[1] - b[1])[0]?.[0];
-        if (next) setActiveId(next);
-      },
-      { rootMargin: "-112px 0px -45% 0px", threshold: [0, 0.2, 0.5, 1] },
-    );
+    const update = () => setActiveId(activeQuestionId(ids));
+    const observer = new IntersectionObserver(update, {
+      rootMargin: "-112px 0px -40% 0px",
+      threshold: [0, 0.25, 0.5, 1],
+    });
 
     articles.forEach((article) => observer.observe(article));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+    };
   }, [itemKey]);
 
-  function closeMobileToc() {
+  function handleJump(id: string) {
+    setActiveId(id);
     detailsRef.current?.removeAttribute("open");
   }
 
@@ -100,7 +109,7 @@ export default function TopicQaSection({
                 </span>
               </summary>
               <nav aria-label="Jump to a question" className="topic-qa-mobile-toc-inner">
-                <JumpList items={items} activeId={activeId} onJump={closeMobileToc} />
+                <JumpList items={items} activeId={activeId} onJump={handleJump} />
               </nav>
             </details>
 
@@ -122,7 +131,7 @@ export default function TopicQaSection({
                 <BotanicalSprig />
                 <span>Jump to a question</span>
               </h3>
-              <JumpList items={items} activeId={activeId} />
+              <JumpList items={items} activeId={activeId} onJump={handleJump} />
             </nav>
             <TopicCompanionCard companion={companion} />
           </aside>

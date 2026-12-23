@@ -991,9 +991,6 @@ main:has(.closing-strip-wrap) {
 }
 
 /* Direction 1: sticky right companion rail for topic Q&A sections. */
-.topic-qa-section {
-  overflow-x: clip;
-}
 .topic-qa-layout {
   display: flex;
   flex-direction: column;
@@ -1278,6 +1275,8 @@ main:has(.closing-strip-wrap) {
     position: sticky;
     top: 108px;
     align-self: start;
+    max-height: calc(100dvh - 124px);
+    overflow: auto;
   }
   .topic-qa-toc-card {
     display: block;
