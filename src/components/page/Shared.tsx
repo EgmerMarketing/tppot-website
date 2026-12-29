@@ -152,7 +152,7 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
             key={handout.title}
             id={handout.id}
             className={cn(
-              "relative flex min-h-[16rem] scroll-mt-28 flex-col rounded-frame-card p-6",
+              "@container relative flex min-h-[16rem] min-w-0 scroll-mt-28 flex-col rounded-frame-card p-6 @max-[200px]:p-3",
               // Focus ring and link underline colors that read on each card tone.
               tone === "navy" && "bg-navy text-on-navy [--focus:#ffffff] [--link-underline:#8fd0ce] dark:border dark:border-white/8",
               tone === "teal" && "bg-teal text-on-teal [--focus:#061726] [--link-underline:#061726]",
@@ -167,14 +167,16 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
                 href={handout.href}
                 download
                 className={cn(
-                  "mt-auto inline-flex min-h-11 w-fit items-center gap-2 self-start rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors",
+                  "mt-auto inline-flex min-h-11 w-fit max-w-full items-center gap-2 self-start rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2 @max-[200px]:text-center",
                   tone === "navy" && "bg-white text-[#0a3660] hover:bg-[#e6f0f0] [--ring-gap:var(--band-navy)]",
                   tone === "teal" && "bg-[#061726] text-white hover:bg-[#0b2238] [--ring-gap:var(--band-teal)]",
-                  tone === "surface" && "btn btn-primary [--ring-gap:var(--surface)]",
+                  // .btn is nowrap with a fixed 52px height; let the white-card button wrap and grow at 200% text.
+                  tone === "surface" &&
+                    "btn btn-primary h-auto min-h-[52px] max-w-full whitespace-normal py-2 text-center leading-tight [--ring-gap:var(--surface)] @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2",
                 )}
               >
                 <Download aria-hidden="true" strokeWidth={2} className="size-4 shrink-0" />
-                <span>
+                <span className="min-w-0">
                   Download guide (PDF)<span className="sr-only">: {handout.title}</span>
                 </span>
               </a>
