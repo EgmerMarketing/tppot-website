@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageIntro from "@/components/page/PageIntro";
-import { ArrowLink, Byline, Capsule, Container, HelpBox, List, QuestionList, Section } from "@/components/page/Blocks";
+import { ArrowLink, Byline, Capsule, Container, HelpBox, List, Section } from "@/components/page/Blocks";
 import { ClosingBand, EpisodeList, HandoutCards, SignupPanel } from "@/components/page/Shared";
+import TopicQaSection from "@/components/topic/TopicQaSection";
 import { getTopic, topics } from "@/content/topics";
 import { handoutsFor } from "@/content/handouts";
 import { getBlogBySlug } from "@/content/blog";
 import { getEpisodes } from "@/lib/podcast";
 import { episodesForTopic } from "@/lib/episode-topics";
 import { BASE_URL, articleSchema } from "@/lib/schema";
+import { companionForTopic, topicQaItems } from "@/lib/topic-qa";
 import FramedPhoto from "@/components/page/FramedPhoto";
 import { topicPhotos } from "@/lib/photos";
 
@@ -77,9 +79,11 @@ export default async function TopicPage({ params }: Props) {
         )}
       </Container>
 
-      <Section id="questions" title={`${topic.name}: questions parents ask`}>
-        <QuestionList items={topic.questions.map((item) => ({ q: item.q, a: item.a.map((p) => <p key={p}>{p}</p>) }))} />
-      </Section>
+      <TopicQaSection
+        title={`${topic.name}: questions parents ask`}
+        items={topicQaItems(topic)}
+        companion={companionForTopic(topic, episodes, topicHandouts)}
+      />
 
       <Section id="when-to-call" title="When to call your provider" className="pt-0 lg:pt-0">
         <List items={topic.whenToCall} />
