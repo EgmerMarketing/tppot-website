@@ -5,6 +5,7 @@ import SignupForm from "@/components/site/SignupForm";
 import EpisodePlayer from "@/components/site/EpisodePlayer";
 import { type Episode, formatEpisodeDate } from "@/lib/podcast";
 import { handouts, type Handout } from "@/content/handouts";
+import { familyHandoutAnchor, familyPairsFor } from "@/content/family-handouts";
 import { Container } from "@/components/page/Blocks";
 import { cn } from "@/lib/utils";
 
@@ -127,21 +128,34 @@ export function EpisodeList({ episodes, headingLevel = 3 }: { episodes: Episode[
 
 const tones = ["navy", "teal", "surface"] as const;
 
-/** Typographic handout covers. Handouts with an href render an accessible PDF download link. */
+/**
+ * Typographic handout covers. Handouts with an href render an accessible PDF
+ * download link. For Families handouts (with an id) get a /resources anchor and
+ * a "Pairs well with" list of links to their paired cards.
+ */
 export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: Handout[]; headingLevel?: 3 | 4 }) {
   const H = headingLevel === 3 ? "h3" : "h4";
+  const hasPairs = items.some((h) => h.id && familyPairsFor(h.id).length > 0);
   return (
-    <ul className={cn("grid gap-3 sm:grid-cols-2", items.length === 5 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-4")}>
+    <ul
+      className={cn(
+        "grid gap-3 sm:grid-cols-2",
+        hasPairs ? "lg:grid-cols-3" : items.length === 5 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-4",
+      )}
+    >
       {items.map((handout, i) => {
         const tone = tones[i % tones.length];
         const sub = tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted";
+        const pairs = handout.id ? familyPairsFor(handout.id) : [];
         return (
           <li
             key={handout.title}
+            id={handout.id}
             className={cn(
-              "relative flex min-h-[16rem] flex-col rounded-frame-card p-6",
-              tone === "navy" && "bg-navy text-on-navy dark:border dark:border-white/8",
-              tone === "teal" && "bg-teal text-on-teal",
+              "@container relative flex min-h-[16rem] min-w-0 scroll-mt-28 flex-col rounded-frame-card p-6 @max-[200px]:p-3",
+              // Focus ring and link underline colors that read on each card tone.
+              tone === "navy" && "bg-navy text-on-navy [--focus:#ffffff] [--link-underline:#8fd0ce] dark:border dark:border-white/8",
+              tone === "teal" && "bg-teal text-on-teal [--focus:#061726] [--link-underline:#061726]",
               tone === "surface" && "border border-line bg-surface text-heading",
             )}
           >
@@ -153,14 +167,16 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
                 href={handout.href}
                 download
                 className={cn(
-                  "mt-auto inline-flex min-h-11 w-fit items-center gap-2 self-start rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors",
+                  "mt-auto inline-flex min-h-11 w-fit max-w-full items-center gap-2 self-start rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2 @max-[200px]:text-center",
                   tone === "navy" && "bg-white text-[#0a3660] hover:bg-[#e6f0f0] [--ring-gap:var(--band-navy)]",
                   tone === "teal" && "bg-[#061726] text-white hover:bg-[#0b2238] [--ring-gap:var(--band-teal)]",
-                  tone === "surface" && "btn btn-primary [--ring-gap:var(--surface)]",
+                  // .btn is nowrap with a fixed 52px height; let the white-card button wrap and grow at 200% text.
+                  tone === "surface" &&
+                    "btn btn-primary h-auto min-h-[52px] max-w-full whitespace-normal py-2 text-center leading-tight [--ring-gap:var(--surface)] @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2",
                 )}
               >
                 <Download aria-hidden="true" strokeWidth={2} className="size-4 shrink-0" />
-                <span>
+                <span className="min-w-0">
                   Download guide (PDF)<span className="sr-only">: {handout.title}</span>
                 </span>
               </a>
@@ -168,6 +184,35 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
               <span className={cn("mt-auto inline-block pt-5 font-sans text-[0.875rem]", sub)}>
                 Coming soon
               </span>
+            )}
+            {pairs.length > 0 && (
+              <div
+                className={cn(
+                  "mt-6 border-t pt-4",
+                  tone === "navy" ? "border-white/20" : tone === "teal" ? "border-[rgb(6_23_38/0.25)]" : "border-line",
+                )}
+              >
+                <p id={`${handout.id}-pairs`} className={cn("font-sans text-[0.875rem]", sub)}>
+                  Pairs well with:
+                </p>
+                <ul aria-labelledby={`${handout.id}-pairs`} className="mt-1">
+                  {pairs.map((pair) => (
+                    <li key={pair.id}>
+                      <a
+                        href={familyHandoutAnchor(pair.id)}
+                        className={cn(
+                          "tlink inline-flex min-h-11 items-center py-1 text-[0.9375rem] leading-snug",
+                          tone === "navy" && "text-on-navy",
+                          tone === "teal" && "text-on-teal",
+                          tone === "surface" && "text-heading",
+                        )}
+                      >
+                        {pair.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </li>
         );

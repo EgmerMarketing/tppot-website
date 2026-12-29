@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { handouts } from "@/content/handouts";
+import { handouts, type Handout } from "@/content/handouts";
+import { familyHandouts } from "@/content/family-handouts";
 import { cn } from "@/lib/utils";
 
 const tones = ["navy", "teal", "surface"] as const;
+
+/** Downloadable For Families guides first, then the coming-soon handouts. */
+const railHandouts: Handout[] = [...familyHandouts, ...handouts];
 
 export default function Resources() {
   return (
@@ -21,7 +25,7 @@ export default function Resources() {
 
       <div>
         <ul aria-label="Free handouts" tabIndex={0} className="rail mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-8 pt-3 sm:px-6">
-          {handouts.map((handout, i) => {
+          {railHandouts.map((handout, i) => {
             const tone = tones[i % tones.length];
             const cardClass = cn(
               "relative flex aspect-[3/4] w-[15.5rem] flex-col rounded-frame-card p-6 sm:w-[17rem]",

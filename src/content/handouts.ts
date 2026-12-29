@@ -1,6 +1,8 @@
+import { familyHandoutsFor } from "@/content/family-handouts";
+
 /*
-  Melissa's family handouts. Live PDFs live in public/handouts/ and carry an
-  href; remaining handouts stay without an href until their PDFs are ready.
+  Melissa's coming-soon handouts. These stay without an href until their PDFs
+  are ready. Live "For Families" PDFs are in src/content/family-handouts.ts.
 */
 export type Handout = {
   title: string;
@@ -11,25 +13,11 @@ export type Handout = {
   audience: "parents" | "family";
   /** Hosted PDF path under /handouts/ when available for direct download. */
   href?: string;
+  /** Card anchor id (/resources#id). Set on For Families handouts. */
+  id?: string;
 };
 
 export const handouts: Handout[] = [
-  {
-    title: "Safe Sleep and Harm Reduction",
-    topic: "Sleep",
-    blurb: "Clear AAP safe sleep guidance and practical overnight harm-reduction strategies for exhausted families.",
-    topics: ["postpartum-sleep"],
-    audience: "parents",
-    href: "/handouts/safe-sleep-and-harm-reduction-handout.pdf",
-  },
-  {
-    title: "Dropping Feeds, Dream Feeding, and Gentle Night Weaning",
-    topic: "Feeding",
-    blurb: "Gentle, responsive approaches to dream feeding, dropping feeds and night weaning when your family feels ready.",
-    topics: ["feeding-routines", "postpartum-sleep"],
-    audience: "parents",
-    href: "/handouts/dropping-feeds-dream-feeding-night-weaning-handout.pdf",
-  },
   {
     title: "Sleep Schedules and Wake Windows",
     topic: "Sleep",
@@ -81,6 +69,7 @@ export const handouts: Handout[] = [
   },
 ];
 
+/** Topic page handouts: downloadable For Families guides first, then coming soon. */
 export function handoutsFor(topic: string): Handout[] {
-  return handouts.filter((h) => h.topics.includes(topic));
+  return [...familyHandoutsFor(topic), ...handouts.filter((h) => h.topics.includes(topic))];
 }

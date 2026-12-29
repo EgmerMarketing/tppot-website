@@ -50,6 +50,17 @@ const nextConfig: NextConfig = {
       { source: "/category/:path*", destination: "/blog", permanent: true },
       { source: "/author/:path*", destination: "/blog", permanent: true },
       { source: "/feed", destination: "/blog", permanent: true },
+      // Dec 20 handouts replaced by the Dec 29 For Families set.
+      {
+        source: "/handouts/safe-sleep-and-harm-reduction-handout.pdf",
+        destination: "/handouts/For-Families-01-safe-sleep-1-basics.pdf",
+        permanent: true,
+      },
+      {
+        source: "/handouts/dropping-feeds-dream-feeding-night-weaning-handout.pdf",
+        destination: "/handouts/For-Families-03-night-weaning-1-readiness-and-safeguards.pdf",
+        permanent: true,
+      },
       ...Object.entries(oldPostSlugs).map(([source, slug]) => ({ source: `/${source}`, destination: slug, permanent: true })),
     ];
   },

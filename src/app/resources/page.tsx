@@ -4,12 +4,13 @@ import PageIntro from "@/components/page/PageIntro";
 import { ArrowLink, Section } from "@/components/page/Blocks";
 import { ClosingBand, HandoutCards, SignupPanel } from "@/components/page/Shared";
 import { handouts } from "@/content/handouts";
+import { familyHandouts } from "@/content/family-handouts";
 import { helpLines } from "@/lib/helplines";
 
 export const metadata: Metadata = {
   title: "Free Postpartum Handouts and Checklists for New Parents",
   description:
-    "Free handouts from occupational therapist Melissa O'Neal on safe sleep, gentle night weaning, wake windows, split nights, short naps, moving to a crib, tummy time and more.",
+    "Free handouts from occupational therapist Melissa O'Neal on safe sleep, night weaning, starting solids, iron rich foods, travel, postpartum recovery, pelvic floor therapy, feelings after birth and more.",
   alternates: { canonical: "/resources" },
 };
 
@@ -28,15 +29,24 @@ export default function ResourcesPage() {
         lead="Print them, save them to your phone, or share them with whoever is helping you. Take what fits your family and leave the rest."
         disclaimer
       >
-        <a href="#handouts" className="btn btn-on-navy">
+        <a href="#for-families" className="btn btn-on-navy">
           Browse free handouts
         </a>
       </PageIntro>
 
       <Section
+        id="for-families"
+        title="For Families"
+        intro="Free printable guides from Melissa on safe sleep, night weaning, starting solids, travel, the first 12 weeks, and your body and feelings after birth. Each one is a free PDF to download, print or save to your phone."
+      >
+        <HandoutCards items={familyHandouts} />
+      </Section>
+
+      <Section
         id="handouts"
-        title="Free handouts for sleep, feeding and daily life"
-        intro="Download Melissa's Safe Sleep and Harm Reduction guide and Gentle Night Weaning guide as free PDFs below. More handouts are on the way, and you can sign up below to hear when new ones are added."
+        title="More handouts on the way"
+        intro="These handouts are being prepared. Sign up below to hear when new ones are added."
+        className="pt-0 lg:pt-0"
       >
         <HandoutCards items={forParents} />
       </Section>
