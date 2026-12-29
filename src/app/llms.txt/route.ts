@@ -3,6 +3,7 @@ import { topics } from "@/content/topics";
 import { blogPosts } from "@/content/blog";
 import { isParentPost } from "@/content/blog/audience";
 import { handouts } from "@/content/handouts";
+import { familyHandouts } from "@/content/family-handouts";
 
 /*
   llms.txt (llmstxt.org): a short Markdown guide for AI assistants.
@@ -14,7 +15,7 @@ const link = (title: string, path: string, note?: string) =>
   `- [${title}](${path.startsWith("http") ? path : `${BASE_URL}${path}`})${note ? `: ${note}` : ""}`;
 
 export function GET() {
-  const availableHandouts = handouts.filter((h) => h.href);
+  const availableHandouts = [...familyHandouts, ...handouts].filter((h) => h.href);
   const parentPosts = blogPosts.filter((p) => isParentPost(p.slug));
   const professionalPosts = blogPosts.filter((p) => !isParentPost(p.slug));
 

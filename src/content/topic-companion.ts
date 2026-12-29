@@ -8,6 +8,8 @@ export type TopicCompanionCopy = {
   listenNoun: string;
   /** Short noun used in "Download the printable [noun] handout". */
   handoutNoun: string;
+  /** For Families handout id for the printable link. Falls back to the first downloadable topic handout. */
+  handoutId?: string;
   /** Two-line companion description. No em or en dashes. */
   description: string;
 };
@@ -16,30 +18,35 @@ export const topicCompanionCopy: Record<string, TopicCompanionCopy> = {
   "postpartum-sleep": {
     listenNoun: "postpartum sleep",
     handoutNoun: "sleep",
+    handoutId: "safe-sleep-basics",
     description:
       "Hear Melissa talk through safe sleep, wake windows and night shifts in a short episode made for tired parents.",
   },
   "feeding-routines": {
     listenNoun: "feeding",
     handoutNoun: "feeding",
+    handoutId: "night-weaning-readiness",
     description:
       "Hear Melissa walk through hunger cues, pumping plans and sharing the feeding work in a short episode made for tired parents.",
   },
   "newborn-daily-routine": {
     listenNoun: "newborn routine",
     handoutNoun: "routine",
+    handoutId: "first-12-weeks-start-here",
     description:
       "Hear Melissa walk through gentle daily rhythms, home setup tips and returning to work in a short episode made for tired parents.",
   },
   "postpartum-recovery": {
     listenNoun: "recovery",
     handoutNoun: "recovery",
+    handoutId: "body-after-birth",
     description:
       "Hear Melissa talk through healing, daily tasks and when to call your provider in a short episode made for tired parents.",
   },
   "postpartum-mental-load-identity": {
     listenNoun: "mental load",
     handoutNoun: "mental load",
+    handoutId: "feelings-after-birth",
     description:
       "Hear Melissa talk through identity shifts, baby blues and asking for support in a short episode made for tired parents.",
   },

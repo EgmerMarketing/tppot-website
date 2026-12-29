@@ -57,7 +57,9 @@ export function companionForTopic(
 ): TopicCompanion {
   const copy = companionCopyFor(topic.slug);
   const episode = episodes[0];
-  const handout = topicHandouts.find((item) => item.href);
+  const handout =
+    topicHandouts.find((item) => item.href && copy.handoutId && item.id === copy.handoutId) ??
+    topicHandouts.find((item) => item.href);
 
   return {
     description: copy.description,
