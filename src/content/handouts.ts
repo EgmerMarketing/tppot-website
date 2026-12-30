@@ -19,30 +19,9 @@ export type Handout = {
 
 export const handouts: Handout[] = [
   {
-    title: "Sleep Schedules and Wake Windows",
-    topic: "Sleep",
-    blurb: "Tired cues and common wake windows, as a guide and not a rule.",
-    topics: ["postpartum-sleep"],
-    audience: "parents",
-  },
-  {
     title: "Short Naps",
     topic: "Sleep",
     blurb: "What is normal, and when to look closer.",
-    topics: ["postpartum-sleep"],
-    audience: "parents",
-  },
-  {
-    title: "Split Nights",
-    topic: "Sleep",
-    blurb: "What to do when your baby is wide awake at 2 AM.",
-    topics: ["postpartum-sleep"],
-    audience: "parents",
-  },
-  {
-    title: "Moving to a Crib",
-    topic: "Sleep",
-    blurb: "Gentle ways to move from your bed or room to a crib.",
     topics: ["postpartum-sleep"],
     audience: "parents",
   },

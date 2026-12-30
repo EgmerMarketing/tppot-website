@@ -1,7 +1,8 @@
 import type { Handout } from "@/content/handouts";
 
 /*
-  Melissa's approved "For Families" handouts (Dec 29, 2026 set).
+  Melissa's approved "For Families" handouts (Dec 29, 2026 set, plus 9 more
+  from her Dec 29 final set).
 
   To add a handout: copy its tagged PDF into public/handouts/ (keep the
   filename) and add one entry below. Titles are Melissa's, exactly as written.
@@ -149,6 +150,96 @@ export const familyHandouts: FamilyHandout[] = [
     audience: "parents",
     href: "/handouts/For-Families-pelvic-floor-therapy-after-birth-what-is-not-normal-and-how-therapy-helps.pdf",
     pairs: ["body-after-birth"],
+  },
+  {
+    id: "sleep-rhythm",
+    title: "Finding Your Baby's Sleep Rhythm: There Is No Perfect Schedule",
+    topic: "Sleep",
+    blurb: "A calm way to read your baby's sleep without feeling like you are failing.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/For-Families-finding-your-babys-sleep-rhythm.pdf",
+    pairs: ["wake-windows", "arms-to-crib"],
+  },
+  {
+    id: "wake-windows",
+    title: "Wake Windows and Sample Schedules by Age",
+    topic: "Sleep",
+    blurb: "Loose starting points for babies and toddlers from birth to 3 years.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/For-Families-wake-windows-and-sample-schedules-by-age.pdf",
+    pairs: ["sleep-rhythm", "dropping-naps"],
+  },
+  {
+    id: "dropping-naps",
+    title: "Dropping Naps: Getting Through Nap Changes",
+    topic: "Sleep",
+    blurb: "What to expect when 3 naps become 2, 2 become 1, and 1 becomes none.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/For-Families-dropping-naps-getting-through-nap-changes.pdf",
+    pairs: ["wake-windows", "split-nights"],
+  },
+  {
+    id: "arms-to-crib",
+    title: "From Your Arms to the Crib: Helping Your Baby Settle",
+    topic: "Sleep",
+    blurb: "Gentle ways to lay your baby down in a crib or bassinet and comfort them when they stir.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/For-Families-from-your-arms-to-the-crib-helping-your-baby-settle.pdf",
+    pairs: ["sleep-rhythm"],
+  },
+  {
+    id: "split-nights",
+    title: "Split Nights: When Your Baby Is Wide Awake in the Middle of the Night",
+    topic: "Sleep",
+    blurb: "What a split night is, what to rule out first, and a gentle timing plan to try.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/For-Families-split-nights-when-baby-is-wide-awake-at-night.pdf",
+    pairs: ["dropping-naps", "night-terrors-nightmares"],
+  },
+  {
+    id: "night-terrors-nightmares",
+    title: "Night Terrors vs. Nightmares: How to Tell and How to Help",
+    topic: "Sleep",
+    blurb: "The differences, what to do in the moment, and when to call the doctor.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    href: "/handouts/For-Families-night-terrors-vs-nightmares-how-to-tell-and-how-to-help.pdf",
+    pairs: ["split-nights"],
+  },
+  {
+    id: "who-to-call-card",
+    title: "Printable: My Who to Call Card and Postpartum Recovery Plan",
+    topic: "Recovery",
+    blurb: "Fill these in before you need them. Keep a copy on the fridge and a photo on your phone.",
+    topics: ["postpartum-recovery"],
+    audience: "parents",
+    href: "/handouts/For-Families-printable-who-to-call-card-and-recovery-plan.pdf",
+    pairs: ["body-after-birth", "feelings-after-birth", "daily-check-in"],
+  },
+  {
+    id: "visit-questions-worksheet",
+    title: "Printable: Postpartum Visit Questions, Roles Worksheet and Going Back to Work",
+    topic: "Recovery",
+    blurb: "Take the questions to your visit, and use the worksheet to make one hard task easier.",
+    topics: ["postpartum-recovery", "postpartum-mental-load-identity"],
+    audience: "parents",
+    href: "/handouts/For-Families-printable-visit-questions-roles-worksheet-and-going-back-to-work.pdf",
+    pairs: ["first-12-weeks-start-here", "feelings-after-birth"],
+  },
+  {
+    id: "daily-check-in",
+    title: "A Gentle Daily Check-In for You",
+    topic: "Emotional health",
+    blurb: "Small ways to care for yourself, stay connected, and ask for help after birth.",
+    topics: ["postpartum-mental-load-identity"],
+    audience: "parents",
+    href: "/handouts/For-Families-a-gentle-daily-check-in-for-you.pdf",
+    pairs: ["feelings-after-birth", "who-to-call-card"],
   },
 ];
 

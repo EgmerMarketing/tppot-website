@@ -10,7 +10,7 @@ export default function Header() {
   return (
     <header className="site-header sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
       <div className="header-frame mx-auto max-w-[84rem]">
-        <div className="header-card flex h-16 items-center justify-between gap-4 pl-4 pr-2 sm:h-[72px] sm:pl-6 sm:pr-4 lg:pl-8">
+        <div className="header-card flex h-16 items-center justify-between gap-2 sm:gap-4 pl-4 pr-2 sm:h-[72px] sm:pl-6 sm:pr-4 lg:pl-8">
           <Logo className="[--logo-h:32px] sm:[--logo-h:36px] xl:[--logo-h:40px]" />
 
           <div className="flex items-center">
