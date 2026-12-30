@@ -10,7 +10,7 @@ import { helpLines } from "@/lib/helplines";
 export const metadata: Metadata = {
   title: "Free Postpartum Handouts and Checklists for New Parents",
   description:
-    "Free handouts from occupational therapist Melissa O'Neal on safe sleep, night weaning, starting solids, iron rich foods, travel, postpartum recovery, pelvic floor therapy, feelings after birth and more.",
+    "Free handouts from occupational therapist Melissa O'Neal on safe sleep, sleep rhythms, wake windows, naps, split nights, night weaning, starting solids, iron rich foods, travel, postpartum recovery, pelvic floor therapy, feelings after birth and more.",
   alternates: { canonical: "/resources" },
 };
 
@@ -37,7 +37,7 @@ export default function ResourcesPage() {
       <Section
         id="for-families"
         title="For Families"
-        intro="Free printable guides from Melissa on safe sleep, night weaning, starting solids, travel, the first 12 weeks, and your body and feelings after birth. Each one is a free PDF to download, print or save to your phone."
+        intro="Free printable guides from Melissa on safe sleep, sleep rhythms, wake windows, naps, split nights, night weaning, starting solids, travel, the first 12 weeks, your body and feelings after birth, and printable plans for your recovery. Each one is a free PDF to download, print or save to your phone."
       >
         <HandoutCards items={familyHandouts} />
       </Section>
