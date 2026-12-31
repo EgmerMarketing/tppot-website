@@ -1,42 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Postpartum OT website
 
-## Getting Started
+Client site for The Postpartum OT, the practice of Melissa O'Neal, OTR/L. Built by Egmer Marketing.
 
-First, run the development server:
+The live domain is [https://thepostpartumot.com](https://thepostpartumot.com). The site shares postpartum occupational therapy guidance for new parents, the Functional Fourth Trimester podcast, free handouts, and a community waitlist.
+
+## Stack
+
+Versions below are the ranges and pins in `package.json`:
+
+- Next.js `16.4.6` (App Router)
+- React `19.2.3` and React DOM `19.2.3`
+- TypeScript `^5`
+- Tailwind CSS `^4` with `@tailwindcss/postcss`
+- Application code lives in `src/app`
+
+## Local setup
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Contact form
+Other scripts in `package.json`:
 
-The contact page (`/contact`) embeds Melissa's published uforms.app "Contact us" form (`https://uforms.app/f/8sukhky5`) through `src/components/site/UformsContactEmbed.tsx`. The site no longer sends contact email itself, so it does not need `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, or `CONTACT_FROM_EMAIL`.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-Email signups are posted to Melissa's umails.app form by `src/app/api/signup/route.ts`.
+There is no `typecheck` script. Typecheck with:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsc --noEmit
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run lint`, `npx tsc --noEmit`, and `npm run build` should all pass before a pull request is ready for review.
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+The app reads these `process.env` values:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | What it does | Required |
+| --- | --- | --- |
+| `SITE_LAUNCHED` | When this is exactly `true`, the site allows indexing. Any other value, including unset, keeps the pre-launch block described below. | Required only for public launch |
+| `UMAILS_SIGNUP_FORM_URL` | Server URL for Melissa's umails.app signup form. If unset, the app posts to `https://umails.app/api/forms/84176a88f5bfaff0e9`. | Optional |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy `.env.example` to `.env.local` for local work. Do not commit secrets or `.env` files.
 
-## Deploy on Vercel
+## Deploys
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The Vercel project is `tppot-website`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Every pull request gets a Vercel preview deployment.
+- Production deploys from `main`.
+
+`SITE_LAUNCHED` gates search indexing in two places:
+
+- `next.config.ts` adds `X-Robots-Tag: noindex, nofollow` on every route unless `SITE_LAUNCHED === "true"`.
+- `src/app/robots.ts` returns `Disallow: /` unless `SITE_LAUNCHED === "true"`. After launch it allows `/`, disallows `/api/`, and points at `https://thepostpartumot.com/sitemap.xml`.
+
+Keep `SITE_LAUNCHED` unset until DNS cutover. Do not set `SITE_LAUNCHED=true` unless Tyler, Melissa, or Kypton asks for it.
+
+## Forms
+
+**Newsletter signups (umails).** Shared UI is `src/components/site/SignupForm.tsx`. The browser posts to `src/app/api/signup/route.ts`. That route validates the payload in `src/lib/signup.ts` and sends a server-to-server JSON request to Melissa's umails.app form. umails handles double opt-in. Email validation, rate limiting and client IP helpers live in `src/lib/contact.ts`.
+
+**Contact form (uforms).** `/contact` embeds Melissa's published uforms.app "Contact us" form through `src/components/site/UformsContactEmbed.tsx` (`https://uforms.app/f/8sukhky5`). The site does not send contact email itself.
+
+## Handouts
+
+Tagged, accessible handout PDFs live in `public/handouts/` and use clean, URL-friendly filenames. Link them from `/resources` and from blog posts.
+
+Every handout PDF must be tagged and PDF/UA-1 compliant. Download links say "(PDF)" in their accessible name.

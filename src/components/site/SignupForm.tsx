@@ -81,7 +81,7 @@ export default function SignupForm({
   const inputClass = cn(
     "mt-2 block h-[52px] w-full rounded-frame-input border-[1.5px] px-4 font-sans text-base transition-[border-color,box-shadow] duration-200",
     navy
-      ? "border-transparent bg-white text-[#13202b] focus:border-[#8fd0ce] aria-[invalid=true]:border-[#fda29b]"
+      ? "border-transparent bg-white text-[#13202b] focus:border-[#469695] aria-[invalid=true]:border-[#fda29b]"
       : "border-[var(--field-border)] bg-surface text-ink focus:border-heading dark:focus:border-[#8fd0ce] aria-[invalid=true]:border-error",
   );
 

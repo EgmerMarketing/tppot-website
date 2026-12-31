@@ -5,10 +5,12 @@
   Source: DESIGN-DIRECTION-family-first-2026-11-26.md (Maren), built on the
   client brand guide: teal #469695, navy #0A3660, white, black; Lato Bold
   headings, Lora Regular sub-headings.
-  Two values are derived tints of brand teal for contrast, not brand colors:
-  #8FD0CE and #5AA6A5 (pending Melissa's approval).
+  Two derived tints of brand teal are kept for contrast, not as brand colors:
+  #8FD0CE (light teal on navy and dark surfaces) and #5AA6A5 (dark-theme
+  button hover). Uses that failed WCAG 2.x on a light or white pair now use
+  brand teal #469695.
 
-  Contrast (WCAG 2.x, computed 2026-11-26)
+  Contrast (WCAG 2.x, computed 2026-12-31)
   Light
     ink #13202B on bg #F7FAFA ............ 15.77  body
     navy #0A3660 on bg #F7FAFA ........... 11.71  body
@@ -19,8 +21,10 @@
     white on navy hover #0D4378 .......... 10.04
     #C3D4E1 on navy ...................... 8.09
     #8FD0CE on navy ...................... 7.07
+    #469695 header frame line on bg ...... 3.30   UI graphic
+    #469695 on white ..................... 3.47   UI graphic (player ring at full opacity,
+                                                  field focus, hero card link underline)
     #061726 on teal ...................... 5.23   all text on teal bands
-    #061726 on teal hover #5AA6A5 ........ 6.42
     white on #061726 (button on teal) .... 18.13
     error #B42318 on white ............... 6.57
   Dark
@@ -29,6 +33,9 @@
     muted #A7BAC5 on bg #061726 .......... 9.04
     #8FD0CE on bg #061726 ................ 10.43
     #8FD0CE on surface #0B2238 ........... 9.29
+    #8FD0CE header frame line on bg ...... 10.43  UI graphic
+    #061726 on teal button ............... 5.23
+    #061726 on teal hover #5AA6A5 ........ 6.42
     #E8F0F2 on footer #030D17 ............ 16.93
     #A7BAC5 on footer #030D17 ............ 9.75
     error #FDA29B on #0A3660 ............. 6.33 (on #030D17 10.07)
@@ -667,9 +674,14 @@
   position: absolute;
   inset: -1px;
   z-index: -1;
-  border: 1.5px solid var(--on-navy-accent);
+  /* Light theme: the sticky header also sits on the page background, where
+     #8FD0CE is 1.66:1. Brand teal is 3.30:1 on #F7FAFA and 3.54:1 on navy. */
+  border: 1.5px solid #469695;
   border-radius: inherit;
   transform: translate(6px, 6px);
+}
+[data-theme="dark"] .header-frame::before {
+  border-color: var(--on-navy-accent);
 }
 
 
