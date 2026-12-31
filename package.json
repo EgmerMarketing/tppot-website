@@ -1,5 +1,5 @@
 {
-  "name": "phase-5-development",
+  "name": "tppot-website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -16,7 +16,6 @@
     "next": "16.4.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "resend": "^6.9.4",
     "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {

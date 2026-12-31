@@ -66,7 +66,12 @@ function HeroPanel({ latest }: { latest: Episode | null }) {
           ) : (
             <p className="mt-3 text-muted">
               Honest conversations about life after a baby.{" "}
-              <Link href="/podcast" className="tlink text-heading">
+              {/* The navy band's light teal underline is 1.74:1 on this white
+                  card, so the light theme uses brand teal (3.47:1). */}
+              <Link
+                href="/podcast"
+                className="tlink text-heading [--link-underline:#469695] dark:[--link-underline:#8fd0ce]"
+              >
                 See all episodes
               </Link>
               .

@@ -83,8 +83,8 @@ export default function EpisodePlayer({
             cy="24"
             r="22.5"
             fill="none"
-            stroke={tone === "navy" ? "#8fd0ce" : "currentColor"}
-            strokeOpacity={0.9}
+            stroke={tone === "navy" ? "#469695" : "currentColor"}
+            strokeOpacity={tone === "navy" ? 1 : 0.9}
             strokeWidth={1.5}
             strokeDasharray={141.4}
             strokeDashoffset={141.4 * (1 - progress)}
