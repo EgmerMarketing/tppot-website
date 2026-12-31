@@ -812,6 +812,104 @@
   color: var(--heading);
 }
 
+/* Web versions of For Families handouts (/handouts/[slug]). Sits on top of
+   .prose. Text colors are the theme tokens, so contrast matches the page. */
+.handout-body {
+  overflow-wrap: break-word;
+}
+.handout-body h2[id] {
+  scroll-margin-top: 112px; /* Matches .topic-qa-item, so jump highlighting lines up. */
+}
+.handout-body b {
+  color: var(--heading);
+  font-weight: 600;
+}
+.handout-body .handout-note {
+  padding-left: 1rem;
+  border-left: 3px solid var(--echo);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.handout-body .handout-box {
+  padding: 1.25rem 1.375rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--echo);
+  border-radius: 0 20px 0 20px;
+  background: var(--surface);
+}
+.handout-body .handout-hug,
+.handout-body .handout-exp {
+  background: var(--chip);
+}
+.handout-body .handout-exp {
+  border-left-color: var(--heading);
+}
+.handout-body .handout-alert {
+  border-color: #d9a79c;
+  border-left-color: var(--heading);
+  background: #fdf7f5;
+}
+[data-theme="dark"] .handout-body .handout-alert {
+  border-color: var(--error);
+  background: var(--surface);
+}
+.handout-body .handout-box > * + * {
+  margin-top: 0.75em;
+}
+.handout-body .handout-box > :first-child {
+  margin-top: 0;
+}
+.handout-body .handout-box-title {
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.handout-body .handout-grid {
+  display: grid;
+  gap: 1rem;
+}
+.handout-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.handout-body :is(th, td) {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.handout-body th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--heading);
+}
+.handout-body thead th {
+  border-bottom: 2px solid var(--echo);
+  background: var(--chip);
+}
+.handout-body .handout-refs > * + * {
+  margin-top: 1em;
+}
+.handout-body .handout-refs :is(p, ol) {
+  font-size: 1rem;
+}
+.handout-body .handout-refs a {
+  overflow-wrap: anywhere;
+}
+.handout-body .handout-bio {
+  margin-top: 3em;
+}
+.handout-body .handout-disclaimer {
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
 /* One signup form per page: when the main content has its own, the footer
    shows a short line instead (FooterSignup.tsx). */
 .footer-signup-alt {
@@ -1002,7 +1100,7 @@ main:has(.closing-strip-wrap) {
   }
 }
 
-/* Direction 1: sticky right companion rail for topic Q&A sections. */
+/* Direction 1: sticky right companion rail for topic Q&A sections and handout pages. */
 .topic-qa-layout {
   display: flex;
   flex-direction: column;

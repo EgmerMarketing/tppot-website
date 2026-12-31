@@ -2,12 +2,15 @@ import type { Handout } from "@/content/handouts";
 
 /*
   Melissa's approved "For Families" handouts (Dec 29, 2026 set, plus 9 more
-  from her Dec 29 final set).
+  from her Dec 29 final set and 4 from Dec 30 that also have a web page).
 
   To add a handout: copy its tagged PDF into public/handouts/ (keep the
   filename) and add one entry below. Titles are Melissa's, exactly as written.
   Pairings are symmetric at render time, so listing a pair on one side is
-  enough, though both sides are listed here to match the PDFs.
+  enough. Each side lists the pairs printed in its own PDF.
+
+  If the handout also has a web page, add it to src/content/handout-pages/ and
+  set `page` here.
 
   `id` is the stable card anchor on /resources (/resources#<id>). It must not
   clash with section ids on that page (handouts, family, safety, signup,
@@ -240,6 +243,50 @@ export const familyHandouts: FamilyHandout[] = [
     audience: "parents",
     href: "/handouts/For-Families-a-gentle-daily-check-in-for-you.pdf",
     pairs: ["feelings-after-birth", "who-to-call-card"],
+  },
+  {
+    id: "short-naps",
+    title: "Short Naps",
+    topic: "Sleep",
+    blurb: "What is normal, and when to look closer.",
+    topics: ["postpartum-sleep"],
+    audience: "parents",
+    page: "/handouts/short-naps",
+    href: "/handouts/For-Families-short-naps.pdf",
+    pairs: ["wake-windows", "dropping-naps"],
+  },
+  {
+    id: "tummy-time",
+    title: "Tummy Time Doesn't Have to Happen on the Floor",
+    topic: "Daily life",
+    blurb: "Ideas on your chest, your lap and in your arms.",
+    topics: ["newborn-daily-routine"],
+    audience: "parents",
+    page: "/handouts/tummy-time-doesnt-have-to-happen-on-the-floor",
+    href: "/handouts/For-Families-tummy-time-doesnt-have-to-happen-on-the-floor.pdf",
+    pairs: ["safe-sleep-basics"],
+  },
+  {
+    id: "traveling-with-a-baby",
+    title: "Traveling with a Baby",
+    topic: "Daily life",
+    blurb: "Tips for flights, car trips and sleeping away from home.",
+    topics: ["newborn-daily-routine"],
+    audience: "parents",
+    page: "/handouts/traveling-with-a-baby",
+    href: "/handouts/For-Families-traveling-with-a-baby.pdf",
+    pairs: ["flying-with-breast-milk", "postpartum-travel"],
+  },
+  {
+    id: "conversation-starters",
+    title: "Conversation Starters",
+    topic: "For family and friends",
+    blurb: 'Better questions than "How are you?"',
+    topics: ["postpartum-mental-load-identity", "dads-and-partners"],
+    audience: "family",
+    page: "/handouts/conversation-starters",
+    href: "/handouts/For-Families-conversation-starters.pdf",
+    pairs: [],
   },
 ];
 

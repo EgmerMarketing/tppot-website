@@ -124,7 +124,11 @@ export default async function TopicPage({ params }: Props) {
           title="Free handouts for this topic"
           intro={
             topicHandouts.every((h) => h.href)
-              ? "Download these guides as free PDFs to print or save to your phone."
+              ? topicHandouts.every((h) => h.page)
+                ? "Read it right here on the site, or download the free PDF to print or save to your phone."
+                : topicHandouts.some((h) => h.page)
+                ? "Free PDFs to print or save to your phone. Some can also be read right here on the site."
+                : "Download these guides as free PDFs to print or save to your phone."
               : topicHandouts.some((h) => h.href)
               ? "Download the guides marked ready below as free PDFs. Sign up below to hear when the remaining handouts are added."
               : "Melissa's handouts are being prepared for download. Sign up below and you'll hear when they're ready."

@@ -10,7 +10,7 @@ import { helpLines } from "@/lib/helplines";
 export const metadata: Metadata = {
   title: "Free Postpartum Handouts and Checklists for New Parents",
   description:
-    "Free handouts from occupational therapist Melissa O'Neal on safe sleep, sleep rhythms, wake windows, naps, split nights, night weaning, starting solids, iron rich foods, travel, postpartum recovery, pelvic floor therapy, feelings after birth and more.",
+    "Free handouts from occupational therapist Melissa O'Neal on safe sleep, sleep rhythms, wake windows, naps, split nights, night weaning, starting solids, iron rich foods, tummy time, travel, postpartum recovery, pelvic floor therapy, feelings after birth and more.",
   alternates: { canonical: "/resources" },
 };
 
@@ -18,8 +18,9 @@ export const metadata: Metadata = {
   Safety resources are never behind an email form.
 */
 export default function ResourcesPage() {
-  const forParents = handouts.filter((h) => h.audience === "parents");
-  const forFamily = handouts.filter((h) => h.audience === "family");
+  // Each handout gets one card: guides for family and friends go in their own section.
+  const forParents = familyHandouts.filter((h) => h.audience === "parents");
+  const forFamily = familyHandouts.filter((h) => h.audience === "family");
   return (
     <>
       <PageIntro
@@ -37,21 +38,23 @@ export default function ResourcesPage() {
       <Section
         id="for-families"
         title="For Families"
-        intro="Free printable guides from Melissa on safe sleep, sleep rhythms, wake windows, naps, split nights, night weaning, starting solids, travel, the first 12 weeks, your body and feelings after birth, and printable plans for your recovery. Each one is a free PDF to download, print or save to your phone."
-      >
-        <HandoutCards items={familyHandouts} />
-      </Section>
-
-      <Section
-        id="handouts"
-        title="More handouts on the way"
-        intro="These handouts are being prepared. Sign up below to hear when new ones are added."
-        className="pt-0 lg:pt-0"
+        intro="Free printable guides from Melissa on safe sleep, sleep rhythms, wake windows, naps, split nights, night weaning, starting solids, tummy time, travel, the first 12 weeks, your body and feelings after birth, and printable plans for your recovery. Each one is a free PDF to download, print or save to your phone, and some can also be read right here on the site."
       >
         <HandoutCards items={forParents} />
       </Section>
 
-      <Section id="family" title="Handouts for dads, partners and grandparents" className="pt-0 lg:pt-0">
+      {handouts.length > 0 && (
+        <Section
+          id="handouts"
+          title="More handouts on the way"
+          intro="These handouts are being prepared. Sign up below to hear when new ones are added."
+          className="pt-0 lg:pt-0"
+        >
+          <HandoutCards items={handouts} />
+        </Section>
+      )}
+
+      <Section id="family" title="For Families: handouts for dads, partners and grandparents" className="pt-0 lg:pt-0">
         <HandoutCards items={forFamily} />
         <ArrowLink href="/topics/dads-and-partners" className="mt-6">
           Help for dads, partners and grandparents

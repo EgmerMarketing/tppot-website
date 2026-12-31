@@ -14,18 +14,21 @@ export type TopicCompanion = {
   description: string;
   listenHref: string;
   listenLabel: string;
+  /** Web page version of the handout, when it has one. */
+  handoutPageHref?: string;
+  handoutPageLabel?: string;
   handoutHref?: string;
   handoutLabel?: string;
 };
 
-/** Stable slug for a question heading, unique within one page. */
-export function questionAnchorId(question: string, used: Set<string>): string {
+/** Stable slug for a heading, unique within one page. */
+export function headingAnchorId(heading: string, used: Set<string>): string {
   const base =
-    question
+    heading
       .toLowerCase()
       .replace(/['’]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "question";
+      .replace(/^-+|-+$/g, "") || "section";
   let id = base;
   let n = 2;
   while (used.has(id)) {
@@ -39,7 +42,7 @@ export function questionAnchorId(question: string, used: Set<string>): string {
 export function topicQaItems(topic: Topic): TopicQaItem[] {
   const used = new Set<string>();
   return topic.questions.map((item) => ({
-    id: questionAnchorId(item.q, used),
+    id: headingAnchorId(item.q, used),
     q: item.q,
     a: item.a,
   }));
@@ -67,6 +70,12 @@ export function companionForTopic(
     listenLabel: episode
       ? `Listen to the ${copy.listenNoun} episode`
       : "Listen to Mothered World Podcast",
+    ...(handout?.page
+      ? {
+          handoutPageHref: handout.page,
+          handoutPageLabel: `Read the ${copy.handoutNoun} handout`,
+        }
+      : {}),
     ...(handout?.href
       ? {
           handoutHref: handout.href,
