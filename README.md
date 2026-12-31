@@ -46,6 +46,7 @@ The app reads these `process.env` values:
 | Variable | What it does | Required |
 | --- | --- | --- |
 | `SITE_LAUNCHED` | When this is exactly `true`, the site allows indexing. Any other value, including unset, keeps the pre-launch block described below. | Required only for public launch |
+| `NEXT_PUBLIC_SITE_URL` | Site origin for canonical tags, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt` and structured data. Defaults to `https://thepostpartumot.com` when unset or empty; a trailing slash is stripped. Read at build time, so rebuild after changing it. | Optional |
 | `UMAILS_SIGNUP_FORM_URL` | Server URL for Melissa's umails.app signup form. If unset, the app posts to `https://umails.app/api/forms/84176a88f5bfaff0e9`. | Optional |
 
 Copy `.env.example` to `.env.local` for local work. Do not commit secrets or `.env` files.
@@ -60,7 +61,7 @@ The Vercel project is `tppot-website`.
 `SITE_LAUNCHED` gates search indexing in two places:
 
 - `next.config.ts` adds `X-Robots-Tag: noindex, nofollow` on every route unless `SITE_LAUNCHED === "true"`.
-- `src/app/robots.ts` returns `Disallow: /` unless `SITE_LAUNCHED === "true"`. After launch it allows `/`, disallows `/api/`, and points at `https://thepostpartumot.com/sitemap.xml`.
+- `src/app/robots.ts` returns `Disallow: /` unless `SITE_LAUNCHED === "true"`. After launch it allows `/`, disallows `/api/`, and points at `/sitemap.xml` on the site URL (`https://thepostpartumot.com/sitemap.xml` by default).
 
 Keep `SITE_LAUNCHED` unset until DNS cutover. Do not set `SITE_LAUNCHED=true` unless Tyler, Melissa, or Kypton asks for it.
 

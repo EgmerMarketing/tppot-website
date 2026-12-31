@@ -5,7 +5,11 @@
  * out until Melissa confirms them.
  */
 
-export const BASE_URL = "https://thepostpartumot.com";
+/**
+ * Site origin for canonicals, Open Graph, sitemap, robots.txt, llms.txt and
+ * JSON-LD. Read at build time; NEXT_PUBLIC_ keeps it usable in client components.
+ */
+export const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://thepostpartumot.com").replace(/\/+$/, "");
 
 export const PODCAST = {
   name: "Functional Fourth Trimester",

@@ -26,6 +26,7 @@ export const footerNav = [
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/accessibility", label: "Accessibility" },
+  { href: "/anti-discriminatory-policy", label: "Anti-Discriminatory Policy" },
   { href: "/disclaimer", label: "Disclaimer" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },

@@ -19,6 +19,7 @@ const pages = [
   "/for-professionals",
   "/contact",
   "/accessibility",
+  "/anti-discriminatory-policy",
   "/disclaimer",
   "/privacy",
   "/terms",

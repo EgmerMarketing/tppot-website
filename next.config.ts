@@ -22,6 +22,15 @@ const oldPostSlugs: Record<string, string> = {
   "welcome-to-functional-fourth-trimester": "/podcast",
 };
 
+/** Old WordPress sitemap files that crawlers may still request. */
+const oldSitemaps = [
+  "/sitemap_index.xml",
+  "/sitemap-post-type-post.xml",
+  "/sitemap-post-type-page.xml",
+  "/sitemap-taxonomy-category.xml",
+  "/wp-sitemap.xml",
+];
+
 const nextConfig: NextConfig = {
   images: {
     domains: ['thepostpartumot.com'],
@@ -50,6 +59,12 @@ const nextConfig: NextConfig = {
       { source: "/category/:path*", destination: "/blog", permanent: true },
       { source: "/author/:path*", destination: "/blog", permanent: true },
       { source: "/feed", destination: "/blog", permanent: true },
+      // Remaining WordPress URLs, crawled Dec 31, 2026. /anti-discriminatory-policy is a real page, not a redirect.
+      { source: "/accessibility-disclaimer", destination: "/accessibility", permanent: true },
+      { source: "/blog/page/:page", destination: "/blog", permanent: true },
+      { source: "/blog/feed", destination: "/blog", permanent: true },
+      { source: "/comments/feed", destination: "/blog", permanent: true },
+      ...oldSitemaps.map((source) => ({ source, destination: "/sitemap.xml", permanent: true })),
       // Dec 20 handouts replaced by the Dec 29 For Families set.
       {
         source: "/handouts/safe-sleep-and-harm-reduction-handout.pdf",
