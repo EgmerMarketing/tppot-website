@@ -61,7 +61,10 @@ export function GET() {
     "",
     "## Free handouts",
     "",
-    ...availableHandouts.map((h) => link(`${h.title} (PDF)`, h.href!, h.blurb)),
+    ...availableHandouts.flatMap((h) => [
+      ...(h.page ? [link(h.title, h.page, h.blurb)] : []),
+      link(`${h.title} (PDF)`, h.href!, h.blurb),
+    ]),
     link("All handouts", "/resources"),
     "",
     "## Blog posts for parents",

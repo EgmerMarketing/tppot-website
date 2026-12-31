@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, BookOpen, Download } from "lucide-react";
 import HelpNow from "@/components/home/HelpNow";
 import SignupForm from "@/components/site/SignupForm";
 import EpisodePlayer from "@/components/site/EpisodePlayer";
@@ -130,7 +130,7 @@ const tones = ["navy", "teal", "surface"] as const;
 
 /**
  * Typographic handout covers. Handouts with an href render an accessible PDF
- * download link. For Families handouts (with an id) get a /resources anchor and
+ * download link; when they also have a web page, the page is the main button. For Families handouts (with an id) get a /resources anchor and
  * a "Pairs well with" list of links to their paired cards.
  */
 export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: Handout[]; headingLevel?: 3 | 4 }) {
@@ -146,6 +146,20 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
       {items.map((handout, i) => {
         const tone = tones[i % tones.length];
         const sub = tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted";
+        // .btn is nowrap with a fixed 52px height; let the white-card button wrap and grow at 200% text.
+        const buttonClass = cn(
+          "mt-auto inline-flex min-h-11 w-fit max-w-full items-center gap-2 self-start rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2 @max-[200px]:text-center",
+          tone === "navy" && "bg-white text-[#0a3660] hover:bg-[#e6f0f0] [--ring-gap:var(--band-navy)]",
+          tone === "teal" && "bg-[#061726] text-white hover:bg-[#0b2238] [--ring-gap:var(--band-teal)]",
+          tone === "surface" &&
+            "btn btn-primary h-auto min-h-[52px] max-w-full whitespace-normal py-2 text-center leading-tight [--ring-gap:var(--surface)] @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2",
+        );
+        const linkClass = cn(
+          "tlink inline-flex min-h-11 items-center py-1 text-[0.9375rem] leading-snug",
+          tone === "navy" && "text-on-navy",
+          tone === "teal" && "text-on-teal",
+          tone === "surface" && "text-heading",
+        );
         const pairs = handout.id ? familyPairsFor(handout.id) : [];
         return (
           <li
@@ -162,19 +176,21 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
             <span className={cn("mt-8 font-sans text-[0.875rem]", sub)}>{handout.topic}</span>
             <H className={cn("t-h3 mt-auto pt-4", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>{handout.title}</H>
             <p className={cn("mb-5 mt-3 text-[0.98rem] leading-snug", sub)}>{handout.blurb}</p>
-            {handout.href ? (
-              <a
-                href={handout.href}
-                download
-                className={cn(
-                  "mt-auto inline-flex min-h-11 w-fit max-w-full items-center gap-2 self-start rounded-full px-4 py-2 font-sans text-[0.9375rem] font-bold transition-colors @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2 @max-[200px]:text-center",
-                  tone === "navy" && "bg-white text-[#0a3660] hover:bg-[#e6f0f0] [--ring-gap:var(--band-navy)]",
-                  tone === "teal" && "bg-[#061726] text-white hover:bg-[#0b2238] [--ring-gap:var(--band-teal)]",
-                  // .btn is nowrap with a fixed 52px height; let the white-card button wrap and grow at 200% text.
-                  tone === "surface" &&
-                    "btn btn-primary h-auto min-h-[52px] max-w-full whitespace-normal py-2 text-center leading-tight [--ring-gap:var(--surface)] @max-[200px]:flex-col @max-[200px]:gap-1 @max-[200px]:px-2",
-                )}
-              >
+            {handout.page && handout.href ? (
+              <>
+                <Link href={handout.page} className={buttonClass}>
+                  <BookOpen aria-hidden="true" strokeWidth={2} className="size-4 shrink-0" />
+                  <span className="min-w-0">
+                    Read the handout<span className="sr-only">: {handout.title}</span>
+                  </span>
+                </Link>
+                <a href={handout.href} download className={cn(linkClass, "mt-3 gap-2 self-start")}>
+                  <Download aria-hidden="true" strokeWidth={2} className="size-4 shrink-0" />
+                  <span className="min-w-0">Download the {handout.title} handout (PDF)</span>
+                </a>
+              </>
+            ) : handout.href ? (
+              <a href={handout.href} download className={buttonClass}>
                 <Download aria-hidden="true" strokeWidth={2} className="size-4 shrink-0" />
                 <span className="min-w-0">
                   Download guide (PDF)<span className="sr-only">: {handout.title}</span>
@@ -200,12 +216,7 @@ export function HandoutCards({ items = handouts, headingLevel = 3 }: { items?: H
                     <li key={pair.id}>
                       <a
                         href={familyHandoutAnchor(pair.id)}
-                        className={cn(
-                          "tlink inline-flex min-h-11 items-center py-1 text-[0.9375rem] leading-snug",
-                          tone === "navy" && "text-on-navy",
-                          tone === "teal" && "text-on-teal",
-                          tone === "surface" && "text-heading",
-                        )}
+                        className={linkClass}
                       >
                         {pair.title}
                       </a>

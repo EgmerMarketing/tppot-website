@@ -10,6 +10,7 @@ export type Crumb = { name: string; href: string };
   the H1 and also go out as BreadcrumbList schema. No motion on inner pages.
 */
 export default function PageIntro({
+  eyebrow,
   title,
   lead,
   crumbs = [],
@@ -18,6 +19,8 @@ export default function PageIntro({
   wide = false,
   headingClassName,
 }: {
+  /** Short label above the H1. */
+  eyebrow?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   crumbs?: Crumb[];
@@ -66,6 +69,7 @@ export default function PageIntro({
             </ol>
           </nav>
         )}
+        {eyebrow && <p className="mb-3 font-sans text-[1rem] font-bold text-on-navy-accent">{eyebrow}</p>}
         <h1 id="page-title" className={cn("t-h1-page", wide ? "max-w-[28ch]" : "max-w-[20ch]", headingClassName)}>
           {title}
         </h1>

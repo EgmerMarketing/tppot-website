@@ -52,7 +52,8 @@ export const topicCompanionCopy: Record<string, TopicCompanionCopy> = {
   },
   "dads-and-partners": {
     listenNoun: "partners",
-    handoutNoun: "partners",
+    handoutNoun: "Conversation Starters",
+    handoutId: "conversation-starters",
     description:
       "Hear Melissa talk through practical ways partners can step in, and how to look after yourself too, in a short episode made for tired parents.",
   },

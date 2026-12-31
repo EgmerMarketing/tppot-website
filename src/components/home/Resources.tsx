@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const tones = ["navy", "teal", "surface"] as const;
 
-/** Downloadable For Families guides first, then the coming-soon handouts. */
+/** For Families guides first, then any coming-soon handouts. */
 const railHandouts: Handout[] = [...familyHandouts, ...handouts];
 
 export default function Resources() {
@@ -37,12 +37,17 @@ export default function Resources() {
               "font-sans text-[0.875rem]",
               tone === "navy" ? "text-on-navy-muted" : tone === "teal" ? "text-on-teal" : "text-muted",
             );
-            const inner = (
+            const heading = (
               <>
                 <span className={cn("mt-8", subClass)}>{handout.topic}</span>
                 <h3 className={cn("t-h3 mt-auto", tone === "navy" && "text-on-navy", tone === "teal" && "text-on-teal")}>
                   {handout.title}
                 </h3>
+              </>
+            );
+            const inner = (
+              <>
+                {heading}
                 <span className={cn("mt-5", subClass)}>
                   {handout.href ? "Free download (PDF)" : "The Postpartum OT"}
                 </span>
@@ -50,7 +55,26 @@ export default function Resources() {
             );
             return (
               <li key={handout.title} className="echo shrink-0 snap-start rounded-frame-card">
-                {handout.href ? (
+                {handout.page && handout.href ? (
+                  // Two destinations, so the links sit inside the card instead of wrapping it.
+                  <div className={cardClass}>
+                    {heading}
+                    <div
+                      className={cn(
+                        "mt-3 flex flex-col items-start",
+                        tone === "navy" && "[--link-underline:#8fd0ce]",
+                        tone === "teal" && "[--link-underline:#061726]",
+                      )}
+                    >
+                      <Link href={handout.page} className="tlink inline-flex min-h-11 items-center text-[1rem]">
+                        Read the handout<span className="sr-only">: {handout.title}</span>
+                      </Link>
+                      <a href={handout.href} download className="tlink inline-flex min-h-11 items-center text-[0.9375rem]">
+                        Download handout (PDF)<span className="sr-only">: {handout.title}</span>
+                      </a>
+                    </div>
+                  </div>
+                ) : handout.href ? (
                   <a href={handout.href} download className={cardClass}>
                     {inner}
                   </a>

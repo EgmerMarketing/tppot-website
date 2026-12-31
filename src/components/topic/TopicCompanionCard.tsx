@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { TopicCompanion } from "@/lib/topic-qa";
 
 export default function TopicCompanionCard({ companion }: { companion: TopicCompanion }) {
@@ -20,6 +21,11 @@ export default function TopicCompanionCard({ companion }: { companion: TopicComp
         <a className="btn btn-primary topic-qa-companion-btn" href={companion.listenHref}>
           {companion.listenLabel}
         </a>
+        {companion.handoutPageHref && companion.handoutPageLabel ? (
+          <Link className="topic-qa-secondary-link" href={companion.handoutPageHref}>
+            {companion.handoutPageLabel}
+          </Link>
+        ) : null}
         {companion.handoutHref && companion.handoutLabel ? (
           <a className="topic-qa-secondary-link" href={companion.handoutHref} download>
             {companion.handoutLabel}

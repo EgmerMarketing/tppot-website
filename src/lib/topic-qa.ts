@@ -14,6 +14,9 @@ export type TopicCompanion = {
   description: string;
   listenHref: string;
   listenLabel: string;
+  /** Web page version of the handout, when it has one. */
+  handoutPageHref?: string;
+  handoutPageLabel?: string;
   handoutHref?: string;
   handoutLabel?: string;
 };
@@ -67,6 +70,12 @@ export function companionForTopic(
     listenLabel: episode
       ? `Listen to the ${copy.listenNoun} episode`
       : "Listen to Mothered World Podcast",
+    ...(handout?.page
+      ? {
+          handoutPageHref: handout.page,
+          handoutPageLabel: `Read the ${copy.handoutNoun} handout`,
+        }
+      : {}),
     ...(handout?.href
       ? {
           handoutHref: handout.href,

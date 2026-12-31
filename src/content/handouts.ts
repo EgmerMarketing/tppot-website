@@ -1,8 +1,8 @@
 import { familyHandoutsFor } from "@/content/family-handouts";
 
 /*
-  Melissa's coming-soon handouts. These stay without an href until their PDFs
-  are ready. Live "For Families" PDFs are in src/content/family-handouts.ts.
+  Melissa's coming-soon handouts. Entries stay here without an href until their
+  PDFs are ready, then move to src/content/family-handouts.ts. None are pending.
 */
 export type Handout = {
   title: string;
@@ -13,40 +13,13 @@ export type Handout = {
   audience: "parents" | "family";
   /** Hosted PDF path under /handouts/ when available for direct download. */
   href?: string;
+  /** Web page version (/handouts/<slug>). When set, it is the primary link and the PDF is the second one. */
+  page?: string;
   /** Card anchor id (/resources#id). Set on For Families handouts. */
   id?: string;
 };
 
-export const handouts: Handout[] = [
-  {
-    title: "Short Naps",
-    topic: "Sleep",
-    blurb: "What is normal, and when to look closer.",
-    topics: ["postpartum-sleep"],
-    audience: "parents",
-  },
-  {
-    title: "Tummy Time Doesn't Have to Happen on the Floor",
-    topic: "Daily life",
-    blurb: "Ideas on your chest, your lap and in your arms.",
-    topics: ["newborn-daily-routine"],
-    audience: "parents",
-  },
-  {
-    title: "Traveling with a Baby",
-    topic: "Daily life",
-    blurb: "Tips for flights, car trips and sleeping away from home.",
-    topics: ["newborn-daily-routine"],
-    audience: "parents",
-  },
-  {
-    title: "Conversation Starters",
-    topic: "For family and friends",
-    blurb: 'Better questions than "How are you?"',
-    topics: ["postpartum-mental-load-identity", "dads-and-partners"],
-    audience: "family",
-  },
-];
+export const handouts: Handout[] = [];
 
 /** Topic page handouts: downloadable For Families guides first, then coming soon. */
 export function handoutsFor(topic: string): Handout[] {
