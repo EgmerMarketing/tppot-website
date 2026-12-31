@@ -47,12 +47,8 @@ The app reads these `process.env` values:
 | --- | --- | --- |
 | `SITE_LAUNCHED` | When this is exactly `true`, the site allows indexing. Any other value, including unset, keeps the pre-launch block described below. | Required only for public launch |
 | `UMAILS_SIGNUP_FORM_URL` | Server URL for Melissa's umails.app signup form. If unset, the app posts to `https://umails.app/api/forms/84176a88f5bfaff0e9`. | Optional |
-| `CONTACT_TO_EMAIL` | Read by unused helpers in `src/lib/contact.ts`. The live contact page does not send mail through this app. | Not required |
-| `CONTACT_FROM_EMAIL` | Same as `CONTACT_TO_EMAIL`: still read in `src/lib/contact.ts`, unused by current routes. | Not required |
 
 Copy `.env.example` to `.env.local` for local work. Do not commit secrets or `.env` files.
-
-`RESEND_API_KEY` is not read by the current code.
 
 ## Deploys
 
@@ -70,7 +66,7 @@ Keep `SITE_LAUNCHED` unset until DNS cutover. Do not set `SITE_LAUNCHED=true` un
 
 ## Forms
 
-**Newsletter signups (umails).** Shared UI is `src/components/site/SignupForm.tsx`. The browser posts to `src/app/api/signup/route.ts`. That route validates the payload in `src/lib/signup.ts` and sends a server-to-server JSON request to Melissa's umails.app form. umails handles double opt-in. Rate limiting and IP helpers still live in `src/lib/contact.ts`.
+**Newsletter signups (umails).** Shared UI is `src/components/site/SignupForm.tsx`. The browser posts to `src/app/api/signup/route.ts`. That route validates the payload in `src/lib/signup.ts` and sends a server-to-server JSON request to Melissa's umails.app form. umails handles double opt-in. Email validation, rate limiting and client IP helpers live in `src/lib/contact.ts`.
 
 **Contact form (uforms).** `/contact` embeds Melissa's published uforms.app "Contact us" form through `src/components/site/UformsContactEmbed.tsx` (`https://uforms.app/f/8sukhky5`). The site does not send contact email itself.
 
@@ -78,4 +74,4 @@ Keep `SITE_LAUNCHED` unset until DNS cutover. Do not set `SITE_LAUNCHED=true` un
 
 Tagged, accessible handout PDFs live in `public/handouts/` and use clean, URL-friendly filenames. Link them from `/resources` and from blog posts.
 
-No separate docs file in this repo states the PDF rule. Handout PDFs must be tagged and PDF/UA-1 compliant. `AGENTS.md` also requires tagged, accessible handout PDFs, and download links say "(PDF)" in the accessible name.
+Every handout PDF must be tagged and PDF/UA-1 compliant. Download links say "(PDF)" in their accessible name.
