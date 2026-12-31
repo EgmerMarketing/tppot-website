@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BASE_URL, breadcrumbSchema } from "@/lib/schema";
+import { absoluteUrl, breadcrumbSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
 export type Crumb = { name: string; href: string };
@@ -40,7 +40,7 @@ export default function PageIntro({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(
-              breadcrumbSchema(trail.map((c) => ({ name: c.name, url: `${BASE_URL}${c.href === "/" ? "" : c.href}` }))),
+              breadcrumbSchema(trail.map((c) => ({ name: c.name, url: absoluteUrl(c.href) }))),
             ),
           }}
         />

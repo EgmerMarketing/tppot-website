@@ -5,14 +5,14 @@ import LegalPage from "@/components/page/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "The terms for using thepostpartumot.com.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 /* Approved by Tyler, Dec 5, 2026. No venue, refund or
    guarantee terms on purpose; nothing is sold on the site today. */
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" crumb="Terms" href="/terms" updated="2026-12-04">
+    <LegalPage title="Terms of Use" crumb="Terms" href="/terms-and-conditions" updated="2026-12-04">
       <p>
         thepostpartumot.com is run by Postpartum OT LLC. By using the site, you agree to these terms.
       </p>

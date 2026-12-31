@@ -28,7 +28,7 @@ export function ClosingBand({ showHelp = true }: { showHelp?: boolean }) {
             <div className="flex flex-col gap-x-8 gap-y-1 sm:flex-row sm:items-center sm:justify-between">
               <p className="font-sans text-[1.0625rem] font-bold">Healthcare professional?</p>
               <Link
-                href="/for-professionals"
+                href="/services"
                 className="tlink arrow-link inline-flex min-h-11 w-fit items-center gap-2 font-sans"
               >
                 Find postpartum OT resources
@@ -46,7 +46,7 @@ export function ClosingBand({ showHelp = true }: { showHelp?: boolean }) {
         <HelpNow />
         <p className="mt-14 border-t border-[rgb(6_23_38/0.25)] pt-6 font-sans text-[1rem]">
           Healthcare professional?{" "}
-          <Link href="/for-professionals" className="tlink">
+          <Link href="/services" className="tlink">
             Find postpartum OT resources
           </Link>
           .

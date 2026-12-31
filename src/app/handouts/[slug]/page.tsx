@@ -10,7 +10,7 @@ import CompanionRailLayout from "@/components/topic/CompanionRailLayout";
 import { familyHandouts } from "@/content/family-handouts";
 import { getHandoutPage, handoutPagePath, handoutPages, handoutSections } from "@/content/handout-pages";
 import { getTopic } from "@/content/topics";
-import { BASE_URL, articleSchema } from "@/lib/schema";
+import { absoluteUrl, articleSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
 // Only the handouts below exist; any other slug is a 404. PDFs in
@@ -67,7 +67,7 @@ export default async function HandoutPage({ params }: Props) {
               description: page.subtitle,
               datePublished: page.published,
               dateModified: page.published,
-              url: `${BASE_URL}${path}`,
+              url: absoluteUrl(path),
             }),
           ),
         }}

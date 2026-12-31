@@ -5,7 +5,7 @@ import LegalPage from "@/components/page/LegalPage";
 export const metadata: Metadata = {
   title: "Accessibility Statement for The Postpartum OT",
   description: "How thepostpartumot.com is built and tested for accessibility, and how to report a problem.",
-  alternates: { canonical: "/accessibility" },
+  alternates: { canonical: "/accessibility-disclaimer" },
 };
 
 /* The testing paragraph describes the automated and browser checks run on
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
    reader pass or later audit. */
 export default function AccessibilityPage() {
   return (
-    <LegalPage title="Accessibility Statement for The Postpartum OT" crumb="Accessibility" href="/accessibility" updated="2026-12-04">
+    <LegalPage title="Accessibility Statement for The Postpartum OT" crumb="Accessibility" href="/accessibility-disclaimer" updated="2026-12-04">
       <p>
         Every family should be able to use this site, including parents with disabilities and parents reading one handed at
         3 AM. The site is built with the goal of meeting the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.

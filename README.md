@@ -65,6 +65,14 @@ The Vercel project is `tppot-website`.
 
 Keep `SITE_LAUNCHED` unset until DNS cutover. Do not set `SITE_LAUNCHED=true` unless Tyler, Melissa, or Kypton asks for it.
 
+## URLs
+
+The site serves the old WordPress URLs directly, so most of them need no redirect. `trailingSlash: true` is on: every page path ends in a slash, and files such as PDFs do not.
+
+- `src/lib/routes.ts` is the single source of truth for blog post paths. Posts from the old site live at the root under their old slug (`src/app/[slug]`); new posts live at `/blog/<slug>/`. Link to a post with `postPath(slug)`.
+- `next/link` adds the trailing slash by itself. Raw HTML and Markdown links in `src/content` need it written out. Use `absoluteUrl(path)` from `src/lib/schema.ts` for absolute URLs.
+- `redirects()` in `next.config.ts` covers only old URLs that have no page of their own.
+
 ## Forms
 
 **Newsletter signups (umails).** Shared UI is `src/components/site/SignupForm.tsx`. The browser posts to `src/app/api/signup/route.ts`. That route validates the payload in `src/lib/signup.ts` and sends a server-to-server JSON request to Melissa's umails.app form. umails handles double opt-in. Email validation, rate limiting and client IP helpers live in `src/lib/contact.ts`.

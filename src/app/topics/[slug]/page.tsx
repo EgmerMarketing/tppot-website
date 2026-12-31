@@ -10,7 +10,8 @@ import { handoutsFor } from "@/content/handouts";
 import { getBlogBySlug } from "@/content/blog";
 import { getEpisodes } from "@/lib/podcast";
 import { episodesForTopic } from "@/lib/episode-topics";
-import { BASE_URL, articleSchema } from "@/lib/schema";
+import { postPath } from "@/lib/routes";
+import { BASE_URL, absoluteUrl, articleSchema } from "@/lib/schema";
 import { companionForTopic, topicQaItems } from "@/lib/topic-qa";
 import FramedPhoto from "@/components/page/FramedPhoto";
 import { topicPhotos } from "@/lib/photos";
@@ -54,7 +55,7 @@ export default async function TopicPage({ params }: Props) {
               description: topic.description,
               datePublished: topic.updated,
               dateModified: topic.updated,
-              url: `${BASE_URL}/topics/${topic.slug}`,
+              url: absoluteUrl(`/topics/${topic.slug}`),
               image: photo ? `${BASE_URL}${photo.src}` : undefined,
             }),
           ),
@@ -106,7 +107,7 @@ export default async function TopicPage({ params }: Props) {
           <ul className="max-w-[48rem] border-b border-line">
             {posts.map((post) => (
               <li key={post.slug} className="border-t border-line py-6">
-                <Link href={`/blog/${post.slug}`} className="group block">
+                <Link href={postPath(post.slug)} className="group block">
                   <h3 className="t-h3 underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 group-hover:decoration-current">
                     {post.title}
                   </h3>

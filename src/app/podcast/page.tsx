@@ -142,7 +142,7 @@ export default async function PodcastPage() {
       <Container>
         <p className="max-w-[60ch] text-muted">
           Are you a professional with something useful for parents?{" "}
-          <Link href="/for-professionals#podcast-guest" className="tlink text-heading">
+          <Link href="/services#podcast-guest" className="tlink text-heading">
             Apply to be a guest
           </Link>
           .

@@ -1,6 +1,6 @@
 /*
   Parent posts show on /blog. Professional posts keep their URLs and are
-  listed on /for-professionals (copy doc, Nov 4, 2026).
+  listed on /services (copy doc, Nov 4, 2026).
 */
 export const parentPostSlugs = [
   "holiday-sleep-advice-you-didnt-ask-for",

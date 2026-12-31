@@ -12,7 +12,7 @@ import type { Handout } from "@/content/handouts";
   If the handout also has a web page, add it to src/content/handout-pages/ and
   set `page` here.
 
-  `id` is the stable card anchor on /resources (/resources#<id>). It must not
+  `id` is the stable card anchor on /resources (/resources/#<id>). It must not
   clash with section ids on that page (handouts, family, safety, signup,
   for-families).
 */
@@ -314,4 +314,4 @@ export function getFamilyHandout(id: string): FamilyHandout | undefined {
   return byId.get(id);
 }
 
-export const familyHandoutAnchor = (id: string) => `/resources#${id}`;
+export const familyHandoutAnchor = (id: string) => `/resources/#${id}`;

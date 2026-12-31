@@ -5,7 +5,7 @@ import LegalPage from "@/components/page/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "What The Postpartum OT collects through its forms, how it is used, and how to ask for it to be deleted.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy-policy" },
 };
 
 /*
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" crumb="Privacy" href="/privacy" updated="2026-12-20">
+    <LegalPage title="Privacy Policy" crumb="Privacy" href="/privacy-policy" updated="2026-12-20">
       <p>
         This policy explains what The Postpartum OT (Postpartum OT LLC) collects through thepostpartumot.com and what happens
         to it.

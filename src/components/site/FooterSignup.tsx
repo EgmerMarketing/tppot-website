@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import SignupForm from "@/components/site/SignupForm";
+import { withSlash } from "@/lib/routes";
 
 /* The Need Help Now page carries no email form, so the footer signup steps
    aside there. On pages that already have a signup form in the main content,
@@ -9,10 +10,10 @@ import SignupForm from "@/components/site/SignupForm";
    the same form never shows twice on one page. The homepage is the
    exception: it shows the footer form so the left column balances the nav. */
 export default function FooterSignup() {
-  const pathname = usePathname();
+  const pathname = withSlash(usePathname());
   // The homepage keeps the footer form so the left column balances the nav.
   const swap = pathname !== "/";
-  if (pathname === "/need-help-now") {
+  if (pathname === "/need-help-now/") {
     return (
       <section aria-labelledby="footer-signup">
         <h2 id="footer-signup" className="t-h2-band max-w-[22ch]">

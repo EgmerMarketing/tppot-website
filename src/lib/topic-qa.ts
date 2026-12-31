@@ -66,7 +66,7 @@ export function companionForTopic(
 
   return {
     description: copy.description,
-    listenHref: episode ? `/podcast#${episodeAnchor(episode.id)}` : "/podcast",
+    listenHref: episode ? `/podcast/#${episodeAnchor(episode.id)}` : "/podcast/",
     listenLabel: episode
       ? `Listen to the ${copy.listenNoun} episode`
       : "Listen to Mothered World Podcast",

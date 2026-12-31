@@ -44,7 +44,7 @@ export default async function HomePage() {
           <HelpNow />
           <p className="mt-14 border-t border-[rgb(6_23_38/0.25)] pt-6 font-sans text-[1rem]">
             Healthcare professional?{" "}
-            <Link href="/for-professionals" className="tlink">
+            <Link href="/services" className="tlink">
               Find postpartum OT resources
             </Link>
             .

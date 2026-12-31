@@ -7,7 +7,7 @@ export const tummyTimeDoesntHaveToHappenOnTheFloor: HandoutPage = {
   subtitle: "Chest to chest, across your lap, and other gentle ways to give your baby tummy time.",
   published: "2026-12",
   html: `
-<p class="handout-pairs"><b>Pairs well with:</b> <a href="/resources#safe-sleep-basics">Safe Sleep Basics: What the AAP Recommends</a>.</p>
+<p class="handout-pairs"><b>Pairs well with:</b> <a href="/resources/#safe-sleep-basics">Safe Sleep Basics: What the AAP Recommends</a>.</p>
 <div class="handout-box handout-hug"><h2 class="handout-box-title">We see where you are. If tummy time ends in tears, you are not failing.</h2><p>Many babies protest on the floor at first, and many tired parents feel guilty about it. Here is some good news: tummy time can happen on your chest or across your lap, too. It should feel good for both of you.</p></div>
 <p class="handout-note">A quick note: bracketed numbers point to the sources at the end. Boxes labeled From my experience are what I have seen in 15+ years in homes with families after birth, not research findings.</p>
 <h2>Why Tummy Time Matters</h2>
