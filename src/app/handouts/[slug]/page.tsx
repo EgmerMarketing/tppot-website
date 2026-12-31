@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Download } from "lucide-react";
+import Link from "next/link";
+import { Download, FileText } from "lucide-react";
 import PageIntro from "@/components/page/PageIntro";
-import { ArrowLink, Container } from "@/components/page/Blocks";
+import { Container } from "@/components/page/Blocks";
 import { ClosingBand } from "@/components/page/Shared";
+import CompanionCard from "@/components/topic/CompanionCard";
+import CompanionRailLayout from "@/components/topic/CompanionRailLayout";
 import { familyHandouts } from "@/content/family-handouts";
-import { getHandoutPage, handoutPagePath, handoutPages } from "@/content/handout-pages";
+import { getHandoutPage, handoutPagePath, handoutPages, handoutSections } from "@/content/handout-pages";
+import { getTopic } from "@/content/topics";
 import { BASE_URL, articleSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
@@ -49,6 +53,8 @@ export default async function HandoutPage({ params }: Props) {
   const path = handoutPagePath(page.slug);
   const handout = familyHandouts.find((h) => h.page === path);
   if (!handout) throw new Error(`handout-pages: no family-handouts entry for ${path}`);
+  const { html, items } = handoutSections(page);
+  const topics = handout.topics.map(getTopic).filter((t) => t !== undefined);
 
   return (
     <>
@@ -81,13 +87,39 @@ export default async function HandoutPage({ params }: Props) {
       </PageIntro>
 
       <Container className="pt-12 lg:pt-16">
-        <article aria-labelledby="page-title">
-          <div className="prose handout-body" dangerouslySetInnerHTML={{ __html: page.html }} />
-        </article>
-        <div className="mt-10 flex flex-col items-start gap-4">
-          <DownloadButton href={handout.href} title={handout.title} className="btn-primary" />
-          <ArrowLink href="/resources">All free handouts</ArrowLink>
-        </div>
+        <CompanionRailLayout
+          items={items}
+          jumpLabel="Jump to a section"
+          railLabel="Handout navigation and download"
+          jumpHeadingLevel={2}
+          // The text after the last jump target already outlasts the rail.
+          readingClassName="pb-0!"
+          companion={
+            <CompanionCard
+              as="section"
+              headingLevel={2}
+              titleId="handout-companion-title"
+              badge={<FileText aria-hidden="true" strokeWidth={1.75} className="size-5 text-[#0a3660]" />}
+              kicker={handout.title}
+              title="Printable handout"
+              description="Download the free PDF to print or save to your phone."
+            >
+              <DownloadButton href={handout.href} title={handout.title} className="btn-primary topic-qa-companion-btn" />
+              {topics.map((topic) => (
+                <Link key={topic.slug} className="topic-qa-secondary-link" href={`/topics/${topic.slug}`}>
+                  {topic.name}
+                </Link>
+              ))}
+              <Link className="topic-qa-secondary-link" href="/resources">
+                All free handouts
+              </Link>
+            </CompanionCard>
+          }
+        >
+          <article aria-labelledby="page-title">
+            <div className="prose handout-body" dangerouslySetInnerHTML={{ __html: html }} />
+          </article>
+        </CompanionRailLayout>
       </Container>
       <ClosingBand />
     </>

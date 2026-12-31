@@ -21,14 +21,14 @@ export type TopicCompanion = {
   handoutLabel?: string;
 };
 
-/** Stable slug for a question heading, unique within one page. */
-export function questionAnchorId(question: string, used: Set<string>): string {
+/** Stable slug for a heading, unique within one page. */
+export function headingAnchorId(heading: string, used: Set<string>): string {
   const base =
-    question
+    heading
       .toLowerCase()
       .replace(/['’]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "question";
+      .replace(/^-+|-+$/g, "") || "section";
   let id = base;
   let n = 2;
   while (used.has(id)) {
@@ -42,7 +42,7 @@ export function questionAnchorId(question: string, used: Set<string>): string {
 export function topicQaItems(topic: Topic): TopicQaItem[] {
   const used = new Set<string>();
   return topic.questions.map((item) => ({
-    id: questionAnchorId(item.q, used),
+    id: headingAnchorId(item.q, used),
     q: item.q,
     a: item.a,
   }));

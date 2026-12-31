@@ -817,6 +817,9 @@
 .handout-body {
   overflow-wrap: break-word;
 }
+.handout-body h2[id] {
+  scroll-margin-top: 112px; /* Matches .topic-qa-item, so jump highlighting lines up. */
+}
 .handout-body b {
   color: var(--heading);
   font-weight: 600;
@@ -1097,7 +1100,7 @@ main:has(.closing-strip-wrap) {
   }
 }
 
-/* Direction 1: sticky right companion rail for topic Q&A sections. */
+/* Direction 1: sticky right companion rail for topic Q&A sections and handout pages. */
 .topic-qa-layout {
   display: flex;
   flex-direction: column;
