@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/anti-discriminatory-policy" },
 };
 
-/* Ported word for word from the old WordPress page. Don't edit the wording
-   without approval from the site owners. */
+/* Ported word for word from the old WordPress page, except the added
+   "Email:" line. Don't edit the wording without approval from the site owners. */
 export default function AntiDiscriminatoryPolicyPage() {
   return (
     <LegalPage title="Anti-Discriminatory Policy" crumb="Anti-Discriminatory Policy" href="/anti-discriminatory-policy">
@@ -39,6 +39,15 @@ export default function AntiDiscriminatoryPolicyPage() {
         </li>
       </ul>
       <p>If you need these services, contact us at the address, phone number, or email address provided below.</p>
+      <p>
+        <span className="me-1">Email:</span>{" "}
+        <a
+          href="mailto:hello@thepostpartumot.com"
+          className="inline-flex min-h-11 items-center wrap-anywhere focus-visible:outline-offset-2"
+        >
+          hello@thepostpartumot.com
+        </a>
+      </p>
       <p>
         If you believe that this office has failed to provide these services or discriminated in another way on the basis of
         race, color, national origin, age, disability, or sex, you can file a grievance with us at the address, phone number, or

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import Logo from "@/components/site/Logo";
 import FooterSignup from "@/components/site/FooterSignup";
 import CookieSettingsButton from "@/components/site/CookieSettingsButton";

@@ -18,9 +18,35 @@ const oldSitemaps = [
   "/wp-sitemap.xml",
 ];
 
+/**
+ * The same two redirects Next.js adds for trailingSlash: true (see
+ * next/dist/lib/load-custom-routes.js). Next.js always runs its own copies before
+ * redirects(), which made /free-resources take two hops: first the slash, then
+ * the real target. They are listed here, last, so a named redirect wins.
+ */
+const trailingSlashRedirects = [
+  // Files: drop the slash. /sitemap.xml/ goes to /sitemap.xml
+  {
+    source: "/:file((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+)/",
+    destination: "/:file",
+    permanent: true,
+  },
+  // Pages: add the slash. /about goes to /about/
+  // Next.js lets every source here match with an extra slash at the end. The
+  // final (?!/) rules that out; without it /about/ would redirect to itself.
+  {
+    source: "/:notfile((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+(?!/))",
+    destination: "/:notfile/",
+    permanent: true,
+  },
+];
+
 const nextConfig: NextConfig = {
   // Matches the old WordPress URLs. Files (PDFs, sitemap.xml) are not affected.
   trailingSlash: true,
+  // Turns off the built-in slash redirects; trailingSlashRedirects replaces them.
+  // It also stops next/link adding slashes, so use @/components/site/Link.
+  skipTrailingSlashRedirect: true,
   images: {
     domains: ['thepostpartumot.com'],
     minimumCacheTTL: 2678400,
@@ -73,6 +99,8 @@ const nextConfig: NextConfig = {
         destination: "/handouts/For-Families-03-night-weaning-1-readiness-and-safeguards.pdf",
         permanent: true,
       },
+      // Keep last.
+      ...trailingSlashRedirects,
     ];
   },
   async headers() {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import PageIntro from "@/components/page/PageIntro";
 import { ArrowLink, Container } from "@/components/page/Blocks";
 import { ClosingBand } from "@/components/page/Shared";

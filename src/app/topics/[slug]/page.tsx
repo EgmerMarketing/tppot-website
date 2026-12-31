@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { notFound } from "next/navigation";
 import PageIntro from "@/components/page/PageIntro";
 import { ArrowLink, Byline, Capsule, Container, HelpBox, List, Section } from "@/components/page/Blocks";

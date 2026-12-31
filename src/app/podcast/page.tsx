@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import PageIntro from "@/components/page/PageIntro";
 import { ArrowLink, Container, Section } from "@/components/page/Blocks";
 import { ClosingBand, SignupPanel } from "@/components/page/Shared";

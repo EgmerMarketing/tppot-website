@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import PageIntro from "@/components/page/PageIntro";
 import FramedPhoto from "@/components/page/FramedPhoto";
 import { melissaPhotos, postPhotos } from "@/lib/photos";

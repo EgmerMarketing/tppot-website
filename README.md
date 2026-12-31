@@ -70,7 +70,7 @@ Keep `SITE_LAUNCHED` unset until DNS cutover. Do not set `SITE_LAUNCHED=true` un
 The site serves the old WordPress URLs directly, so most of them need no redirect. `trailingSlash: true` is on: every page path ends in a slash, and files such as PDFs do not.
 
 - `src/lib/routes.ts` is the single source of truth for blog post paths. Posts from the old site live at the root under their old slug (`src/app/[slug]`); new posts live at `/blog/<slug>/`. Link to a post with `postPath(slug)`.
-- `next/link` adds the trailing slash by itself. Raw HTML and Markdown links in `src/content` need it written out. Use `absoluteUrl(path)` from `src/lib/schema.ts` for absolute URLs.
+- Import `Link` from `@/components/site/Link`, not `next/link`. It adds the trailing slash, which `next/link` no longer does because `skipTrailingSlashRedirect` is on. That setting lets old URLs without a slash reach their target in one redirect; the general slash redirects are at the end of `redirects()` in `next.config.ts`. Raw HTML and Markdown links in `src/content` need the slash written out. Use `absoluteUrl(path)` from `src/lib/schema.ts` for absolute URLs.
 - `redirects()` in `next.config.ts` covers only old URLs that have no page of their own.
 
 ## Forms

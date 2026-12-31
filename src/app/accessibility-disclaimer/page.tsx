@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import LegalPage from "@/components/page/LegalPage";
 
 export const metadata: Metadata = {

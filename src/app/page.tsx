@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import Hero from "@/components/home/Hero";
 import Topics from "@/components/home/Topics";
 import Podcast from "@/components/home/Podcast";

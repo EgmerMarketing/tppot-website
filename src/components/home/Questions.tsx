@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 
 /* Answer-first capsules, 40 to 60 words, real HTML text under question H3s.
    Facts come from the Ability Village Postpartum Resource Guides via the copy

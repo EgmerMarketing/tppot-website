@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { ArrowRight, BookOpen, Download } from "lucide-react";
 import HelpNow from "@/components/home/HelpNow";
 import SignupForm from "@/components/site/SignupForm";

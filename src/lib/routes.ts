@@ -37,7 +37,7 @@ export const postPath = (slug: string) => (oldPostSlugs[slug] ? `/${oldPostSlugs
 /**
  * Page path in the site's trailing-slash form (trailingSlash: true). Files such
  * as /sitemap.xml or a PDF are left alone, and #hash and ?query stay at the end.
- * next/link does this by itself; use it for plain strings and pathname checks.
+ * @/components/site/Link does this by itself; use it for plain strings and pathname checks.
  */
 export function withSlash(path: string): string {
   const [, pathname, rest] = path.match(/^([^?#]*)(.*)$/)!;

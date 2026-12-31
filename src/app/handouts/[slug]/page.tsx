@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Download, FileText } from "lucide-react";
 import PageIntro from "@/components/page/PageIntro";
 import { Container } from "@/components/page/Blocks";

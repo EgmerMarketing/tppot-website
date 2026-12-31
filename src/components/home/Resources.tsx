@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { ArrowRight } from "lucide-react";
 import { handouts, type Handout } from "@/content/handouts";
 import { familyHandouts } from "@/content/family-handouts";
