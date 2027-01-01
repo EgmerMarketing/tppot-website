@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import CompanionCard from "@/components/topic/CompanionCard";
 import type { TopicCompanion } from "@/lib/topic-qa";
 

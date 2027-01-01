@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import HeroHeadline from "@/components/home/HeroHeadline";
 import { BlurFade } from "@/components/ui/blur-fade";
 import EpisodePlayer from "@/components/site/EpisodePlayer";

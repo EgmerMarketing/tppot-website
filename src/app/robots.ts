@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BASE_URL } from "@/lib/schema";
 
 /* Stays closed to search engines until launch. Set SITE_LAUNCHED=true in
    the production environment when the domain moves over. */
@@ -8,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
-    sitemap: "https://thepostpartumot.com/sitemap.xml",
+    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }

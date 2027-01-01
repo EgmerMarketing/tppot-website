@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import Logo from "@/components/site/Logo";
 import { footerNav, helpHref, mainNav, topicNav } from "@/lib/nav";
+import { withSlash } from "@/lib/routes";
 
 /**
  * Small-screen menu on the native dialog element (focus trap, Escape to close
@@ -14,7 +15,7 @@ import { footerNav, helpHref, mainNav, topicNav } from "@/lib/nav";
 export default function MobileMenu() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = withSlash(usePathname());
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -73,7 +74,7 @@ export default function MobileMenu() {
                   <Link
                     href={item.href}
                     onClick={close}
-                    aria-current={pathname === item.href ? "page" : undefined}
+                    aria-current={pathname === withSlash(item.href) ? "page" : undefined}
                     className="block py-3.5 font-sans text-[1.75rem] font-bold leading-[1.2] text-on-navy aria-[current=page]:underline aria-[current=page]:decoration-on-navy-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                   >
                     {item.label}
@@ -85,7 +86,7 @@ export default function MobileMenu() {
                           <Link
                             href={topic.href}
                             onClick={close}
-                            aria-current={pathname === topic.href ? "page" : undefined}
+                            aria-current={pathname === withSlash(topic.href) ? "page" : undefined}
                             className="flex min-h-11 cursor-pointer items-center py-1.5 font-sans text-[1.0625rem] leading-snug text-on-navy-muted hover:text-on-navy aria-[current=page]:font-bold aria-[current=page]:text-on-navy"
                           >
                             {topic.label}

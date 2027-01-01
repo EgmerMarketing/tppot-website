@@ -1,3 +1,5 @@
+import { withSlash } from "./routes";
+
 /**
  * Structured data. Only confirmed facts go here: Melissa's OTR/L is the one
  * credential confirmed in the family-first plan (Nov 22, 2026). Years of
@@ -5,7 +7,14 @@
  * out until Melissa confirms them.
  */
 
-export const BASE_URL = "https://thepostpartumot.com";
+/**
+ * Site origin for canonicals, Open Graph, sitemap, robots.txt, llms.txt and
+ * JSON-LD. Read at build time; NEXT_PUBLIC_ keeps it usable in client components.
+ */
+export const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://thepostpartumot.com").replace(/\/+$/, "");
+
+/** Absolute URL of a page, in the same trailing-slash form the site serves. */
+export const absoluteUrl = (path: string) => `${BASE_URL}${withSlash(path)}`;
 
 export const PODCAST = {
   name: "Functional Fourth Trimester",
@@ -76,7 +85,7 @@ export function podcastSeriesSchema() {
     "@type": "PodcastSeries",
     "@id": `${BASE_URL}/#podcast`,
     name: PODCAST.name,
-    url: `${BASE_URL}/podcast`,
+    url: absoluteUrl("/podcast"),
     webFeed: PODCAST.feed,
     description:
       "Honest conversations about life after a baby, with occupational therapist Melissa O'Neal, OTR/L, and guests.",
@@ -107,8 +116,8 @@ export function podcastEpisodeSchemas(
   return episodes.map((e) => ({
     "@context": "https://schema.org",
     "@type": "PodcastEpisode",
-    "@id": `${BASE_URL}/podcast#${episodeAnchor(e.id)}`,
-    url: `${BASE_URL}/podcast#${episodeAnchor(e.id)}`,
+    "@id": absoluteUrl(`/podcast#${episodeAnchor(e.id)}`),
+    url: absoluteUrl(`/podcast#${episodeAnchor(e.id)}`),
     name: e.title,
     ...(e.number !== null ? { episodeNumber: e.number } : {}),
     datePublished: e.date,

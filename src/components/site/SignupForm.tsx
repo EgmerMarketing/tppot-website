@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { Check, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,7 @@ export default function SignupForm({
     setError("");
     setEmailError(false);
     try {
-      const res = await fetch("/api/signup", {
+      const res = await fetch("/api/signup/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -130,7 +130,7 @@ export default function SignupForm({
         </button>
         <p className={cn("font-sans text-[0.875rem]", navy ? "text-on-navy-muted" : "text-muted")}>
           Unsubscribe anytime. Read the{" "}
-          <Link href="/privacy" className={cn("tlink", navy ? "text-on-navy" : "text-heading")}>
+          <Link href="/privacy-policy" className={cn("tlink", navy ? "text-on-navy" : "text-heading")}>
             privacy policy
           </Link>
           .

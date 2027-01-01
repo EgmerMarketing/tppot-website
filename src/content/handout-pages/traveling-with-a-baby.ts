@@ -7,7 +7,7 @@ export const travelingWithABaby: HandoutPage = {
   subtitle: "Keeping your baby safe and comfortable on the road or in the air.",
   published: "2026-12",
   html: `
-<p class="handout-pairs"><b>Pairs well with:</b> <a href="/resources#flying-with-breast-milk">Tips and Tricks for Postpartum Travel: Flying With Breast Milk and Pumps</a>, and <a href="/resources#postpartum-travel">Tips and Tricks for Postpartum Travel: Caring for Your Body and Baby</a>.</p>
+<p class="handout-pairs"><b>Pairs well with:</b> <a href="/resources/#flying-with-breast-milk">Tips and Tricks for Postpartum Travel: Flying With Breast Milk and Pumps</a>, and <a href="/resources/#postpartum-travel">Tips and Tricks for Postpartum Travel: Caring for Your Body and Baby</a>.</p>
 <div class="handout-box handout-hug"><h2 class="handout-box-title">We see where you are. Traveling with a baby takes a lot of planning and a lot of patience.</h2><p>Packing, schedules, and other people's stares can make a trip feel huge. There is no perfect trip. This sheet covers the safety basics for your baby so you can let the rest be flexible.</p></div>
 <p class="handout-note">A quick note: bracketed numbers point to the sources at the end. Boxes labeled From my experience are what I have seen in 15+ years in homes with families after birth, not research findings.</p>
 <h2>On the Plane</h2>

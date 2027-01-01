@@ -21,12 +21,13 @@ export const topicNav = [
 export const helpHref = "/need-help-now";
 
 export const footerNav = [
-  { href: "/for-professionals", label: "For Professionals" },
+  { href: "/services", label: "For Professionals" },
   { href: "/faq", label: "FAQ" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
-  { href: "/accessibility", label: "Accessibility" },
+  { href: "/accessibility-disclaimer", label: "Accessibility" },
+  { href: "/anti-discriminatory-policy", label: "Anti-Discriminatory Policy" },
   { href: "/disclaimer", label: "Disclaimer" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
+  { href: "/privacy-policy", label: "Privacy" },
+  { href: "/terms-and-conditions", label: "Terms" },
 ] as const;

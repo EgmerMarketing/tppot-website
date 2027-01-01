@@ -15,7 +15,7 @@ export type Handout = {
   href?: string;
   /** Web page version (/handouts/<slug>). When set, it is the primary link and the PDF is the second one. */
   page?: string;
-  /** Card anchor id (/resources#id). Set on For Families handouts. */
+  /** Card anchor id (/resources/#id). Set on For Families handouts. */
   id?: string;
 };
 

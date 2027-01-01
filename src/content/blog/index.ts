@@ -39,7 +39,3 @@ export const blogPosts: BlogPost[] = [
 export function getBlogBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
 }
-
-export function getAllBlogSlugs(): string[] {
-  return blogPosts.map((p) => p.slug);
-}

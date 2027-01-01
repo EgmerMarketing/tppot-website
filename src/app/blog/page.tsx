@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import PageIntro from "@/components/page/PageIntro";
 import { Container, Section } from "@/components/page/Blocks";
 import { ClosingBand, SignupPanel } from "@/components/page/Shared";
@@ -7,6 +7,7 @@ import { blogPosts } from "@/content/blog";
 import { isParentPost, parentPostTopic } from "@/content/blog/audience";
 import FramedPhoto from "@/components/page/FramedPhoto";
 import { postPhotos } from "@/lib/photos";
+import { postPath } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Postpartum Questions Answered by an Occupational Therapist",
@@ -48,7 +49,7 @@ export default function BlogPage() {
                   </p>
                   <h3 className="t-h3 mt-2">
                     <Link
-                      href={`/blog/${post.slug}`}
+                      href={postPath(post.slug)}
                       className="underline decoration-transparent decoration-[1.5px] underline-offset-[6px] transition-[text-decoration-color] duration-300 after:absolute after:inset-0 group-hover:decoration-current"
                     >
                       {post.title}
@@ -64,7 +65,7 @@ export default function BlogPage() {
       <Container>
         <p className="max-w-[60ch] text-muted">
           Writing for professionals lives on the{" "}
-          <Link href="/for-professionals#writing" className="tlink text-heading">
+          <Link href="/services#writing" className="tlink text-heading">
             For Professionals
           </Link>{" "}
           page.

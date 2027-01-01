@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import {
   globalPrivacyControl,
   needsAnswer,
@@ -212,7 +212,7 @@ export default function CookieConsent() {
             </div>
             <p className="mt-3 font-sans text-[0.875rem] text-muted">
               Read our{" "}
-              <Link href="/privacy" className="tlink inline-flex min-h-11 items-center text-heading">
+              <Link href="/privacy-policy" className="tlink inline-flex min-h-11 items-center text-heading">
                 Privacy Policy
               </Link>
               .
@@ -240,7 +240,7 @@ export default function CookieConsent() {
           <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
             <p className="max-w-2xl min-w-0 break-words font-sans text-[0.9375rem] leading-relaxed text-muted">
               We use optional Google Analytics cookies to see which articles and handouts help families most. Analytics stay off unless you accept, and you can change your choice anytime. Read our{" "}
-              <Link href="/privacy" className="tlink text-heading">
+              <Link href="/privacy-policy" className="tlink text-heading">
                 Privacy Policy
               </Link>
               .

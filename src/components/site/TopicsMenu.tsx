@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { topicNav } from "@/lib/nav";
+import { withSlash } from "@/lib/routes";
 
 /**
  * Desktop Topics split control: the "Topics" link goes to /topics, and a
@@ -17,8 +18,8 @@ export default function TopicsMenu() {
   const wrapRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
-  const pathname = usePathname();
-  const current = pathname === "/topics" || pathname.startsWith("/topics/");
+  const pathname = withSlash(usePathname());
+  const current = pathname.startsWith("/topics/");
 
   useEffect(() => {
     if (!open) return;
@@ -85,7 +86,7 @@ export default function TopicsMenu() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={pathname === withSlash(item.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={linkClass}
               >

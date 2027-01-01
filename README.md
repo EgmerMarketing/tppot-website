@@ -46,6 +46,7 @@ The app reads these `process.env` values:
 | Variable | What it does | Required |
 | --- | --- | --- |
 | `SITE_LAUNCHED` | When this is exactly `true`, the site allows indexing. Any other value, including unset, keeps the pre-launch block described below. | Required only for public launch |
+| `NEXT_PUBLIC_SITE_URL` | Site origin for canonical tags, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt` and structured data. Defaults to `https://thepostpartumot.com` when unset or empty; a trailing slash is stripped. Read at build time, so rebuild after changing it. | Optional |
 | `UMAILS_SIGNUP_FORM_URL` | Server URL for Melissa's umails.app signup form. If unset, the app posts to `https://umails.app/api/forms/84176a88f5bfaff0e9`. | Optional |
 
 Copy `.env.example` to `.env.local` for local work. Do not commit secrets or `.env` files.
@@ -60,9 +61,17 @@ The Vercel project is `tppot-website`.
 `SITE_LAUNCHED` gates search indexing in two places:
 
 - `next.config.ts` adds `X-Robots-Tag: noindex, nofollow` on every route unless `SITE_LAUNCHED === "true"`.
-- `src/app/robots.ts` returns `Disallow: /` unless `SITE_LAUNCHED === "true"`. After launch it allows `/`, disallows `/api/`, and points at `https://thepostpartumot.com/sitemap.xml`.
+- `src/app/robots.ts` returns `Disallow: /` unless `SITE_LAUNCHED === "true"`. After launch it allows `/`, disallows `/api/`, and points at `/sitemap.xml` on the site URL (`https://thepostpartumot.com/sitemap.xml` by default).
 
 Keep `SITE_LAUNCHED` unset until DNS cutover. Do not set `SITE_LAUNCHED=true` unless Tyler, Melissa, or Kypton asks for it.
+
+## URLs
+
+The site serves the old WordPress URLs directly, so most of them need no redirect. `trailingSlash: true` is on: every page path ends in a slash, and files such as PDFs do not.
+
+- `src/lib/routes.ts` is the single source of truth for blog post paths. Posts from the old site live at the root under their old slug (`src/app/[slug]`); new posts live at `/blog/<slug>/`. Link to a post with `postPath(slug)`.
+- Import `Link` from `@/components/site/Link`, not `next/link`. It adds the trailing slash, which `next/link` no longer does because `skipTrailingSlashRedirect` is on. That setting lets old URLs without a slash reach their target in one redirect; the general slash redirects are at the end of `redirects()` in `next.config.ts`. Raw HTML and Markdown links in `src/content` need the slash written out. Use `absoluteUrl(path)` from `src/lib/schema.ts` for absolute URLs.
+- `redirects()` in `next.config.ts` covers only old URLs that have no page of their own.
 
 ## Forms
 

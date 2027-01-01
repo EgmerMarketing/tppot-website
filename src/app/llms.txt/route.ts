@@ -1,4 +1,5 @@
-import { BASE_URL, PODCAST } from "@/lib/schema";
+import { postPath } from "@/lib/routes";
+import { BASE_URL, PODCAST, absoluteUrl } from "@/lib/schema";
 import { topics } from "@/content/topics";
 import { blogPosts } from "@/content/blog";
 import { isParentPost } from "@/content/blog/audience";
@@ -12,7 +13,7 @@ import { familyHandouts } from "@/content/family-handouts";
 */
 
 const link = (title: string, path: string, note?: string) =>
-  `- [${title}](${path.startsWith("http") ? path : `${BASE_URL}${path}`})${note ? `: ${note}` : ""}`;
+  `- [${title}](${path.startsWith("http") ? path : absoluteUrl(path)})${note ? `: ${note}` : ""}`;
 
 export function GET() {
   const availableHandouts = [...familyHandouts, ...handouts].filter((h) => h.href);
@@ -43,7 +44,7 @@ export function GET() {
     link("Blog", "/blog"),
     link("FAQ", "/faq"),
     link("Need help now", "/need-help-now", "crisis lines and warning signs"),
-    link("For healthcare professionals", "/for-professionals"),
+    link("For healthcare professionals", "/services"),
     link("Contact", "/contact"),
     "",
     "## Topics",
@@ -69,18 +70,18 @@ export function GET() {
     "",
     "## Blog posts for parents",
     "",
-    ...parentPosts.map((p) => link(p.title, `/blog/${p.slug}`)),
+    ...parentPosts.map((p) => link(p.title, postPath(p.slug))),
     "",
     "## Articles for healthcare professionals",
     "",
-    ...professionalPosts.map((p) => link(p.title, `/blog/${p.slug}`)),
+    ...professionalPosts.map((p) => link(p.title, postPath(p.slug))),
     "",
     "## Site information",
     "",
-    link("Privacy Policy", "/privacy"),
-    link("Terms of Use", "/terms"),
+    link("Privacy Policy", "/privacy-policy"),
+    link("Terms of Use", "/terms-and-conditions"),
     link("Disclaimer", "/disclaimer"),
-    link("Accessibility", "/accessibility"),
+    link("Accessibility", "/accessibility-disclaimer"),
     link("Sitemap", "/sitemap.xml"),
     "",
     "## Contact",

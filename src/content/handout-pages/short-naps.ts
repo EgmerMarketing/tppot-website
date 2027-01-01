@@ -7,7 +7,7 @@ export const shortNaps: HandoutPage = {
   subtitle: "For the days that feel like one nap after another, and none of them long enough.",
   published: "2026-12",
   html: `
-<p class="handout-pairs"><b>Pairs well with:</b> <a href="/resources#wake-windows">Wake Windows and Sample Schedules by Age</a>, and <a href="/resources#dropping-naps">Dropping Naps: Getting Through Nap Changes</a>.</p>
+<p class="handout-pairs"><b>Pairs well with:</b> <a href="/resources/#wake-windows">Wake Windows and Sample Schedules by Age</a>, and <a href="/resources/#dropping-naps">Dropping Naps: Getting Through Nap Changes</a>.</p>
 <div class="handout-box handout-hug"><h2 class="handout-box-title">We see where you are. Short naps can make a long day feel even longer.</h2><p>You finally get your baby down, sit down yourself, and 30 minutes later they are awake again. It is easy to wonder what you are doing wrong. Often, nothing. This sheet helps you tell a normal short nap from one worth a closer look.</p></div>
 <p class="handout-note">A quick note: bracketed numbers point to the sources at the end. Boxes labeled From my experience are what I have seen in 15+ years in homes with families after birth, not research findings.</p>
 <h2>Short Naps Are Often Normal</h2>

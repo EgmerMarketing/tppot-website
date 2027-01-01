@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import PageIntro from "@/components/page/PageIntro";
 import FramedPhoto from "@/components/page/FramedPhoto";
 import { melissaPhotos, postPhotos } from "@/lib/photos";
@@ -7,12 +7,13 @@ import { List, Section } from "@/components/page/Blocks";
 import { ClosingBand } from "@/components/page/Shared";
 import { blogPosts } from "@/content/blog";
 import { isParentPost } from "@/content/blog/audience";
+import { postPath } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Postpartum OT Resources for Healthcare Professionals",
   description:
     "For OTs, therapists, lactation consultants, doulas and pelvic health providers: be a Functional Fourth Trimester guest, lead a session, and read Melissa's writing on postpartum practice.",
-  alternates: { canonical: "/for-professionals" },
+  alternates: { canonical: "/services" },
 };
 
 /*
@@ -28,7 +29,7 @@ export default function ForProfessionalsPage() {
       <PageIntro
         title="Postpartum OT Resources for Healthcare Professionals"
         wide
-        crumbs={[{ name: "For Professionals", href: "/for-professionals" }]}
+        crumbs={[{ name: "For Professionals", href: "/services" }]}
         lead="Are you an OT, therapist, lactation consultant, doula, pelvic health provider or other professional serving new families? Here is how to work with Melissa."
       />
 
@@ -68,7 +69,7 @@ export default function ForProfessionalsPage() {
         <ul className="max-w-[56rem] border-b border-line">
           {writing.map((post) => (
             <li key={post.slug} className="border-t border-line py-6">
-              <Link href={`/blog/${post.slug}`} className="group grid gap-5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8">
+              <Link href={postPath(post.slug)} className="group grid gap-5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-8">
                 {postPhotos[post.slug] && (
                   <FramedPhoto
                     photo={postPhotos[post.slug]}
